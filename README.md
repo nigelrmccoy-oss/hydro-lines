@@ -15,9 +15,14 @@ tools/run_tests.sh                   # engine + headless smoke (flock'd, 15-min 
 - **Data**: `data/raw/` unmodified downloads (not published: regenerate with the fetch scripts below; only the Gridwatch snapshot JSON is committed); processed `data/*.geojson|json`; `data/registry.json` (flat entity index with tree paths, ready for the Explorer panel); `SOURCES.md` (every source URL and what is ESTIMATE).
 - UI is a **placeholder shell**; the proposed design is in `design/` (DESIGN.md, mockup.html/png, mockup data built by `design/build_mockup_data.mjs`).
 
+## Attribution
+Map data **© OpenStreetMap contributors (ODbL)** (https://www.openstreetmap.org/copyright). Imagery: Esri World Imagery (Esri, Maxar, Earthstar Geographics, GIS User Community). Terrain: AWS Terrain Tiles (Mapzen/Tilezen). Demand, unit and intertie data: IESO public reports. Full list: `SOURCES.md`.
+
 ## Rebuild data
 ```bash
-python3 tools/fetch_osm.py          # Overpass (IPv4 forced; polite, single queries) -> data/raw/osm_*.json
+python3 tools/fetch_osm.py          # Overpass -> data/raw/osm_*.json: self-hosted 127.0.0.1:12346 first, then public mirrors (IPv4 forced, polite)
+#   the local server is an Ontario-only extract; results missing the US side of the interties (St. Clair, Robert Moses) fall back to public
+#   --local-only keeps local results anyway (build_model.py then lacks the MI/NY buses); --public-only skips the local server
 tools/fetch_ieso.sh                 # IESO public reports -> data/raw/ieso_*
 # (OSM extracts change over time, so a rebuild can differ slightly from the committed processed data)
 python3 tools/build_osm.py          # lines/substations/plants GeoJSON + derived corridor topology

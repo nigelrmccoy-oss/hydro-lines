@@ -1,8 +1,14 @@
-"""Fetch raw OSM extracts (Overpass API) for the SW Ontario slice -> data/raw/*.json. Public data, (c) OpenStreetMap contributors, ODbL.
-Usage: python3 tools/fetch_osm.py"""
+"""Fetch raw OSM extracts (Overpass API) for the SW Ontario slice -> data/raw/*.json. © OpenStreetMap contributors (ODbL).
+Endpoint order: self-hosted Overpass at http://127.0.0.1:12346/api/interpreter first (localhost, no rate limit),
+then the public mirrors (IPv4 forced; polite: one query at a time, pauses between queries).
+The local server holds an Ontario-only extract, but this slice crosses into Michigan/New York/Pennsylvania
+(intertie stations such as St. Clair and Robert Moses). A local result that fails the coverage check below
+falls back to the public mirrors; pass --local-only to keep it anyway, --public-only to skip the local server.
+Usage: python3 tools/fetch_osm.py [--local-only|--public-only] [lines cables substations plants generators_big]"""
 import json, os, sys, time, socket, urllib.request, urllib.parse
+LOCAL = os.environ.get("OVERPASS_LOCAL", "http://127.0.0.1:12346/api/interpreter")
 _gai = socket.getaddrinfo
-socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)  # IPv6 route to Overpass hangs on this host
+socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)  # IPv4 only: the IPv6 route to the public Overpass mirrors hangs on this host
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BBOX = (42.0, -83.2, 44.6, -78.6)   # S,W,N,E  (E edge stretched past -79.0 to include Darlington)
 EPS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
@@ -15,17 +21,41 @@ Q = {
   "plants": f'[out:json][timeout:300];nwr["power"="plant"]({ONB});out tags center;',
   "generators_big": f'[out:json][timeout:300];nwr["power"="generator"]["generator:output:electricity"~"^[0-9.]+ ?MW"]({ONB});out tags center;',
 }
-def run(q):
+US_OPS = ("ITC", "DTE", "National Grid", "NYSEG", "Penelec", "Pennsylvania", "Niagara Mohawk", "New York Power", "Consumers")
+NEED_SUBS = ("Saint Clair Power Plant Substation", "Robert Moses Substation")  # MI / NY intertie buses used by tools/build_model.py
+def covered(k, d):
+    """Coverage check for a local (Ontario-only) result: the slice must include the US side of the interties."""
+    els = d.get("elements", [])
+    if not els: return False, "empty result"
+    if k == "substations":
+        names = {e.get("tags", {}).get("name") for e in els}; miss = [n for n in NEED_SUBS if n not in names]
+        return (not miss), ("missing " + ", ".join(miss) if miss else "")
+    if k in ("lines", "cables", "plants", "generators_big"):
+        us = sum(1 for e in els if any(o in (e.get("tags", {}).get("operator") or "") for o in US_OPS))
+        need = {"lines": 100, "cables": 1}.get(k, 20)  # full public data for this slice has ~500 US-operator line ways; an Ontario-only extract has ~10 border stubs
+        return us >= need, (f"only {us} US-side elements (< {need}; Ontario-only extract?)" if us < need else "")
+    return True, ""
+def post(ep, q, timeout):
+    req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": "hydro-lines/0.1 (personal, unofficial)"})
+    with urllib.request.urlopen(req, timeout=timeout) as r: return json.load(r)
+def run(k, q, mode):
+    if mode != "public":
+        try:
+            d = post(LOCAL, q, 600); ok, why = covered(k, d)
+            if ok or mode == "local": return d, LOCAL
+            print(f"   {k}: local Overpass result rejected ({why}); falling back to public mirrors", file=sys.stderr)
+        except Exception as e:
+            if mode == "local": raise SystemExit(f"local Overpass failed: {e}")
+            print("  ", LOCAL, "fail", e, file=sys.stderr)
     for ep in EPS:
         for t in range(2):
-            try:
-                req = urllib.request.Request(ep, data=urllib.parse.urlencode({"data": q}).encode(), headers={"User-Agent": "hydro-lines/0.1 (personal, unofficial)"})
-                with urllib.request.urlopen(req, timeout=300) as r: return json.load(r), ep
+            try: return post(ep, q, 300), ep
             except Exception as e: print("  ", ep, "fail", e, file=sys.stderr); time.sleep(10)
     raise SystemExit("all Overpass endpoints failed")
-only = sys.argv[1:]
+args = sys.argv[1:]; mode = "local" if "--local-only" in args else "public" if "--public-only" in args else "auto"
+only = [a for a in args if not a.startswith("--")]
 for k, q in Q.items():
     if only and k not in only: continue
-    d, ep = run(q); d["_query"] = q; d["_endpoint"] = ep; d["_fetched"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    d, ep = run(k, q, mode); d["_query"] = q; d["_endpoint"] = ep; d["_fetched"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     json.dump(d, open(os.path.join(ROOT, "data/raw", f"osm_{k}.json"), "w"))
-    print(k, len(d.get("elements", [])), ep); time.sleep(5)
+    print(k, len(d.get("elements", [])), ep); time.sleep(0 if ep == LOCAL else 5)

@@ -357,7 +357,7 @@ W("registry.json", {"note": "Flat entity index; path[] is the tree location. OSM
 # ---------------- sources + SOURCES.md ----------------
 for k in ("osm", "overpass", "esri", "awsterrain", "gridwatch_home", "ieso_powerdata", "apo", "ro", "ieso_rp", "on_pog", "on_ieP", "ho_projects", "kwcg_irrp21", "gtaw_news", "gtaw_irrp_app"): used[k] += 0
 W("sources.json", {"accessed": ACC, "sources": {k: {"title": t, "url": u, "uses": used.get(k, 0)} for k, (t, u) in S.items()}})
-L = ["# SOURCES", "", f"All sources accessed {ACC} unless noted. Every number in `data/*.json` cites source ids from this list in a `src` field; values marked `est: true` / `*_est: true` are **ESTIMATE** and shown as ESTIMATE in the UI.", "",
+L = ["# SOURCES", "", "Map data: **© OpenStreetMap contributors (ODbL)** — https://www.openstreetmap.org/copyright. Imagery: Esri World Imagery. Terrain: AWS Terrain Tiles.", "", f"All sources accessed {ACC} unless noted. Every number in `data/*.json` cites source ids from this list in a `src` field; values marked `est: true` / `*_est: true` are **ESTIMATE** and shown as ESTIMATE in the UI.", "",
      "## What is ESTIMATE in v0.1.0", "",
      "- Branch reactances (generic ohm/km), all thermal limits except the Niagara tie transformer ratings (PA301/PA302 1000 MVA, BP76 400 MVA, NYISO), most circuit counts not stated in a source.",
      "- Topology: OSM corridor lengths are derived automatically (`data/topology_osm.json`); some model branches have no traced OSM path and use straight-line distance x 1.15.",

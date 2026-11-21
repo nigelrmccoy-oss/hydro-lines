@@ -1,5 +1,7 @@
 # SOURCES
 
+Map data: **© OpenStreetMap contributors (ODbL)** — https://www.openstreetmap.org/copyright. Imagery: Esri World Imagery. Terrain: AWS Terrain Tiles.
+
 All sources accessed 2026-11-18 unless noted. Every number in `data/*.json` cites source ids from this list in a `src` field; values marked `est: true` / `*_est: true` are **ESTIMATE** and shown as ESTIMATE in the UI.
 
 ## What is ESTIMATE in v0.1.0
@@ -25,8 +27,8 @@ Snapshot Wed Nov 18, 12 AM - 1 AM: Gridwatch fuel MW {"Nuclear": 6599.0, "Hydro"
 
 | id | title | URL | uses |
 |---|---|---|---|
-| osm | OpenStreetMap contributors, via Overpass API (power=line/cable/substation/plant), ODbL | https://www.openstreetmap.org/copyright | 71 |
-| overpass | Overpass API (query endpoint used for raw extracts in data/raw/) | https://overpass-api.de/ | 0 |
+| osm | © OpenStreetMap contributors (ODbL), via Overpass API (power=line/cable/substation/plant) | https://www.openstreetmap.org/copyright | 71 |
+| overpass | Overpass API: self-hosted Ontario extract at 127.0.0.1:12346 first, public mirrors as fallback (raw extracts in data/raw/) | https://overpass-api.de/ | 0 |
 | ieso_gen | IESO Generator Output and Capability report, 2026-11-16 (hourly per-unit output/capability) | https://reports-public.ieso.ca/public/GenOutputCapability/PUB_GenOutputCapability_20261116.xml | 212 |
 | ieso_demand | IESO Hourly Demand report 2026 (Ontario and Market Demand) | https://reports-public.ieso.ca/public/Demand/PUB_Demand.csv | 2 |
 | ieso_demand25 | IESO Hourly Demand report 2025 | https://reports-public.ieso.ca/public/Demand/PUB_Demand_2025.csv | 2 |

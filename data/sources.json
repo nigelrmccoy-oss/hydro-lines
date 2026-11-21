@@ -2,12 +2,12 @@
  "accessed": "2026-11-18",
  "sources": {
   "osm": {
-   "title": "OpenStreetMap contributors, via Overpass API (power=line/cable/substation/plant), ODbL",
+   "title": "© OpenStreetMap contributors (ODbL), via Overpass API (power=line/cable/substation/plant)",
    "url": "https://www.openstreetmap.org/copyright",
    "uses": 71
   },
   "overpass": {
-   "title": "Overpass API (query endpoint used for raw extracts in data/raw/)",
+   "title": "Overpass API: self-hosted Ontario extract at 127.0.0.1:12346 first, public mirrors as fallback (raw extracts in data/raw/)",
    "url": "https://overpass-api.de/",
    "uses": 0
   },

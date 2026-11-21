@@ -2,8 +2,8 @@
 ACC = "2026-11-18"
 S = {
  # --- data feeds ---
- "osm": ("OpenStreetMap contributors, via Overpass API (power=line/cable/substation/plant), ODbL", "https://www.openstreetmap.org/copyright"),
- "overpass": ("Overpass API (query endpoint used for raw extracts in data/raw/)", "https://overpass-api.de/"),
+ "osm": ("© OpenStreetMap contributors (ODbL), via Overpass API (power=line/cable/substation/plant)", "https://www.openstreetmap.org/copyright"),
+ "overpass": ("Overpass API: self-hosted Ontario extract at 127.0.0.1:12346 first, public mirrors as fallback (raw extracts in data/raw/)", "https://overpass-api.de/"),
  "ieso_gen": ("IESO Generator Output and Capability report, 2026-11-16 (hourly per-unit output/capability)", "https://reports-public.ieso.ca/public/GenOutputCapability/PUB_GenOutputCapability_20261116.xml"),
  "ieso_demand": ("IESO Hourly Demand report 2026 (Ontario and Market Demand)", "https://reports-public.ieso.ca/public/Demand/PUB_Demand.csv"),
  "ieso_demand25": ("IESO Hourly Demand report 2025", "https://reports-public.ieso.ca/public/Demand/PUB_Demand_2025.csv"),
