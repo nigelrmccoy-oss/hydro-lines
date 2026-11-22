@@ -1,0 +1,32 @@
+{
+  "id": "blackout2003",
+  "title": "August 14, 2003: the Northeast blackout",
+  "date": "2003-08-14",
+  "tz": "EDT (UTC-4)",
+  "summary": "About 50 million people and 61,800 MW of load lost; more than 508 generating units at 265 plants tripped by 16:13 EDT. Ontario lost 22,500 MW, including Toronto, Hamilton and Ottawa.",
+  "src": [{"id": "taskforce2004", "title": "U.S.-Canada Power System Outage Task Force, Final Report on the August 14, 2003 Blackout: Causes and Recommendations (April 2004)", "url": "https://www.energy.gov/sites/default/files/oeprod/DocumentsandMedia/BlackoutFinal-Web.pdf"}],
+  "note": "Event times and MW are from the Task Force report (chapters 4-6). Map positions of US lines and model effects are ESTIMATE; the game's DC model and frequency model are simplified and do not reproduce the real cascade physics.",
+  "events": [
+    {"t": "12:15", "phase": 1, "kind": "info", "where": "MISO", "text": "MISO's state estimator stops solving properly (bad input data); its real-time contingency analysis is effectively blind for hours.", "ref": "Ch.5 Phase 1"},
+    {"t": "13:31", "phase": 1, "kind": "trip_unit", "target": "Eastlake 5", "region": "OH-FE", "mw": 612, "text": "FirstEnergy's Eastlake 5 unit (612 MW) on Lake Erie trips; Cleveland-Akron now imports more and loses voltage support.", "ref": "Ch.4"},
+    {"t": "14:02", "phase": 1, "kind": "trip_line", "target": "Stuart-Atlanta 345 kV", "region": "OH-DPL", "text": "Stuart-Atlanta 345 kV (Dayton P&L) trips on tree contact.", "ref": "Ch.4-5"},
+    {"t": "14:14", "phase": 2, "kind": "alarm_fail", "region": "OH-FE", "text": "FirstEnergy's control-room alarm and logging system fails silently. Operators no longer get alarms as lines trip.", "ref": "Ch.5 Phase 2"},
+    {"t": "15:05:41", "phase": 3, "kind": "trip_line", "target": "Harding-Chamberlin 345 kV", "region": "OH-FE", "text": "Harding-Chamberlin 345 kV sags into a tree and trips, below its rating.", "ref": "Ch.5 Phase 3"},
+    {"t": "15:32:03", "phase": 3, "kind": "trip_line", "target": "Hanna-Juniper 345 kV", "region": "OH-FE", "text": "Hanna-Juniper 345 kV trips on tree contact.", "ref": "Ch.5 Phase 3"},
+    {"t": "15:39", "phase": 4, "kind": "cascade_start", "region": "OH-FE", "text": "Northern Ohio 138 kV lines start overloading and tripping one after another (to 16:08).", "ref": "Ch.5 Phase 4"},
+    {"t": "15:41:33", "phase": 3, "kind": "trip_line", "target": "Star-South Canton 345 kV", "region": "OH-FE", "text": "Star-South Canton 345 kV trips (tree contact) and stays out.", "ref": "Ch.5 Phase 3"},
+    {"t": "16:05:57", "phase": 5, "kind": "trip_line", "target": "Sammis-Star 345 kV", "region": "OH-FE", "text": "Sammis-Star 345 kV trips on a zone 3 relay seeing overload as a fault. This starts the uncontrollable cascade.", "ref": "Ch.6 Phase 5"},
+    {"t": "16:10:36", "phase": 6, "kind": "separation", "region": "MI", "text": "Michigan lines trip; Michigan separates west to east (Thetford-Jewell).", "ref": "Ch.6 Fig 6.11"},
+    {"t": "16:10:38.6", "phase": 6, "kind": "surge", "region": "ON-MI", "mw": 3700, "text": "About 3,700 MW surges from Ontario into Michigan as paths across Ohio and Michigan fail; Ohio separates from Pennsylvania.", "ref": "Ch.6"},
+    {"t": "16:10:43", "phase": 6, "kind": "trip_line", "target": "Keith-Waterman 230 kV", "region": "ON-MI", "text": "Keith-Waterman 230 kV (Windsor-Detroit tie) trips.", "ref": "Ch.6"},
+    {"t": "16:10:45", "phase": 7, "kind": "separation", "region": "ON-NW", "text": "Northwest Ontario separates from the rest of Ontario; the Northeast (Michigan-New York-Ontario-New England) separates from the Eastern Interconnection.", "ref": "Ch.6 Phase 7"},
+    {"t": "16:10:49", "phase": 7, "kind": "ufls", "region": "ON", "mw": 3000, "hz": 59.3, "text": "Ontario frequency falls below 59.3 Hz; first-stage under-frequency load shedding drops 3,000 MW (about 12% of remaining load).", "ref": "Ch.6 p.99"},
+    {"t": "16:10:50", "phase": 7, "kind": "separation", "region": "ON-NY", "text": "Ontario and New York separate west of the border as nine 230 kV lines in Ontario trip. Beck and Saunders hydro (2,300 MW) stay with western New York.", "ref": "Ch.6 p.99"},
+    {"t": "16:10:56", "phase": 7, "kind": "reclose", "region": "ON-NY", "text": "Three 230 kV circuits near Niagara reclose, reconnecting Ontario to New York, but Ontario is badly short of generation.", "ref": "Ch.6 p.99"},
+    {"t": "16:10:58", "phase": 7, "kind": "ufls", "region": "ON", "mw": 4800, "hz": 58.8, "text": "Frequency heads to 58.8 Hz; second-stage load shedding drops another 4,800 MW (19% of Ontario demand). Ontario sheds 7,800 MW in total.", "ref": "Ch.6 p.99; time ESTIMATE (report: within two seconds after 16:10:56)"},
+    {"t": "16:11:10", "phase": 7, "kind": "separation", "region": "ON-NY", "text": "The same three Niagara lines trip again; New York and most of Ontario separate for the last time.", "ref": "Ch.6 p.99"},
+    {"t": "16:11:57", "phase": 7, "kind": "separation", "region": "ON-MI", "hz": 56.0, "mw": 2500, "text": "Ontario frequency has fallen to 56 Hz while still feeding 2,500 MW to the Michigan-Ohio pocket; the last Michigan ties trip.", "ref": "Ch.6 p.99"},
+    {"t": "16:11:58", "phase": 7, "kind": "blackout", "region": "ON", "mw": 22500, "text": "Widespread shutdown in Ontario: 22,500 MW of load lost, including Toronto, Hamilton and Ottawa.", "ref": "Ch.6 p.99"},
+    {"t": "16:13", "phase": 7, "kind": "summary", "region": "ALL", "mw": 61800, "text": "Cascade over: about 50 million people and 61,800 MW without power; more than 508 generating units at 265 plants tripped.", "ref": "Ch.1, Ch.6"}
+  ]
+}

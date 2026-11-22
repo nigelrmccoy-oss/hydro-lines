@@ -10,3 +10,4 @@ shots/
 data/raw/*
 !data/raw/gridwatch_homeview_20261118.json
 .aider*
+research/raw-20261122/
