@@ -11,7 +11,7 @@ _gai = socket.getaddrinfo
 socket.getaddrinfo = lambda h, p, f=0, *a, **k: _gai(h, p, socket.AF_INET, *a, **k)  # IPv4 only: the IPv6 route to the public Overpass mirrors hangs on this host
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BBOX = (42.0, -83.2, 44.6, -78.6)   # S,W,N,E  (E edge stretched past -79.0 to include Darlington)
-EPS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
+EPS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"]
 B = "%s,%s,%s,%s" % BBOX
 ONB = '41.6,-95.2,56.9,-74.3'  # Ontario bounding box (includes some US/QC; filtered by name/IESO match later)
 Q = {
