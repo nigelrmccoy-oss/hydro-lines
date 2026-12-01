@@ -396,7 +396,7 @@ def join_by_material(collection: str):
 
 def tri_count():
     """Return total triangle count of all meshes."""
-    return sum(obj.data.polygons.total for obj in bpy.data.objects if obj.type == 'MESH')
+    return sum(len(p.vertices) - 2 for obj in bpy.data.objects if obj.type == 'MESH' for p in obj.data.polygons)
 
 def export_glb(path: str):
     """Export scene as GLB with Y-up."""
@@ -421,22 +421,18 @@ def render_preview(path: str):
     cam = bpy.context.active_object
     cam.name = "preview_camera"
     cam.data.lens = 35
+    bpy.context.scene.camera = cam
     # Set up render
     scene = bpy.context.scene
     scene.render.resolution_x = 1280
     scene.render.resolution_y = 800
     scene.render.image_settings.file_format = 'PNG'
     scene.render.image_settings.color_mode = 'RGB'
-    # Try Eevee first
-    try:
-        scene.eevee.use_gtao = True
-        scene.eevee.taa_render_samples = 64
-        scene.render.engine = 'BLENDER_EEVEE'
-        bpy.context.view_layer.cycles.use_denoising = True
-    except:
-        scene.render.engine = 'BLENDER_WORKBENCH'
+    # Blender 4.5: BLENDER_EEVEE is now BLENDER_EEVEE_NEXT; Workbench is fast and reliable headless
+    scene.render.engine = 'BLENDER_WORKBENCH'
     # Render
-    bpy.context.scene.render.filepath = path
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    bpy.context.scene.render.filepath = os.path.abspath(path)
     bpy.ops.render.render(write_still=True)
     # Clean up
     bpy.data.objects.remove(sun, do_unlink=True)
