@@ -35,13 +35,33 @@ def reset_scene():
     bpy.context.scene.unit_settings.system = 'METRIC'
     bpy.context.scene.unit_settings.scale_length = 1.0
 
+
+def _add_cube(size, loc=(0.0, 0.0, 0.0)):
+    """Cube whose dimensions equal `size`. `size` may be a float or an (x, y, z) tuple.
+    Blender 4.x/5.x primitive_cube_add.size is a float, not a vector."""
+    if isinstance(size, (int, float)):
+        bpy.ops.mesh.primitive_cube_add(size=float(size), location=loc)
+    else:
+        sx, sy, sz = size
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=loc, scale=(float(sx), float(sy), float(sz)))
+
+
+def _add_plane(size, loc=(0.0, 0.0, 0.0)):
+    if isinstance(size, (int, float)):
+        bpy.ops.mesh.primitive_plane_add(size=float(size), location=loc)
+    else:
+        w, d = size[0], size[1]
+        bpy.ops.mesh.primitive_plane_add(size=1.0, location=loc, scale=(float(w), float(d), 1.0))
+
+
 def parse_args():
     """Parse command line arguments after '--'."""
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', required=True, help='Output GLB path')
     parser.add_argument('--preview', help='Preview PNG path (optional)')
     parser.add_argument('--seed', type=int, default=42, help='Random seed')
-    args, _ = parser.parse_known_args()
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    args, _ = parser.parse_known_args(argv)
     return args
 
 def mat(name: str):
@@ -55,12 +75,12 @@ def mat(name: str):
             bsdf.inputs['Base Color'].default_value = props["base_color"] + (1.0,)
             bsdf.inputs['Roughness'].default_value = props["roughness"]
             if "transmission" in props:
-                bsdf.inputs['Transmission'].default_value = props["transmission"]
+                bsdf.inputs['Transmission Weight' if 'Transmission Weight' in bsdf.inputs else 'Transmission'].default_value = props["transmission"]
     return bpy.data.materials[name]
 
 def box(name: str, size: Tuple[float, float, float], loc: Tuple[float, float, float], mat_name: str):
     """Create a box primitive."""
-    bpy.ops.mesh.primitive_cube_add(size=size, location=loc)
+    _add_cube(size, loc)
     obj = bpy.context.active_object
     obj.name = name
     obj.data.materials.clear()
@@ -87,7 +107,7 @@ def pipe(name: str, points: List[Tuple[float, float, float]], r: float, mat_name
         if length < 0.01:
             continue
         direction.normalize()
-        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=r, depth=length, location=(start + end)/2)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12, radius=r, depth=length, location=(Vector(start)+Vector(end))/2)
         obj = bpy.context.active_object
         obj.name = f"{name}_{i}"
         obj.rotation_mode = 'QUATERNION'
@@ -168,7 +188,7 @@ def vessel_h(name: str, r: float, l: float, loc: Tuple[float, float, float]):
     # Saddles
     for i, x in enumerate([loc[0] - l/2, loc[0] + l/2]):
         saddle_loc = (x, loc[1], loc[2] - r)
-        bpy.ops.mesh.primitive_cube_add(size=(r*2, r*2, r/2), location=saddle_loc)
+        _add_cube((r*2, r*2, r/2), saddle_loc)
         saddle = bpy.context.active_object
         saddle.name = f"{name}_saddle_{i}"
         saddle.data.materials.clear()
@@ -218,14 +238,14 @@ def bund(name: str, size: Tuple[float, float, float], loc: Tuple[float, float, f
     """Create a containment berm."""
     w, d, _ = size
     # Floor
-    bpy.ops.mesh.primitive_cube_add(size=(w, d, 0.2), location=(loc[0], loc[1], -0.1))
+    _add_cube((w, d, 0.2), (loc[0], loc[1], -0.1))
     floor = bpy.context.active_object
     floor.name = f"{name}_floor"
     floor.data.materials.clear()
     floor.data.materials.append(mat("concrete"))
     # Walls
     for i, (x, y) in enumerate([(w/2, 0), (-w/2, 0), (0, d/2), (0, -d/2)]):
-        bpy.ops.mesh.primitive_cube_add(size=(w if i < 2 else d, 0.2, wall_h), location=(loc[0] + x, loc[1] + y, wall_h/2))
+        _add_cube((w if i < 2 else d, 0.2, wall_h), (loc[0] + x, loc[1] + y, wall_h/2))
         wall = bpy.context.active_object
         wall.name = f"{name}_wall_{i}"
         wall.data.materials.clear()
@@ -235,7 +255,7 @@ def metal_building(name: str, w: float, d: float, h: float, loc: Tuple[float, fl
     """Create a gable-roofed metal building."""
     # Walls
     for i, (x, y) in enumerate([(w/2, 0), (-w/2, 0), (0, d/2), (0, -d/2)]):
-        bpy.ops.mesh.primitive_cube_add(size=(w if i < 2 else d, 0.1, h), location=(loc[0] + x, loc[1] + y, h/2))
+        _add_cube((w if i < 2 else d, 0.1, h), (loc[0] + x, loc[1] + y, h/2))
         wall = bpy.context.active_object
         wall.name = f"{name}_wall_{i}"
         wall.data.materials.clear()
@@ -243,7 +263,7 @@ def metal_building(name: str, w: float, d: float, h: float, loc: Tuple[float, fl
     # Roof (gable)
     roof_w = w * 1.1
     roof_d = d + h/12 * 2
-    bpy.ops.mesh.primitive_cube_add(size=(roof_w, roof_d, 0.1), location=(loc[0], loc[1] + d/2 - h/24, h + 0.05))
+    _add_cube((roof_w, roof_d, 0.1), (loc[0], loc[1] + d/2 - h/24, h + 0.05))
     roof = bpy.context.active_object
     roof.name = f"{name}_roof"
     roof.rotation_mode = 'QUATERNION'
@@ -251,13 +271,13 @@ def metal_building(name: str, w: float, d: float, h: float, loc: Tuple[float, fl
     roof.data.materials.clear()
     roof.data.materials.append(mat(mat_name))
     # Roll-up door
-    bpy.ops.mesh.primitive_cube_add(size=(3, 4, 2.5), location=(loc[0] - w/2 + 1.5, loc[1], h/2))
+    _add_cube((3, 4, 2.5), (loc[0] - w/2 + 1.5, loc[1], h/2))
     door = bpy.context.active_object
     door.name = f"{name}_door"
     door.data.materials.clear()
     door.data.materials.append(mat("steel_grey"))
     # Man door
-    bpy.ops.mesh.primitive_cube_add(size=(1, 2, 2), location=(loc[0] + w/2 - 0.5, loc[1], h/2))
+    _add_cube((1, 2, 2), (loc[0] + w/2 - 0.5, loc[1], h/2))
     mdoor = bpy.context.active_object
     mdoor.name = f"{name}_mdoor"
     mdoor.data.materials.clear()
@@ -282,11 +302,11 @@ def pipe_rack(name: str, start: Tuple[float, float, float], end: Tuple[float, fl
     num_bents = int(length / bent_spacing) + 1
     for i in range(num_bents):
         t = i / (num_bents - 1) if num_bents > 1 else 0
-        loc = start + t * direction
+        loc = Vector(start) + t * direction
         # Bent posts
         for j in range(2):
             post_loc = (loc[0] + (-1 if j == 0 else 1) * bent_w/2, loc[1], height/2)
-            bpy.ops.mesh.primitive_cube_add(size=(bent_w, bent_d, height), location=post_loc)
+            _add_cube((bent_w, bent_d, height), post_loc)
             post = bpy.context.active_object
             post.name = f"{name}_bent_{i}_post_{j}"
             post.data.materials.clear()
@@ -294,44 +314,64 @@ def pipe_rack(name: str, start: Tuple[float, float, float], end: Tuple[float, fl
         # Cross beams
         for k in range(tiers):
             beam_h = height * (k + 1) / (tiers + 1)
-            bpy.ops.mesh.primitive_cube_add(size=(bent_w*2, bent_d, 0.2), location=(loc[0], loc[1], beam_h))
+            _add_cube((bent_w*2, bent_d, 0.2), (loc[0], loc[1], beam_h))
             beam = bpy.context.active_object
             beam.name = f"{name}_bent_{i}_beam_{k}"
             beam.data.materials.clear()
             beam.data.materials.append(mat("steel_grey"))
 
 def fence(name: str, w: float, d: float, h: float = 2.4):
-    """Create a chain-link fence."""
+    """Perimeter chain-link fence only (posts on the four sides, not a filled grid).
+    A filled w/spacing by d/spacing grid hung the 400 x 250 m station on Blender 5.3."""
     # ESTIMATE: Post spacing and dimensions
     post_spacing = 3.0
     post_r = 0.05
-    num_posts_w = int(w / post_spacing) + 1
-    num_posts_d = int(d / post_spacing) + 1
-    # Posts
+    num_posts_w = max(int(w / post_spacing) + 1, 2)
+    num_posts_d = max(int(d / post_spacing) + 1, 2)
+
+    def _post(x, y, i, j):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=post_r, depth=h, location=(x, y, h/2))
+        post = bpy.context.active_object
+        post.name = f"{name}_post_{i}_{j}"
+        post.data.materials.clear()
+        post.data.materials.append(mat("steel_grey"))
+        return post
+
     for i in range(num_posts_w):
-        for j in range(num_posts_d):
-            x = -w/2 + i * post_spacing
-            y = -d/2 + j * post_spacing
-            bpy.ops.mesh.primitive_cylinder_add(vertices=8, radius=post_r, depth=h, location=(x, y, h/2))
-            post = bpy.context.active_object
-            post.name = f"{name}_post_{i}_{j}"
-            post.data.materials.clear()
-            post.data.materials.append(mat("steel_grey"))
-    # Mesh (simplified as a plane with transparency)
-    bpy.ops.mesh.primitive_plane_add(size=(w, d), location=(0, 0, h/2))
-    mesh = bpy.context.active_object
-    mesh.name = f"{name}_mesh"
-    mesh.scale.z = 0.1
-    mesh.data.materials.clear()
-    mesh_mat = mat("fence")
-    mesh_mat.blend_method = 'BLEND'
-    mesh_mat.use_screen_refraction = True
-    mesh_mat.transmission_alpha = 0.5
-    mesh.data.materials.append(mesh_mat)
+        x = -w/2 + i * post_spacing
+        _post(x, -d/2, i, 0)
+        _post(x, d/2, i, num_posts_d - 1)
+    for j in range(1, num_posts_d - 1):
+        y = -d/2 + j * post_spacing
+        _post(-w/2, y, 0, j)
+        _post(w/2, y, num_posts_w - 1, j)
+    # Four vertical chain-link panels (a default plane is XY, so rotate it upright)
+    for i, (sx, sy, loc, rot) in enumerate((
+        (w, h, (0.0, -d/2, h/2), (math.pi / 2, 0.0, 0.0)),
+        (w, h, (0.0, d/2, h/2), (math.pi / 2, 0.0, 0.0)),
+        (d, h, (-w/2, 0.0, h/2), (math.pi / 2, 0.0, math.pi / 2)),
+        (d, h, (w/2, 0.0, h/2), (math.pi / 2, 0.0, math.pi / 2)),
+    )):
+        _add_plane((sx, sy), loc)
+        bpy.context.active_object.rotation_euler = rot
+        panel = bpy.context.active_object
+        panel.name = f"{name}_mesh_{i}"
+        panel.data.materials.clear()
+        mesh_mat = mat("fence")
+        try:
+            mesh_mat.blend_method = 'BLEND'
+        except Exception:
+            pass
+        if hasattr(mesh_mat, 'use_screen_refraction'):
+            mesh_mat.use_screen_refraction = True
+        if hasattr(mesh_mat, 'transmission_alpha'):
+            mesh_mat.transmission_alpha = 0.5
+        panel.data.materials.append(mesh_mat)
+
 
 def gravel_pad(name: str, w: float, d: float):
     """Create a gravel pad."""
-    bpy.ops.mesh.primitive_cube_add(size=(w, d, 0.1), location=(0, 0, 0.05))
+    _add_cube((w, d, 0.1), (0, 0, 0.05))
     pad = bpy.context.active_object
     pad.name = name
     pad.data.materials.clear()
@@ -356,7 +396,7 @@ def stack(name: str, r: float, h: float, loc: Tuple[float, float, float]):
         flange.data.materials.append(mat("steel_grey"))
     # Ladder
     ladder_h = h * 0.8
-    bpy.ops.mesh.primitive_cube_add(size=(0.1, 0.1, ladder_h), location=(loc[0] + r*0.9, loc[1], ladder_h/2))
+    _add_cube((0.1, 0.1, ladder_h), (loc[0] + r*0.9, loc[1], ladder_h/2))
     ladder = bpy.context.active_object
     ladder.name = f"{name}_ladder"
     ladder.data.materials.clear()
@@ -374,7 +414,7 @@ def light_pole(loc: Tuple[float, float, float]):
     pole.data.materials.append(mat("steel_grey"))
     # Light fixture
     fixture_loc = (loc[0], loc[1], pole_h + 0.5)
-    bpy.ops.mesh.primitive_cube_add(size=(0.5, 0.5, 0.2), location=fixture_loc)
+    _add_cube((0.5, 0.5, 0.2), fixture_loc)
     fixture = bpy.context.active_object
     fixture.name = "light_fixture"
     fixture.data.materials.clear()
@@ -399,28 +439,43 @@ def tri_count():
     return sum(len(p.vertices) - 2 for obj in bpy.data.objects if obj.type == 'MESH' for p in obj.data.polygons)
 
 def export_glb(path: str):
-    """Export scene as GLB with Y-up."""
-    bpy.ops.export_scene.gltf(
-        filepath=path,
-        export_format='GLB',
-        export_yup=True,
-        export_apply=True,
-        export_materials='PRINCIPLED',
-        export_colors=True
-    )
+    """Export scene as GLB with Y-up. Works on Blender 4.x and 5.x
+    (5.x dropped export_colors and export_materials='PRINCIPLED')."""
+    os.makedirs(os.path.dirname(os.path.abspath(path)) or ".", exist_ok=True)
+    kwargs = dict(filepath=path, export_format='GLB', export_apply=True)
+    try:
+        bpy.ops.export_scene.gltf(**kwargs, export_yup=True)
+    except TypeError:
+        bpy.ops.export_scene.gltf(**kwargs)
 
 def render_preview(path: str):
-    """Render a preview image with Eevee or Workbench."""
-    # Add sun
-    bpy.ops.object.light_add(type='SUN', location=(10, -10, 20))
+    """Render a preview image with Workbench, camera framed on every mesh.
+    A fixed (15, -15, 15) camera sat inside 30–180 m models and wrote a black PNG."""
+    meshes = [o for o in bpy.data.objects if o.type == 'MESH']
+    if not meshes:
+        raise RuntimeError('render_preview: no mesh objects')
+    mins = Vector((1e9, 1e9, 1e9))
+    maxs = Vector((-1e9, -1e9, -1e9))
+    for o in meshes:
+        for c in o.bound_box:
+            wco = o.matrix_world @ Vector(c)
+            mins = Vector((min(mins.x, wco.x), min(mins.y, wco.y), min(mins.z, wco.z)))
+            maxs = Vector((max(maxs.x, wco.x), max(maxs.y, wco.y), max(maxs.z, wco.z)))
+    center = (mins + maxs) / 2.0
+    diag = (maxs - mins).length or 10.0
+    dist = max(diag * 1.35, 8.0)
+    loc = center + Vector((dist * 0.75, -dist * 0.95, max(dist * 0.55, (maxs.z - mins.z) * 0.8 + 4.0)))
+    bpy.ops.object.light_add(type='SUN', location=loc)
     sun = bpy.context.active_object
     sun.name = "sun"
     sun.data.energy = 5.0
-    # Add camera
-    bpy.ops.object.camera_add(location=(15, -15, 15), rotation=(math.radians(60), 0, math.radians(-45)))
+    bpy.ops.object.camera_add(location=loc)
     cam = bpy.context.active_object
     cam.name = "preview_camera"
+    cam.rotation_euler = (center - loc).to_track_quat('-Z', 'Y').to_euler()
     cam.data.lens = 35
+    cam.data.clip_start = max(0.1, dist / 200.0)
+    cam.data.clip_end = max(dist * 20.0, 1000.0)
     bpy.context.scene.camera = cam
     # Set up render
     scene = bpy.context.scene
@@ -430,6 +485,18 @@ def render_preview(path: str):
     scene.render.image_settings.color_mode = 'RGB'
     # Blender 4.5: BLENDER_EEVEE is now BLENDER_EEVEE_NEXT; Workbench is fast and reliable headless
     scene.render.engine = 'BLENDER_WORKBENCH'
+    try:
+        sh = scene.display.shading
+        sh.light = 'STUDIO'
+        sh.color_type = 'MATERIAL'
+        sh.show_cavity = True
+        try:
+            sh.background_type = 'VIEWPORT'
+            sh.background_color = (0.55, 0.58, 0.60)
+        except Exception:
+            pass
+    except Exception:
+        pass
     # Render
     os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     bpy.context.scene.render.filepath = os.path.abspath(path)

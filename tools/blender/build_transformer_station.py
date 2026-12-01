@@ -2,9 +2,10 @@ import argparse
 import math
 import os
 import sys
+import bpy
 
 # Add the kit module to the path
-sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import (
     reset_scene, mat, box, cyl, pipe, valve, vessel_v, vessel_h, tank, bund, metal_building,
     pipe_rack, fence, gravel_pad, stack, light_pole, join_by_material, tri_count, export_glb,
@@ -144,8 +145,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--out', required=True, help='Output GLB path')
     parser.add_argument('--preview', help='Preview PNG path (optional)')
-    args = parser.parse_args()
-
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    args = parser.parse_args(argv)
     build_transformer_station()
 
     # Join meshes by material

@@ -15,9 +15,10 @@ import argparse
 import math
 import os
 import sys
+import bpy
 
 # Add the kit module to the path
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import (  # noqa: E402
     reset_scene, parse_args, mat, box, cyl, pipe, valve, vessel_v, vessel_h,
     tank, bund, metal_building, pipe_rack, fence, gravel_pad, stack, light_pole,

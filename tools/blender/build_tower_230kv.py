@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build 230 kV transmission towers for Ontario grid game."""
 import sys
+import bpy
 import os
-sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import reset_scene, mat, box, cyl, join_by_material, tri_count, export_glb, render_preview
 
 # ESTIMATE: Tower dimensions based on typical 230 kV lattice towers
@@ -102,8 +103,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--out", required=True, help="Output GLB path")
     parser.add_argument("--preview", help="Preview PNG path (optional)")
-    args = parser.parse_args()
-
+    argv = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else sys.argv[1:]
+    args = parser.parse_args(argv)
     # Build the tower
     tower_col = build_lattice_tower()
 

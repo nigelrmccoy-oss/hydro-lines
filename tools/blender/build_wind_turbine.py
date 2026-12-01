@@ -8,6 +8,7 @@ import bmesh
 from mathutils import Vector
 
 # Import the kit functions
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import (
     reset_scene,
     parse_args,
@@ -141,8 +142,9 @@ def create_substation():
 
     # Create transformer
     bpy.ops.mesh.primitive_cube_add(
-        size=transformer_size,
-        location=(0, -5, transformer_size[2] / 2)
+        size=1.0,
+        location=(0, -5, transformer_size[2] / 2),
+        scale=transformer_size
     )
     transformer = bpy.context.active_object
     transformer.name = "transformer"
@@ -151,8 +153,9 @@ def create_substation():
 
     # Create dead-end structure (simplified as box)
     bpy.ops.mesh.primitive_cube_add(
-        size=structure_size,
-        location=(0, 0, structure_size[2] / 2)
+        size=1.0,
+        location=(0, 0, structure_size[2] / 2),
+        scale=structure_size
     )
     structure = bpy.context.active_object
     structure.name = "structure"
@@ -161,8 +164,9 @@ def create_substation():
 
     # Create control building
     bpy.ops.mesh.primitive_cube_add(
-        size=building_size,
-        location=(0, 5, building_size[2] / 2)
+        size=1.0,
+        location=(0, 5, building_size[2] / 2),
+        scale=building_size
     )
     building = bpy.context.active_object
     building.name = "building"
