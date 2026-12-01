@@ -50,6 +50,31 @@ STACK_HEIGHT = 60.0
 # ESTIMATE: Duct dimensions
 DUCT_RADIUS = 2.0
 
+# ESTIMATE: Transformer dimensions
+TRANSFORMER_WIDTH = 8.0
+TRANSFORMER_DEPTH = 6.0
+TRANSFORMER_HEIGHT = 12.0
+
+# ESTIMATE: Switchyard dimensions
+SWITCHYARD_WIDTH = 80.0
+SWITCHYARD_DEPTH = 60.0
+SWITCHYARD_HEIGHT = 20.0
+
+# ESTIMATE: Gas metering skid dimensions
+GAS_SKID_WIDTH = 15.0
+GAS_SKID_DEPTH = 10.0
+GAS_SKID_HEIGHT = 6.0
+
+# ESTIMATE: Water treatment building dimensions
+WATER_BUILDING_WIDTH = 25.0
+WATER_BUILDING_DEPTH = 15.0
+WATER_BUILDING_HEIGHT = 10.0
+
+# ESTIMATE: Admin building dimensions
+ADMIN_BUILDING_WIDTH = 30.0
+ADMIN_BUILDING_DEPTH = 20.0
+ADMIN_BUILDING_HEIGHT = 12.0
+
 def create_gas_turbine_hall(name: str, loc: tuple[float, float, float]):
     """Create a gas turbine hall with exhaust duct."""
     # Main hall structure
@@ -129,6 +154,90 @@ def create_stack(name: str, loc: tuple[float, float, float]):
     stack_obj = stack(name, STACK_RADIUS, STACK_HEIGHT, loc)
     return stack_obj
 
+def create_transformer(name: str, loc: tuple[float, float, float]):
+    """Create a step-up transformer."""
+    # Transformer tank
+    tank_obj = box(f"{name}_tank", (TRANSFORMER_WIDTH, TRANSFORMER_DEPTH, TRANSFORMER_HEIGHT), loc, "steel_grey")
+    tank_obj.location.z = TRANSFORMER_HEIGHT / 2
+
+    # ESTIMATE: Cooling radiators
+    for i in range(2):
+        rad_loc = (
+            loc[0] + (-1 if i == 0 else 1) * (TRANSFORMER_WIDTH / 2 + 2),
+            loc[1],
+            loc[2] + TRANSFORMER_HEIGHT / 2
+        )
+        rad = box(f"{name}_radiator_{i}", (4.0, TRANSFORMER_DEPTH, 2.0), rad_loc, "steel_grey")
+
+    return tank_obj
+
+def create_switchyard(name: str, loc: tuple[float, float, float]):
+    """Create a switchyard with circuit breakers and buswork."""
+    # Switchyard base
+    base = box(f"{name}_base", (SWITCHYARD_WIDTH, SWITCHYARD_DEPTH, 2.0), loc, "concrete")
+    base.location.z = 1.0
+
+    # ESTIMATE: Circuit breaker structures
+    for i in range(4):
+        cb_loc = (
+            loc[0] + (-1 if i < 2 else 1) * (SWITCHYARD_WIDTH / 3),
+            loc[1] + (-1 if i % 2 == 0 else 1) * (SWITCHYARD_DEPTH / 3),
+            loc[2] + SWITCHYARD_HEIGHT / 2
+        )
+        cb = box(f"{name}_cb_{i}", (8.0, 6.0, SWITCHYARD_HEIGHT), cb_loc, "steel_grey")
+
+    # ESTIMATE: Buswork (simplified as beams)
+    for i in range(3):
+        beam_loc = (
+            loc[0],
+            loc[1] + (-1 if i == 0 else 1) * (SWITCHYARD_DEPTH / 2),
+            loc[2] + SWITCHYARD_HEIGHT / 2
+        )
+        beam = box(f"{name}_beam_{i}", (SWITCHYARD_WIDTH, 0.5, 0.5), beam_loc, "steel_grey")
+
+    return base
+
+def create_gas_metering_skid(name: str, loc: tuple[float, float, float]):
+    """Create a gas metering and regulation skid."""
+    # Main skid structure
+    skid = box(f"{name}_skid", (GAS_SKID_WIDTH, GAS_SKID_DEPTH, GAS_SKID_HEIGHT), loc, "steel_grey")
+    skid.location.z = GAS_SKID_HEIGHT / 2
+
+    # ESTIMATE: Metering components
+    meter_loc = (loc[0], loc[1] - GAS_SKID_DEPTH / 4, loc[2] + GAS_SKID_HEIGHT / 2)
+    meter = cyl(f"{name}_meter", 2.0, 4.0, meter_loc, "steel_grey")
+
+    # ESTIMATE: Piping
+    pipe_points = [
+        (loc[0] - GAS_SKID_WIDTH / 2, loc[1], loc[2] + GAS_SKID_HEIGHT / 2),
+        (loc[0] + GAS_SKID_WIDTH / 2, loc[1], loc[2] + GAS_SKID_HEIGHT / 2)
+    ]
+    pipe(f"{name}_pipe", pipe_points, 0.5, "pipe_grey")
+
+    return skid
+
+def create_water_treatment_building(name: str, loc: tuple[float, float, float]):
+    """Create a water treatment building."""
+    # Main building
+    building = metal_building(f"{name}", WATER_BUILDING_WIDTH, WATER_BUILDING_DEPTH, WATER_BUILDING_HEIGHT, loc, "cladding_beige")
+
+    # ESTIMATE: Water tanks
+    tank_loc = (loc[0], loc[1] + WATER_BUILDING_DEPTH / 2 + 5, loc[2] + WATER_BUILDING_HEIGHT / 2)
+    tank(f"{name}_tank", 6.0, 8.0, tank_loc, "floating")
+
+    return building
+
+def create_admin_building(name: str, loc: tuple[float, float, float]):
+    """Create an administration building."""
+    # Main building
+    building = metal_building(f"{name}", ADMIN_BUILDING_WIDTH, ADMIN_BUILDING_DEPTH, ADMIN_BUILDING_HEIGHT, loc, "cladding_beige")
+
+    # ESTIMATE: Parking lot
+    parking_loc = (loc[0], loc[1] - ADMIN_BUILDING_DEPTH / 2 - 5, loc[2])
+    gravel_pad(f"{name}_parking", ADMIN_BUILDING_WIDTH * 1.5, ADMIN_BUILDING_DEPTH * 1.2)
+
+    return building
+
 def create_site_layout():
     """Create the overall site layout with buildings and infrastructure."""
     # Reset scene
@@ -189,6 +298,42 @@ def create_site_layout():
     light_pole((SITE_WIDTH / 2, -SITE_DEPTH / 2, 0))
     light_pole((-SITE_WIDTH / 2, SITE_DEPTH / 2, 0))
     light_pole((SITE_WIDTH / 2, SITE_DEPTH / 2, 0))
+
+    # ESTIMATE: Add remaining infrastructure
+    # Step-up transformers (2 of them)
+    trans1_loc = (-SITE_WIDTH / 4 + GT_HALL_WIDTH / 2 + 15, SITE_DEPTH / 4, 0)
+    trans2_loc = (SITE_WIDTH / 4 - GT_HALL_WIDTH / 2 - 15, SITE_DEPTH / 4, 0)
+    create_transformer("transformer_1", trans1_loc)
+    create_transformer("transformer_2", trans2_loc)
+
+    # Switchyard
+    switchyard_loc = (0, SITE_DEPTH / 2 - 20, 0)
+    create_switchyard("switchyard", switchyard_loc)
+
+    # Gas metering skid (near fence)
+    gas_skid_loc = (-SITE_WIDTH / 2 + 5, -SITE_DEPTH / 2 + 5, 0)
+    create_gas_metering_skid("gas_skid", gas_skid_loc)
+
+    # Water treatment building
+    water_loc = (SITE_WIDTH / 4, -SITE_DEPTH / 4, 0)
+    create_water_treatment_building("water_treatment", water_loc)
+
+    # Admin building
+    admin_loc = (-SITE_WIDTH / 4, -SITE_DEPTH / 4, 0)
+    create_admin_building("admin", admin_loc)
+
+    # ESTIMATE: Connect transformers to switchyard
+    trans_pipe_points = [
+        (trans1_loc[0] + TRANSFORMER_WIDTH / 2, trans1_loc[1], trans1_loc[2] + TRANSFORMER_HEIGHT / 2),
+        (switchyard_loc[0] - SWITCHYARD_WIDTH / 2, switchyard_loc[1], switchyard_loc[2] + SWITCHYARD_HEIGHT / 2)
+    ]
+    pipe("trans_line_1", trans_pipe_points, 1.0, "steel_grey")
+
+    trans_pipe_points2 = [
+        (trans2_loc[0] - TRANSFORMER_WIDTH / 2, trans2_loc[1], trans2_loc[2] + TRANSFORMER_HEIGHT / 2),
+        (switchyard_loc[0] + SWITCHYARD_WIDTH / 2, switchyard_loc[1], switchyard_loc[2] + SWITCHYARD_HEIGHT / 2)
+    ]
+    pipe("trans_line_2", trans_pipe_points2, 1.0, "steel_grey")
 
 def main():
     """Main entry point."""
