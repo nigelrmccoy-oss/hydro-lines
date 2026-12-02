@@ -52,12 +52,14 @@ export function createEngine(model, gens, profiles) {
     for (const br of model.branches) { const on = !state.out.has(br.id) && !island[idx[br.a]]; const f = on ? (th[idx[br.a]] - th[idx[br.b]]) / br.x_pu * model.base_mva : 0; flows[br.id] = f; loading[br.id] = Math.abs(f) / br.limit_mw; }
     const ifs = model.interfaces.map(I => { const f = I.branches.reduce((s, [id, sg]) => s + sg * (flows[id] || 0), 0); const lim = f >= 0 ? I.ttc_mw : (I.ttc_rev_mw ?? I.ttc_mw); return { id: I.id, name: I.name, flow: f, ttc: lim, loading: Math.abs(f) / lim }; });
     const over = model.branches.filter(b => loading[b.id] > 1).map(b => b.id);
-    const gen = units.reduce((s, u) => s + Math.min(state.mw[u.id] || 0, cap(u)), 0), load = L.reduce((a, b) => a + b, 0);
-    return { flows, loading, interfaces: ifs, overloads: over, island: B.filter((_, i) => island[i]).map(b => b.id), shed, spill, imbalance, slackMW: -imbalance, gen, load,
-      exportMI: state.export.MICHIGAN, exportNY: state.export['NEW-YORK'], otherExport: otherExport(), score: score(over, ifs, imbalance, shed) };
+    const isl = new Set(B.filter((_, i) => island[i]).map(b => b.id));
+    const gen = units.reduce((s, u) => s + (isl.has(u.bus) ? 0 : Math.min(state.mw[u.id] || 0, cap(u))), 0), load = L.reduce((a, b) => a + b, 0);
+    const slackMW = -(imbalance - spill + shed);
+    return { flows, loading, interfaces: ifs, overloads: over, island: B.filter((_, i) => island[i]).map(b => b.id), shed, spill, imbalance, slackMW, gen, load,
+      exportMI: state.export.MICHIGAN, exportNY: state.export['NEW-YORK'], otherExport: otherExport(), score: score(over, ifs, imbalance, shed, spill) };
   }
-  function score(over, ifs, imb, shed) { // 100 = no overloads, balanced; each overload/interface breach and MW of slack/shed costs points
-    return Math.max(0, Math.round(100 - 15 * over.length - 10 * ifs.filter(i => i.loading > 1).length - Math.abs(imb) / 100 - shed / 20));
+  function score(over, ifs, imb, shed, spill = 0) { // 100 = no overloads, balanced; each overload/interface breach and MW of slack/shed/spill costs points
+    return Math.max(0, Math.round(100 - 15 * over.length - 10 * ifs.filter(i => i.loading > 1).length - Math.abs(imb) / 100 - shed / 20 - spill / 20));
   }
   /** Move dispatchable gas/hydro/storage units (pro rata to headroom or output) until the imbalance is ~0. */
   function autoBalance() {

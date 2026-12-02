@@ -19,4 +19,8 @@ ok(Math.abs(trip.flows['BRU-LON']) > Math.abs(base.flows['BRU-LON']), 'flow shif
 E.state.export.MICHIGAN = 3000; const big = E.solve(); ok(big.interfaces.find(i => i.id === 'ON-MI').loading > 1, 'MI 3000 MW export breaches TTC'); E.setDay(E.state.day, 18);
 E.state.loadMult = 1.2; const imb = E.autoBalance(); console.log('load x1.2 autoBalance residual', imb.toFixed(0)); E.state.loadMult = 1;
 for (const d of Object.keys(E.days)) { E.setDay(d, 19); const r = E.solve(); console.log('day', d, 'h19 load', r.load.toFixed(0), 'imbalance', r.imbalance.toFixed(0), 'overloads', r.overloads.length); }
+E.setDay('2026-11-16', 18); const b0 = E.solve(); for (const id of ['BRU-MIL', 'BRU-LON', 'BRU-ORA']) E.toggleBranch(id);
+const ri = E.solve(); console.log('bruce island spill', ri.spill.toFixed(0), 'gen', ri.gen.toFixed(0), 'score', ri.score);
+ok(ri.island.includes('BRUCE'), 'Bruce islanded'); ok(ri.spill > 3000, 'spill large'); ok(ri.gen < b0.gen - 3000, 'gen excludes islanded'); ok(ri.score < b0.score, 'score drops');
+for (const id of ['BRU-MIL', 'BRU-LON', 'BRU-ORA']) E.toggleBranch(id);
 console.log(fails.length ? 'ENGINE FAIL ' + fails.join('; ') : 'ENGINE PASS'); process.exit(fails.length ? 1 : 0);
