@@ -2,10 +2,41 @@ import argparse
 import math
 import os
 import sys
-
+import bmesh  # Import bmesh module
 import bpy
-import bmesh
-from mathutils import Vector
+from mathutils import Vector, Euler
+
+def _nig_safe_link(objs, obj):
+    if obj is None:
+        return None
+    try:
+        if obj.name in objs:
+            return None
+    except Exception:
+        pass
+    try:
+        return objs.link(obj)
+    except RuntimeError as e:
+        if "already in collection" in str(e).lower():
+            return None
+        raise
+
+
+def _nig_safe_unlink(objs, obj):
+    if obj is None:
+        return None
+    try:
+        if obj.name not in objs:
+            return None
+    except Exception:
+        pass
+    try:
+        return objs.unlink(obj)
+    except RuntimeError as e:
+        if "not in collection" in str(e).lower():
+            return None
+        raise
+
 
 # Import the kit functions
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -99,31 +130,66 @@ def create_wind_turbine():
     nacelle.parent = rotor
     spinner.parent = rotor
 
-    # Create 3 blades (simplified as tapered cylinders)
+    # Create 3 blades with realistic taper and twist
     for i in range(3):
         angle = i * 2 * math.pi / 3
-        blade_loc = (
+
+        # Create blade as a mesh with taper and twist
+        bpy.ops.mesh.primitive_cylinder_add(
+            vertices=32,
+            radius=blade_root_radius,
+            depth=blade_length,
+            location=(0, 0, 0)
+        )
+        blade = bpy.context.active_object
+        blade.name = f"blade_{i}"
+
+        # Apply taper (reduce radius along length)
+        bmesh_obj = bmesh.new()
+        bmesh_obj.from_mesh(blade.data)
+        for v in bmesh_obj.verts:
+            # Scale radius based on position along blade
+            z_pos = v.co.z
+            taper_factor = 1.0 - (z_pos / blade_length) * 0.7  # 70% taper
+            v.co.x *= taper_factor
+            v.co.y *= taper_factor
+        bmesh_obj.to_mesh(blade.data)
+        bmesh_obj.free()
+
+        # Apply twist (rotate blade along length)
+        for v in blade.data.vertices:
+            z_pos = v.co.z
+            twist_angle = (z_pos / blade_length) * (math.pi / 4)  # 45 degree twist
+            v.co.rotate(Euler((0, 0, twist_angle)))
+
+        # Position and orient blade
+        blade.location = (
             blade_length * math.cos(angle),
             blade_length * math.sin(angle),
             tower_height + nacelle_length / 2
         )
-
-        # Create blade (tapered cylinder)
-        bpy.ops.mesh.primitive_cylinder_add(
-            vertices=16,
-            radius=blade_root_radius,
-            depth=blade_length,
-            location=blade_loc
-        )
-        blade = bpy.context.active_object
-        blade.name = f"blade_{i}"
         blade.rotation_mode = 'QUATERNION'
         blade.rotation_quaternion = Vector((math.cos(angle), math.sin(angle), 0)).to_track_quat('Z', 'Y')
+
         blade.data.materials.clear()
         blade.data.materials.append(mat("pipe_yellow"))
 
         # Parent blade to rotor
         blade.parent = rotor
+
+def move_to_collection(obj, collection_name):
+    """Move an object to a specific collection."""
+    # Get or create the collection
+    if collection_name not in bpy.data.collections:
+        col = bpy.data.collections.new(collection_name)
+        bpy.context.scene.collection.children.link(col)
+    else:
+        col = bpy.data.collections[collection_name]
+
+    # Move object to collection
+    for c in obj.users_collection:
+        _nig_safe_unlink(c.objects, obj)
+    _nig_safe_link(col.objects, obj)
 
 def create_substation():
     """Create a small wind farm collector substation."""
@@ -140,6 +206,10 @@ def create_substation():
     # Fence: 20 m x 20 m, 2.4 m tall
     fence_size = (20.0, 20.0, 2.4)
 
+    # Create substation collection
+    substation_col = bpy.data.collections.new("substation")
+    bpy.context.scene.collection.children.link(substation_col)
+
     # Create transformer
     bpy.ops.mesh.primitive_cube_add(
         size=1.0,
@@ -150,6 +220,7 @@ def create_substation():
     transformer.name = "transformer"
     transformer.data.materials.clear()
     transformer.data.materials.append(mat("steel_grey"))
+    move_to_collection(transformer, "substation")
 
     # Create dead-end structure (simplified as box)
     bpy.ops.mesh.primitive_cube_add(
@@ -161,6 +232,7 @@ def create_substation():
     structure.name = "structure"
     structure.data.materials.clear()
     structure.data.materials.append(mat("steel_grey"))
+    move_to_collection(structure, "substation")
 
     # Create control building
     bpy.ops.mesh.primitive_cube_add(
@@ -172,6 +244,7 @@ def create_substation():
     building.name = "building"
     building.data.materials.clear()
     building.data.materials.append(mat("cladding_beige"))
+    move_to_collection(building, "substation")
 
     # Create fence
     fence("fence", fence_size[0], fence_size[1], fence_size[2])
@@ -196,6 +269,8 @@ def main():
     args = parse_args()
     export_glb(args.out)
     if args.preview:
+        # Add a camera before rendering a preview
+        bpy.ops.object.camera_add(location=(0, 0, 10), rotation=(math.pi / 4, 0, 0))
         render_preview(args.preview)
 
 if __name__ == "__main__":
