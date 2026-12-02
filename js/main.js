@@ -91,7 +91,7 @@ function update(list = true) {
   $('kpis').innerHTML = k('Score', R.score, R.score < 70 ? 'bad' : '') + k('Load (model)', Math.round(R.load) + ' MW') + k('Generation', Math.round(R.gen) + ' MW') + k('REST/slack', `${Math.round(R.slackMW)} MW`, Math.abs(R.slackMW) > 1500 ? 'warn' : '') +
     k('MI', `${R.exportMI > 0 ? 'export' : 'import'} ${Math.abs(R.exportMI)} MW`, I['ON-MI'].loading > 1 ? 'bad' : '') + k('NY', `${R.exportNY > 0 ? 'export' : 'import'} ${Math.abs(R.exportNY)} MW`, I['ON-NY'].loading > 1 ? 'bad' : '') +
     ['FETT', 'QFW'].map(n => k(n, `${Math.round(I[n].flow)} / ${I[n].ttc} MW`, I[n].loading > 1 ? 'bad' : I[n].loading > 0.8 ? 'warn' : '')).join('') +
-    k('Overloads', R.overloads.length ? R.overloads.join(', ') : 'none', R.overloads.length ? 'bad' : '') + (R.shed ? k('Islanded load', Math.round(R.shed) + ' MW', 'bad') : '') + k('', '<span class="est">limits & reactances ESTIMATE</span>');
+    k('Overloads', R.overloads.length ? R.overloads.join(', ') : 'none', R.overloads.length ? 'bad' : '') + (R.shed ? k('Islanded load', Math.round(R.shed) + ' MW', 'bad') : '') + (R.spill ? k('Spill', Math.round(R.spill) + ' MW', 'bad') : '') + k('', '<span class="est">limits & reactances ESTIMATE</span>');
   if (list) dispatchList(); syncControls(); hs.set('day', E.state.day); hs.set('hour', E.state.hour); writeHash();
   if (fp.dataset.open?.startsWith('br:')) openId(fp.dataset.open, false);
 }
