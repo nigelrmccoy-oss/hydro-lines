@@ -95,11 +95,11 @@ function update(list = true) {
   if (list) dispatchList(); syncControls(); hs.set('day', E.state.day); hs.set('hour', E.state.hour); writeHash();
   if (fp.dataset.open?.startsWith('br:')) openId(fp.dataset.open, false);
 }
-$('day').onchange = e => { E.setDay(e.target.value, E.state.hour); update(); };
+$('day').onchange = e => { E.clearOverrides(); E.setDay(e.target.value, E.state.hour, { reset: true }); update(); };
 $('hour').oninput = e => { E.setDay(E.state.day, +e.target.value); update(); };
 $('lm').oninput = e => { E.state.loadMult = +e.target.value; update(false); };
 $('mi').oninput = e => { E.state.export.MICHIGAN = +e.target.value; update(false); }; $('ny').oninput = e => { E.state.export['NEW-YORK'] = +e.target.value; update(false); };
-$('bal').onclick = () => { E.autoBalance(); update(); }; $('reset').onclick = () => { E.state.loadMult = 1; E.state.out.clear(); E.setDay(E.state.day, E.state.hour); update(); };
+$('bal').onclick = () => { E.autoBalance(); update(); }; $('reset').onclick = () => { E.state.loadMult = 1; E.state.out.clear(); E.clearOverrides(); E.setDay(E.state.day, E.state.hour, { reset: true }); update(); };
 let timer = null; $('play').onclick = () => { if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶'; return; } $('play').textContent = '❚❚'; timer = setInterval(() => { E.setDay(E.state.day, E.state.hour % 24 + 1); update(); }, 1500); };
 
 // ---------- popups: registry-style Name / Type / Value table ----------

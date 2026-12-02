@@ -4,10 +4,34 @@ export function createEngine(model, gens, profiles) {
   const B = model.buses, idx = Object.fromEntries(B.map((b, i) => [b.id, i])), slack = idx[model.slack];
   const units = gens.units, days = Object.fromEntries(profiles.days.map(d => [d.id, d]));
   const state = { day: profiles.default, hour: 18, loadMult: 1, mw: {}, avail: {}, export: { MICHIGAN: 0, 'NEW-YORK': 0 }, out: new Set() };
-  function setDay(id, hour = state.hour) {
+  const overrides = new Set(); // Track user-overridden unit ids
+  const overrideHour = new Map(); // Track the hour when each unit was overridden
+  function setDay(id, hour = state.hour, opts = {}) {
     state.day = id; state.hour = hour; const d = days[id], h = hour - 1;
     const ref = days[profiles.default];
-    for (const u of units) { state.avail[u.id] ??= true; state.mw[u.id] = Math.min(u.out_h[h] || 0, cap(u)); }
+    // Clear overrides and reset MW values from profile if reset flag is set
+    if (opts.reset) {
+      overrides.clear();
+      for (const u of units) {
+        state.avail[u.id] ??= true;
+        // If this unit was overridden, restore from the original hour
+        if (overrideHour.has(u.id)) {
+          const origH = overrideHour.get(u.id) - 1;
+          state.mw[u.id] = Math.min(u.out_h[origH] || 0, cap(u));
+          overrideHour.delete(u.id);
+        } else if (originalMw.has(u.id)) {
+          state.mw[u.id] = originalMw.get(u.id);
+          originalMw.delete(u.id);
+        } else {
+          state.mw[u.id] = Math.min(u.out_h[h] || 0, cap(u));
+        }
+      }
+    } else {
+      for (const u of units) {
+        state.avail[u.id] ??= true;
+        if (!overrides.has(u.id)) state.mw[u.id] = Math.min(u.out_h[h] || 0, cap(u));
+      }
+    }
     const it = (d.intertie_h || ref.intertie_h);
     for (const k of ['MICHIGAN', 'NEW-YORK']) { const a = it[k].actual_flow_h[h]; state.export[k] = d.intertie_h ? Math.round(a ?? it[k].sched_net_export_h[h] ?? 0) : 0; }
     if (d.dispatch === 'auto') autoBalance();
@@ -61,9 +85,10 @@ export function createEngine(model, gens, profiles) {
   function score(over, ifs, imb, shed, spill = 0) { // 100 = no overloads, balanced; each overload/interface breach and MW of slack/shed/spill costs points
     return Math.max(0, Math.round(100 - 15 * over.length - 10 * ifs.filter(i => i.loading > 1).length - Math.abs(imb) / 100 - shed / 20 - spill / 20));
   }
-  /** Move dispatchable gas/hydro/storage units (pro rata to headroom or output) until the imbalance is ~0. */
+  /** Move dispatchable gas/hydro/storage units (pro rata to headroom or output) until the imbalance is ~0.
+   *  Ignores units that have been user-overridden (in overrides set). */
   function autoBalance() {
-    const disp = units.filter(u => ['GAS', 'HYDRO', 'OTHER'].includes(u.fuel) && cap(u) > 0);
+    const disp = units.filter(u => ['GAS', 'HYDRO', 'OTHER'].includes(u.fuel) && cap(u) > 0 && !overrides.has(u.id));
     for (let it = 0; it < 4; it++) {
       const imb = injections().imbalance; if (Math.abs(imb) < 1) break;
       const room = disp.map(u => imb < 0 ? cap(u) - (state.mw[u.id] || 0) : (state.mw[u.id] || 0)), tot = room.reduce((a, b) => a + b, 0); if (tot <= 0) break;
@@ -71,8 +96,10 @@ export function createEngine(model, gens, profiles) {
     }
     return injections().imbalance;
   }
-  const setUnit = (id, mw) => { state.mw[id] = Math.max(0, mw); };
-  const setStation = (st, frac) => { for (const id of st.units) { const u = units.find(x => x.id === id); state.mw[id] = cap(u) * frac; } };
+  const setUnit = (id, mw) => { state.mw[id] = Math.max(0, mw); overrides.add(id); };
+  const originalMw = new Map(); // Track original MW values before overrides
+  const setStation = (st, frac) => { for (const id of st.units) { const u = units.find(x => x.id === id); if (!overrides.has(id)) originalMw.set(id, state.mw[id]); overrideHour.set(id, state.hour); state.mw[id] = cap(u) * frac; overrides.add(id); } };
+  const clearOverrides = () => { overrides.clear(); };
   const toggleBranch = id => { state.out.has(id) ? state.out.delete(id) : state.out.add(id); };
-  return { state, setDay, solve, autoBalance, setUnit, setStation, toggleBranch, cap, loads, days, units, model };
+  return { state, setDay, solve, autoBalance, setUnit, setStation, toggleBranch, clearOverrides, cap, loads, days, units, model };
 }
