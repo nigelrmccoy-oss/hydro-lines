@@ -16,7 +16,7 @@ function writeHash() { try { history.replaceState(null, '', '#' + hs.toString())
 $('views').innerHTML = Object.entries(VIEWS).map(([k, v]) => `<button data-fly="${k}">${v[4]}</button>`).join(''); $('views').onclick = e => e.target.dataset.fly && fly(e.target.dataset.fly);
 fly(VIEWS[hs.get('view')] ? hs.get('view') : 'on', 0);
 
-const [lines, subs, model, gens, prof, hist, planned, reg, srcs] = await Promise.all(['lines.geojson', 'substations.geojson', 'grid_model.json', 'generators.json', 'day_profiles.json', 'history.json', 'planned.geojson', 'registry.json', 'sources.json'].map(f => J('data/' + f)));
+const [lines, subs, model, gens, prof, hist, planned, reg, srcs, crosscheck] = await Promise.all(['lines.geojson', 'substations.geojson', 'grid_model.json', 'generators.json', 'day_profiles.json', 'history.json', 'planned.geojson', 'registry.json', 'sources.json', 'crosscheck.json'].map(f => J('data/' + f)).map(p => p.catch(() => null)));
 const SRC = srcs.sources, srcLinks = ids => (ids || []).map(i => SRC[i] ? `<a href="${esc(SRC[i].url)}" target="_blank" rel="noopener" title="${esc(SRC[i].title)}">[${esc(i)}]</a>` : `[${esc(i)}]`).join(' ');
 const E = createEngine(model, gens, prof);
 const KVC = { 500: '#ff3b3b', 345: '#ff9f1a', 230: '#ffd400', 115: '#3fd0ff' };
@@ -106,15 +106,39 @@ let timer = null; $('play').onclick = () => { if (timer) { clearInterval(timer);
 const row = (n, v, t = typeof v) => `<tr><td>${esc(n)}</td><td>${esc(t)}</td><td>${v}</td></tr>`;
 const flag = b => b ? ' <span class="est">ESTIMATE</span>' : '';
 function table(rec) {
-  if (rec.kind === 'osmline' || rec.kind === 'sub') { const p = rec.p; return [`<h3>${esc(p.name || p.ref || (rec.kind === 'sub' ? 'Substation' : 'Line'))}</h3>`, '<table>', row('kV', esc(p.kvs.join(' / ')), 'kV'), row('operator', esc(p.operator || '—')),
-    ...(p.length_km ? [row('length', p.length_km.toFixed(2) + ' km (segment)', 'km')] : []), ...Object.entries(p.tags).map(([k, v]) => row('osm:' + k, esc(v), 'tag')), row('source', `<a href="${esc(p.source_url)}" target="_blank">${esc(p.osm)}</a> ${srcLinks(['osm'])}`, 'url'), '</table>'].join(''); }
+  if (rec.kind === 'osmline' || rec.kind === 'sub') { const p = rec.p; const osmTags = p.tags ? Object.entries(p.tags).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => row('osm:' + k, esc(v), 'tag')) : [];
+    const check = crosscheck?.substations?.[p.osm]; const checkRow = check ? (() => {
+      const rows = []; let warn = false;
+      if (check.kv && p.kv && check.kv !== p.kv) {
+        rows.push(row('Data check', `OSM: ${check.kv} kV, model: ${p.kv} kV`, 'check'));
+        warn = true;
+      }
+      return rows.length ? `<tr><td colspan="3" style="padding:4px 0;color:var(--warn);font-size:11px;">${warn ? '⚠ ' : ''}Datasets disagree. Both shown, sources linked.</td></tr>` + rows.join('') : '';
+    })() : '';
+    return [`<h3>${esc(p.name || p.ref || (rec.kind === 'sub' ? 'Substation' : 'Line'))}</h3>`, '<table>', row('kV', esc(p.kvs.join(' / ')), 'kV'), row('operator', esc(p.operator || '—')),
+      ...(p.length_km ? [row('length', p.length_km.toFixed(2) + ' km (segment)', 'km')] : []), checkRow, row('source', `<a href="${esc(p.source_url)}" target="_blank">View on OpenStreetMap</a> (${esc(p.osm)}) ${srcLinks(['osm'])}`, 'url'), '</table>',
+      osmTags.length ? `<details><summary>All OSM tags (${osmTags.length})</summary><table>${osmTags.join('')}</table></details>` : '', '<p style="font-size:11px;color:var(--dim);margin-top:4px;">© OpenStreetMap contributors (ODbL)</p>'].join(''); }
   if (rec.kind === 'branch') { const b = rec.br, f = R?.flows[b.id] ?? 0, l = R?.loading[b.id] ?? 0;
     return [`<h3>${esc(b.id)} · ${b.kv} kV ${b.tie ? 'intertie' : 'corridor'}</h3><div class="corridor-note">Trip removes all ${b.circuits} ${b.circuits_est ? 'EST ' : ''}circuits on this corridor (~${b.limit_mw} MW limit) — model N-circuit contingency, not a single circuit.</div><button id="trip">${E.state.out.has(b.id) ? 'Restore' : 'Trip corridor (all ${b.circuits} circuits)'}</button><table>`, row('from → to', `${esc(BP[b.a].name)} → ${esc(BP[b.b].name)}`, 'str'),
       row('flow (model)', `${Math.round(f)} MW (${Math.round(l * 100)}% of limit)`, 'MW'), row('limit', `${b.limit_mw} MW${flag(b.limit_est)} <small>${esc(b.limit_note)}</small>`, 'MW'), row('circuits', b.circuits + flag(b.circuits_est), 'int'),
       row('length', b.length_km + ' km' + flag(b.length_est), 'km'), row('reactance', b.x_pu + ' pu' + flag(true), 'pu'), row('OSM refs', esc(b.osm_refs.join(', ') || '—'), 'tag'), row('OSM ways', b.osm_ways.length, 'int'), row('note', esc(b.note), 'str'), row('sources', srcLinks(b.src), 'url'), '</table>'].join(''); }
-  if (rec.kind === 'station') { const s = rec.st, us = s.units.map(id => gens.units.find(u => u.id === id));
+  if (rec.kind === 'station') { const s = rec.st, us = s.units.map(id => gens.units.find(u => u.id === id)); const osmTags = s.tags ? Object.entries(s.tags).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => row('osm:' + k, esc(v), 'tag')) : [];
+    const check = crosscheck?.stations?.[s.id]; const checkRow = check ? (() => {
+      const rows = []; let warn = false;
+      if (check.mw && s.cap_mw_20261116 !== undefined) {
+        const delta = Math.abs(check.mw - s.cap_mw_20261116) / Math.max(check.mw, s.cap_mw_20261116) * 100;
+        rows.push(row('Data check', `IESO: ${s.cap_mw_20261116} MW, OSM: ${check.mw} MW, Δ ${Math.round(delta)}%`, 'check'));
+        warn = delta > 5;
+      }
+      if (check.kv && s.kv && check.kv !== s.kv) {
+        rows.push(row('Data check', `IESO: ${s.kv} kV, OSM: ${check.kv} kV`, 'check'));
+        warn = true;
+      }
+      return rows.length ? `<tr><td colspan="3" style="padding:4px 0;color:var(--warn);font-size:11px;">${warn ? '⚠ ' : ''}Datasets disagree. Both shown, sources linked.</td></tr>` + rows.join('') : '';
+    })() : '';
     return [`<h3>${esc(s.name)}</h3><table>`, row('fuel', esc(s.fuel)), row('capability 2026-11-16', s.cap_mw_20261116 + ' MW', 'MW'), row('model bus', esc(BP[s.bus].name) + flag(us[0]?.bus_est), 'bus'), row('position', `${s.lon.toFixed(4)}, ${s.lat.toFixed(4)}${flag(s.pos_est)}${s.osm ? ` <a href="${esc(s.osm)}" target="_blank">${esc(s.osm_name)}</a>` : ''}`, 'lonlat'),
-      ...us.map(u => row(u.id, `${Math.round(E.state.mw[u.id] || 0)} / ${Math.round(E.cap(u))} MW`, 'unit')), row('sources', srcLinks(s.src), 'url'), '</table>'].join(''); }
+      ...us.map(u => row(u.id, `${Math.round(E.state.mw[u.id] || 0)} / ${Math.round(E.cap(u))} MW`, 'unit')), checkRow, row('sources', srcLinks(s.src), 'url'), '</table>',
+      osmTags.length ? `<details><summary>All OSM tags (${osmTags.length})</summary><table>${osmTags.join('')}</table></details>` : '', '<p style="font-size:11px;color:var(--dim);margin-top:4px;">© OpenStreetMap contributors (ODbL)</p>'].join(''); }
   if (rec.kind === 'planned') { const p = rec.p; return [`<h3>${esc(p.name)}</h3><table>`, row('kind', esc(p.kind)), row('voltage', p.kv ? p.kv + ' kV' : '—', 'kV'), row('in service', esc(p.isd) + flag(p.isd_est), 'date'), row('status', esc(p.status)), row('detail', esc(p.detail)), row('geometry', esc(p.note) + flag(p.route_est || p.pos_est)), row('sources', srcLinks(p.src), 'url'), '</table>'].join(''); }
   if (rec.kind === 'event') { const e = rec.ev; return [`<h3>${esc(e.title)}</h3><table>`, row('date', esc(e.date) + flag(e.est), 'date'), row('type', esc(e.type)), row('detail', esc(e.detail)), row('sources', srcLinks(e.src), 'url'), '</table>'].join(''); }
   if (rec.kind === 'bus') { const b = rec.b; return [`<h3>${esc(b.name)}</h3><table>`, row('kind', esc(b.kind)), row('IESO zone', esc(b.zone || '—')), row('position', `${b.lon}, ${b.lat}${flag(b.pos_est)}`, 'lonlat'), row('OSM', b.osm ? `<a href="${esc(b.osm)}" target="_blank">${esc(b.osm_name || 'element')}</a>` : '—', 'url'), row('note', esc(b.note || '')), '</table>'].join(''); }
