@@ -87,9 +87,27 @@ def box(name: str, size: Tuple[float, float, float], loc: Tuple[float, float, fl
     obj.data.materials.append(mat(mat_name))
     return obj
 
-def cyl(name: str, r: float, h: float, loc: Tuple[float, float, float], mat_name: str, verts: int = 24):
-    """Create a cylinder primitive."""
-    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=r, depth=h, location=loc)
+def cyl(name: str, r: float = None, h: float = None, loc: Tuple[float, float, float] = (0.0, 0.0, 0.0), mat_name: str = "steel_grey", verts: int = 24, *, radius=None, diameter=None, height=None, depth=None):
+    """Create a cylinder primitive.
+
+    Call as cyl(name, r, h, loc, mat_name) or with keywords. Also exported as `cylinder`.
+    Accepts radius=/diameter= for r and height=/depth= for h, because generators kept passing those.
+    """
+    if r is None:
+        if radius is not None:
+            r = float(radius)
+        elif diameter is not None:
+            r = float(diameter) / 2.0
+        else:
+            r = 0.5
+    if h is None:
+        if height is not None:
+            h = float(height)
+        elif depth is not None:
+            h = float(depth)
+        else:
+            h = 1.0
+    bpy.ops.mesh.primitive_cylinder_add(vertices=verts, radius=float(r), depth=float(h), location=loc)
     obj = bpy.context.active_object
     obj.name = name
     obj.data.materials.clear()
@@ -504,6 +522,25 @@ def render_preview(path: str):
     # Clean up
     bpy.data.objects.remove(sun, do_unlink=True)
     bpy.data.objects.remove(cam, do_unlink=True)
+
+def move_to_collection(obj, col):
+    """Link obj into collection `col` (name or Collection) and unlink it from every other collection.
+    Safe if it is already in `col` or already missing from Scene Collection."""
+    if isinstance(col, str):
+        if col not in bpy.data.collections:
+            c = bpy.data.collections.new(col)
+            if c.name not in bpy.context.scene.collection.children:
+                bpy.context.scene.collection.children.link(c)
+        col = bpy.data.collections[col]
+    if obj.name not in col.objects:
+        col.objects.link(obj)
+    for other in list(obj.users_collection):
+        if other != col:
+            other.objects.unlink(obj)
+    return obj
+
+
+cylinder = cyl  # alias; `from kit import cylinder` and cylinder(...) both work once imported
 
 # Initialize random seed from args if available
 if '--' in sys.argv:
