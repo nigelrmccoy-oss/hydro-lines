@@ -191,14 +191,19 @@ for name, rx, fuel, ss in STATION:
     stations.append({"id": "st:" + name, "name": name, "fuel": fuel, "units": [g["id"] for g in us], "bus": us[0]["bus"], "cap_mw_20261116": round(sum(g["max_cap_mw"] for g in us)), "src": src("ieso_gen", *ss)})
 # OSM plant positions (name match) for map pins
 PL = J(D("plants_osm.geojson"))["features"] if os.path.exists(D("plants_osm.geojson")) else []
+FIXED_POS = {"Napanee GS": (-76.83904, 44.15099, "iaac_napanee")}
 def norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 for st in stations:
     key = norm(re.sub(r"\(.*\)|NGS|GS|Station|Energy Centre|Cogen", "", st["name"]))
-    cands = [f for f in PL if key and key in norm(f["properties"]["name"])]
-    if cands:
-        f = max(cands, key=lambda f: len(f["properties"]["tags"])); st.update(lon=f["geometry"]["coordinates"][0], lat=f["geometry"]["coordinates"][1], pos_src=src("osm"), pos_est=False, osm=f["properties"]["source_url"], osm_name=f["properties"]["name"])
+    if st["name"] in FIXED_POS:
+        lon, lat, src_id = FIXED_POS[st["name"]]
+        st.update(lon=lon, lat=lat, pos_src=src(src_id), pos_est=False, osm=None, osm_name=None)
     else:
-        st.update(lon=BP[st["bus"]][0], lat=BP[st["bus"]][1], pos_src=[], pos_est=True)
+        cands = [f for f in PL if key and key in norm(f["properties"]["name"])]
+        if cands:
+            f = max(cands, key=lambda f: len(f["properties"]["tags"])); st.update(lon=f["geometry"]["coordinates"][0], lat=f["geometry"]["coordinates"][1], pos_src=src("osm"), pos_est=False, osm=f["properties"]["source_url"], osm_name=f["properties"]["name"])
+        else:
+            st.update(lon=None, lat=None, pos_src=[], pos_est=True, note="position not yet sourced")
 # ---------------- day profiles ----------------
 def demand(path, day):
     rows = [r for r in csv.reader(open(path)) if r and r[0] == day]; return [float(r[3]) for r in sorted(rows, key=lambda r: int(r[1]))]
@@ -347,8 +352,13 @@ W("planned.geojson", {"type": "FeatureCollection", "note": "Planned/recommended 
 # ---------------- registry (uniform entity index for the future Explorer tree) ----------------
 FUELN = {"NUCLEAR": "Nuclear", "HYDRO": "Hydro", "GAS": "Gas", "WIND": "Wind", "SOLAR": "Solar", "BIOFUEL": "Biofuel", "OTHER": "Storage/Other"}
 reg = []
-for st in stations: reg.append({"id": st["id"], "path": ["Generation", FUELN[st["fuel"]], st["name"]], "type": "station", "lon": st["lon"], "lat": st["lat"], "src": st["src"]})
-for g in gens: reg.append({"id": "gen:" + g["id"], "path": ["Generation", FUELN.get(g["fuel"], g["fuel"]), "Units (IESO)", g["id"]], "type": "unit", "lon": BP[g["bus"]][0], "lat": BP[g["bus"]][1], "pos_est": True, "src": g["src"]})
+for st in stations:
+    if st.get("lon") is not None and st.get("lat") is not None:
+        reg.append({"id": st["id"], "path": ["Generation", FUELN[st["fuel"]], st["name"]], "type": "station", "lon": st["lon"], "lat": st["lat"], "src": st["src"]})
+for g in gens:
+    bus = g["bus"]
+    if bus != "REST":
+        reg.append({"id": "gen:" + g["id"], "path": ["Generation", FUELN.get(g["fuel"], g["fuel"]), "Units (IESO)", g["id"]], "type": "unit", "lon": BP[bus][0], "lat": BP[bus][1], "pos_est": True, "src": g["src"]})
 for b in branches: reg.append({"id": "br:" + b["id"], "path": ["Interties" if b["tie"] else "Transmission", f"{b['kv']} kV", b["id"]], "type": "branch", "lon": (BP[b["a"]][0] + BP[b["b"]][0]) / 2, "lat": (BP[b["a"]][1] + BP[b["b"]][1]) / 2, "src": b["src"]})
 for b in buses: reg.append({"id": "bus:" + b["id"], "path": ["Stations", "Model buses", b["name"]], "type": "bus", "lon": b["lon"], "lat": b["lat"], "src": b["pos_src"]})
 for f in pf: p = f["properties"]; c = f["geometry"]["coordinates"]; c = c[0] if f["geometry"]["type"] == "LineString" else c; reg.append({"id": "plan:" + p["id"], "path": ["Planned", p["kind"], p["name"]], "type": "planned", "lon": c[0], "lat": c[1], "src": p["src"]})
