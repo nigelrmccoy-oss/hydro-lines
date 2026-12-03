@@ -20,21 +20,27 @@ const [lines, subs, model, gens, prof, hist, planned, reg, srcs, crosscheck] = a
 const SRC = srcs.sources, srcLinks = ids => (ids || []).map(i => SRC[i] ? `<a href="${esc(SRC[i].url)}" target="_blank" rel="noopener" title="${esc(SRC[i].title)}">[${esc(i)}]</a>` : `[${esc(i)}]`).join(' ');
 const E = createEngine(model, gens, prof);
 const KVC = { 500: '#ff3b3b', 345: '#ff9f1a', 230: '#ffd400', 115: '#3fd0ff' };
-const layers = { kv500: true, kv345: true, kv230: true, kv115: true, subs: true, plants: true, flows: true, planned: false, history: false };
+const layers = { kv500: true, kv345: true, kv230: true, kv115: true, subs: true, plants: true, flows: true, planned: false, history: false, neighbour: true };
 const groups = {}; const add = (g, o) => (groups[g] ||= []).push(o);
 const byId = {}; // registry id -> record for popups / deep links
 
 // ---------- OSM lines by kV (real geometry) ----------
 const per = {}; const wayFeat = {};
 for (const f of lines.features) { const p = f.properties, kv = p.kv >= 500 ? 500 : p.kv >= 345 ? 345 : p.kv >= 230 ? 230 : 115; wayFeat[p.osm] = f;
-  (per[kv] ||= []).push(new C.GeometryInstance({ geometry: new C.GroundPolylineGeometry({ positions: C.Cartesian3.fromDegreesArray(f.geometry.coordinates.flat()), width: kv >= 500 ? 3 : kv >= 230 ? 2 : 1.5 }), id: { kind: 'osmline', p }, attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(C.Color.fromCssColorString(KVC[kv]).withAlpha(0.8)) } }));
-  byId['osm:' + p.osm] = { kind: 'osmline', p }; }
-for (const [kv, inst] of Object.entries(per)) add('kv' + kv, viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: inst, appearance: new C.PolylineColorAppearance(), asynchronous: true })));
+  const isNeighbour = p.country?.startsWith('US-') || p.country?.startsWith('CA-QC');
+  (per[kv] ||= []).push(new C.GeometryInstance({ geometry: new C.GroundPolylineGeometry({ positions: C.Cartesian3.fromDegreesArray(f.geometry.coordinates.flat()), width: kv >= 500 ? 3 : kv >= 230 ? 2 : 1.5 }), id: { kind: 'osmline', p }, attributes: { color: C.ColorGeometryInstanceAttribute.fromColor(C.Color.fromCssColorString(KVC[kv]).withAlpha(isNeighbour ? 0.6 : 0.8)) } }));
+  byId['osm:' + p.osm] = { kind: 'osmline', p };
+  if (isNeighbour) add('neighbour', viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: [(per[kv] ||= [])[per[kv].length - 1]], appearance: new C.PolylineColorAppearance(), asynchronous: true }))); }
+for (const [kv, inst] of Object.entries(per)) if (!inst.some(i => i.id.p.country?.startsWith('US-') || i.id.p.country?.startsWith('CA-QC'))) add('kv' + kv, viewer.scene.groundPrimitives.add(new C.GroundPolylinePrimitive({ geometryInstances: inst, appearance: new C.PolylineColorAppearance(), asynchronous: true })));
 // ---------- substations ----------
 const pts = viewer.scene.primitives.add(new C.PointPrimitiveCollection()), labs = viewer.scene.primitives.add(new C.LabelCollection());
 for (const f of subs.features) { const p = f.properties, [lon, lat] = f.geometry.coordinates, kv = p.kv || 115; if (p.country === 'US' && kv < 345) continue;
-  const o = pts.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), pixelSize: kv >= 500 ? 9 : kv >= 230 ? 6 : 4, color: C.Color.fromCssColorString(KVC[kv] || '#ccc'), outlineColor: C.Color.BLACK, outlineWidth: 1, disableDepthTestDistance: Infinity, id: { kind: 'sub', p } }); add('subs', o);
-  if (p.name && kv >= 230) add('subs', labs.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), text: p.name, font: '11px system-ui', fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(8, -8), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, kv >= 500 ? 4e5 : 1.2e5) }));
+  if (p.id !== 'REST') {
+    const o = pts.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), pixelSize: kv >= 500 ? 9 : kv >= 230 ? 6 : 4, color: C.Color.fromCssColorString(KVC[kv] || '#ccc'), outlineColor: C.Color.BLACK, outlineWidth: 1, disableDepthTestDistance: Infinity, id: { kind: 'sub', p } }); add('subs', o);
+    if (p.name && kv >= 230) add('subs', labs.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), text: p.name, font: '11px system-ui', fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(8, -8), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, kv >= 500 ? 4e5 : 1.2e5) }));
+  } else {
+    add('subs', labs.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), text: 'Rest of Ontario (schematic)', font: '10px system-ui', fillColor: C.Color.fromCssColorString('#888'), outlineColor: C.Color.BLACK, outlineWidth: 2, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -12), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, 1.2e5) }));
+  }
   byId['osm:' + p.osm] = { kind: 'sub', p }; }
 // ---------- generating stations (IESO units grouped) ----------
 const FC = { NUCLEAR: '#b061ff', HYDRO: '#2e86ff', GAS: '#ff7a1a', WIND: '#7dff7a', SOLAR: '#ffe14d', OTHER: '#00e0c0', BIOFUEL: '#9b7b4b' };
@@ -46,7 +52,7 @@ const BP = Object.fromEntries(model.buses.map(b => [b.id, b]));
 const flowPolys = {};
 for (const br of model.branches) {
   const segs = br.osm_ways.length ? br.osm_ways.map(w => wayFeat[w]?.geometry.coordinates).filter(Boolean) : [[[BP[br.a].lon, BP[br.a].lat], [BP[br.b].lon, BP[br.b].lat]]];
-  flowPolys[br.id] = segs.map(cs => { const e = viewer.entities.add({ polyline: { positions: C.Cartesian3.fromDegreesArrayHeights(cs.flatMap(c => [c[0], c[1], 600])), width: br.kv >= 500 ? 6 : 4, material: br.osm_ways.length ? C.Color.WHITE : new C.PolylineDashMaterialProperty({ color: C.Color.WHITE }), arcType: C.ArcType.GEODESIC } }); e.hl = { kind: 'branch', br }; add('flows', e); return e; });
+  flowPolys[br.id] = segs.map(cs => { const e = viewer.entities.add({ polyline: { positions: C.Cartesian3.fromDegreesArrayHeights(cs.flatMap(c => [c[0], c[1], 600])), width: br.kv >= 500 ? 6 : 4, material: br.osm_ways.length ? C.Color.WHITE : new C.PolylineDashMaterialProperty({ color: C.Color.WHITE.withAlpha(0.5) }), arcType: C.ArcType.GEODESIC } }); e.hl = { kind: 'branch', br }; add('flows', e); return e; });
   byId['br:' + br.id] = { kind: 'branch', br };
 }
 for (const b of model.buses) byId['bus:' + b.id] = { kind: 'bus', b };
@@ -62,7 +68,7 @@ function showYear(y) { $('yearv').textContent = y; hs.set('year', y); writeHash(
 $('year').oninput = e => showYear(+e.target.value); $('hlist').onclick = e => { const id = e.target.closest('[data-ev]')?.dataset.ev; if (id) openId('hist:' + id); };
 
 // ---------- layer toggles ----------
-const LBL = { kv500: '500 kV', kv345: '345 kV', kv230: '230 kV', kv115: '115 kV', subs: 'Stations', plants: 'Generation', flows: 'Flows (model)', planned: 'Planned', history: 'History' };
+const LBL = { kv500: '500 kV', kv345: '345 kV', kv230: '230 kV', kv115: '115 kV', subs: 'Stations', plants: 'Generation', flows: 'Flows (model)', planned: 'Planned', history: 'History', neighbour: 'Neighbour grids' };
 function apply() { for (const [k, on] of Object.entries(layers)) (groups[k] || []).forEach(o => o.show = on); $('hist').classList.toggle('hidden', !layers.history); showYear(+$('year').value);
   document.querySelectorAll('#layers button').forEach(b => b.classList.toggle('on', layers[b.dataset.l])); hs.set('layers', Object.keys(layers).filter(k => layers[k]).join(',')); writeHash(); }
 $('layers').innerHTML = Object.entries(LBL).map(([k, v]) => `<button data-l="${k}">${v}</button>`).join(''); $('layers').onclick = e => { const k = e.target.dataset.l; if (k) { layers[k] = !layers[k]; apply(); } };
@@ -85,7 +91,7 @@ let R = null;
 function update(list = true) {
   R = E.solve();
   for (const br of model.branches) { const l = R.loading[br.id], col = E.state.out.has(br.id) ? C.Color.GRAY.withAlpha(0.6) : colorFor(l).withAlpha(0.9);
-    for (const e of flowPolys[br.id]) { e.polyline.material = br.osm_ways.length ? new C.ColorMaterialProperty(col) : new C.PolylineDashMaterialProperty({ color: col }); e.polyline.width = l > 1 ? 9 : br.kv >= 500 ? 6 : 4; } }
+    for (const e of flowPolys[br.id]) { e.polyline.material = br.osm_ways.length ? new C.ColorMaterialProperty(col) : new C.PolylineDashMaterialProperty({ color: col.withAlpha(0.5), dashLength: 24 }); e.polyline.width = l > 1 ? 9 : br.kv >= 500 ? 6 : 4; } }
   const I = Object.fromEntries(R.interfaces.map(i => [i.id, i]));
   const k = (n, v, cls = '') => `<div class="${cls}"><span>${n}</span>${v}</div>`;
   $('kpis').innerHTML = k('Score', R.score, R.score < 70 ? 'bad' : '') + k('Load (model)', Math.round(R.load) + ' MW') + k('Generation', Math.round(R.gen) + ' MW') + k('REST/slack', `${Math.round(R.slackMW)} MW`, Math.abs(R.slackMW) > 1500 ? 'warn' : '') +
@@ -115,11 +121,13 @@ function table(rec) {
       }
       return rows.length ? `<tr><td colspan="3" style="padding:4px 0;color:var(--warn);font-size:11px;">${warn ? '⚠ ' : ''}Datasets disagree. Both shown, sources linked.</td></tr>` + rows.join('') : '';
     })() : '';
+    const neighbourRow = p.country?.startsWith('US-') || p.country?.startsWith('CA-QC') ? row('Neighbour grid (OSM)', `${esc(p.country)} ${p.operator ? '(' + esc(p.operator) + ')' : ''}`, 'grid') : '';
     return [`<h3>${esc(p.name || p.ref || (rec.kind === 'sub' ? 'Substation' : 'Line'))}</h3>`, '<table>', row('kV', esc(p.kvs.join(' / ')), 'kV'), row('operator', esc(p.operator || '—')),
-      ...(p.length_km ? [row('length', p.length_km.toFixed(2) + ' km (segment)', 'km')] : []), checkRow, row('source', `<a href="${esc(p.source_url)}" target="_blank">View on OpenStreetMap</a> (${esc(p.osm)}) ${srcLinks(['osm'])}`, 'url'), '</table>',
+      ...(p.length_km ? [row('length', p.length_km.toFixed(2) + ' km (segment)', 'km')] : []), neighbourRow, checkRow, row('source', `<a href="${esc(p.source_url)}" target="_blank">View on OpenStreetMap</a> (${esc(p.osm)}) ${srcLinks(['osm'])}`, 'url'), '</table>',
       osmTags.length ? `<details><summary>All OSM tags (${osmTags.length})</summary><table>${osmTags.join('')}</table></details>` : '', '<p style="font-size:11px;color:var(--dim);margin-top:4px;">© OpenStreetMap contributors (ODbL)</p>'].join(''); }
   if (rec.kind === 'branch') { const b = rec.br, f = R?.flows[b.id] ?? 0, l = R?.loading[b.id] ?? 0;
-    return [`<h3>${esc(b.id)} · ${b.kv} kV ${b.tie ? 'intertie' : 'corridor'}</h3><div class="corridor-note">Trip removes all ${b.circuits} ${b.circuits_est ? 'EST ' : ''}circuits on this corridor (~${b.limit_mw} MW limit) — model N-circuit contingency, not a single circuit.</div><button id="trip">${E.state.out.has(b.id) ? 'Restore' : 'Trip corridor (all ${b.circuits} circuits)'}</button><table>`, row('from → to', `${esc(BP[b.a].name)} → ${esc(BP[b.b].name)}`, 'str'),
+    const schematicNote = (b.route_est || (b.length_est && !b.osm_ways.length)) ? '<div class="corridor-note">Schematic route, ESTIMATE</div>' : '';
+    return [`<h3>${esc(b.id)} · ${b.kv} kV ${b.tie ? 'intertie' : 'corridor'}</h3>${schematicNote}<div class="corridor-note">Trip removes all ${b.circuits} ${b.circuits_est ? 'EST ' : ''}circuits on this corridor (~${b.limit_mw} MW limit) — model N-circuit contingency, not a single circuit.</div><button id="trip">${E.state.out.has(b.id) ? 'Restore' : 'Trip corridor (all ${b.circuits} circuits)'}</button><table>`, row('from → to', `${esc(BP[b.a].name)} → ${esc(BP[b.b].name)}`, 'str'),
       row('flow (model)', `${Math.round(f)} MW (${Math.round(l * 100)}% of limit)`, 'MW'), row('limit', `${b.limit_mw} MW${flag(b.limit_est)} <small>${esc(b.limit_note)}</small>`, 'MW'), row('circuits', b.circuits + flag(b.circuits_est), 'int'),
       row('length', b.length_km + ' km' + flag(b.length_est), 'km'), row('reactance', b.x_pu + ' pu' + flag(true), 'pu'), row('OSM refs', esc(b.osm_refs.join(', ') || '—'), 'tag'), row('OSM ways', b.osm_ways.length, 'int'), row('note', esc(b.note), 'str'), row('sources', srcLinks(b.src), 'url'), '</table>'].join(''); }
   if (rec.kind === 'station') { const s = rec.st, us = s.units.map(id => gens.units.find(u => u.id === id)); const osmTags = s.tags ? Object.entries(s.tags).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => row('osm:' + k, esc(v), 'tag')) : [];
@@ -141,7 +149,8 @@ function table(rec) {
       osmTags.length ? `<details><summary>All OSM tags (${osmTags.length})</summary><table>${osmTags.join('')}</table></details>` : '', '<p style="font-size:11px;color:var(--dim);margin-top:4px;">© OpenStreetMap contributors (ODbL)</p>'].join(''); }
   if (rec.kind === 'planned') { const p = rec.p; return [`<h3>${esc(p.name)}</h3><table>`, row('kind', esc(p.kind)), row('voltage', p.kv ? p.kv + ' kV' : '—', 'kV'), row('in service', esc(p.isd) + flag(p.isd_est), 'date'), row('status', esc(p.status)), row('detail', esc(p.detail)), row('geometry', esc(p.note) + flag(p.route_est || p.pos_est)), row('sources', srcLinks(p.src), 'url'), '</table>'].join(''); }
   if (rec.kind === 'event') { const e = rec.ev; return [`<h3>${esc(e.title)}</h3><table>`, row('date', esc(e.date) + flag(e.est), 'date'), row('type', esc(e.type)), row('detail', esc(e.detail)), row('sources', srcLinks(e.src), 'url'), '</table>'].join(''); }
-  if (rec.kind === 'bus') { const b = rec.b; return [`<h3>${esc(b.name)}</h3><table>`, row('kind', esc(b.kind)), row('IESO zone', esc(b.zone || '—')), row('position', `${b.lon}, ${b.lat}${flag(b.pos_est)}`, 'lonlat'), row('OSM', b.osm ? `<a href="${esc(b.osm)}" target="_blank">${esc(b.osm_name || 'element')}</a>` : '—', 'url'), row('note', esc(b.note || '')), '</table>'].join(''); }
+  if (rec.kind === 'bus') { const b = rec.b; const stations = gens.stations.filter(s => s.bus === b.id);
+    return [`<h3>${esc(b.name)}</h3><table>`, row('kind', esc(b.kind)), row('IESO zone', esc(b.zone || '—')), row('position', `${b.lon}, ${b.lat}${flag(b.pos_est)}`, 'lonlat'), row('OSM', b.osm ? `<a href="${esc(b.osm)}" target="_blank">${esc(b.osm_name || 'element')}</a>` : '—', 'url'), ...stations.map(s => row(s.name, s.fuel + ' ' + (s.cap_mw_20261116 || '—') + ' MW', 'station')), row('note', esc(b.note || '')), '</table>'].join(''); }
   return '<h3>?</h3>';
 }
 function recId(rec) { return rec.kind === 'osmline' || rec.kind === 'sub' ? 'osm:' + rec.p.osm : rec.kind === 'branch' ? 'br:' + rec.br.id : rec.kind === 'station' ? rec.st.id : rec.kind === 'planned' ? 'plan:' + rec.p.id : rec.kind === 'event' ? 'hist:' + rec.ev.id : 'bus:' + rec.b.id; }
