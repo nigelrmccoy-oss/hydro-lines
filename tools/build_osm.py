@@ -17,12 +17,19 @@ def kvs(v):
         if x >= 100: out.append(x)
     return sorted(set(out), reverse=True)
 def country(lon, lat, op):
+    # Determine country based on coordinates and operator
+    if lat >= 42.5 and lat <= 45.1 and lon >= -79.3 and lon <= -73.6:  # New York
+        return "US"
+    if lat >= 41.7 and lat <= 43.6 and lon >= -84.6 and lon <= -82.3:  # Michigan
+        return "US"
+    if lat >= 44.9 and lat <= 46.2 and lon >= -76.5 and lon <= -73.3:  # Quebec
+        return "CA"
     if op and any(k in op for k in ("ITC","DTE","National Grid","NYSEG","Penelec","Pennsylvania","Niagara Mohawk","New York Power","Consumers")): return "US"
     return "CA" if op and "Hydro One" in op else None
 def url(e): return f"https://www.openstreetmap.org/{e['type']}/{e['id']}"
 # ---------- lines + cables ----------
 feats = []
-for f in ("osm_lines.json", "osm_cables.json"):
+for f in ("osm_lines.json", "osm_cables.json", "osm_neighbours.json"):
     for e in R(f)["elements"]:
         g = e.get("geometry");
         if not g or len(g) < 2: continue
@@ -36,12 +43,13 @@ for f in ("osm_lines.json", "osm_cables.json"):
 W("lines.geojson", {"type": "FeatureCollection", "source": "OpenStreetMap via Overpass API (power=line/cable, 115-500 kV)", "source_url": "https://www.openstreetmap.org/copyright", "license": "ODbL 1.0", "fetched": R("osm_lines.json").get("_fetched"), "features": feats})
 # ---------- substations ----------
 subs = []
-for e in R("osm_substations.json")["elements"]:
-    t = e["tags"]; c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}
-    if c.get("lat") is None: continue
-    subs.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(c["lon"], 6), round(c["lat"], 6)]},
-        "properties": {"osm": f"{e['type']}/{e['id']}", "name": t.get("name"), "kv": (kvs(t.get("voltage")) or [0])[0], "kvs": kvs(t.get("voltage")), "operator": t.get("operator"), "substation": t.get("substation"),
-            "country": country(c["lon"], c["lat"], t.get("operator")), "tags": tags(t), "source_url": url(e)}})
+for f in ("osm_substations.json", "osm_neighbour_subs.json"):
+    for e in R(f)["elements"]:
+        t = e["tags"]; c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}
+        if c.get("lat") is None: continue
+        subs.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": [round(c["lon"], 6), round(c["lat"], 6)]},
+            "properties": {"osm": f"{e['type']}/{e['id']}", "name": t.get("name"), "kv": (kvs(t.get("voltage")) or [0])[0], "kvs": kvs(t.get("voltage")), "operator": t.get("operator"), "substation": t.get("substation"),
+                "country": country(c["lon"], c["lat"], t.get("operator")), "tags": tags(t), "source_url": url(e)}})
 W("substations.geojson", {"type": "FeatureCollection", "source": "OpenStreetMap via Overpass API (power=substation, 115-500 kV)", "source_url": "https://www.openstreetmap.org/copyright", "license": "ODbL 1.0", "features": subs})
 # ---------- plants / big generators (optional) ----------
 for raw, out in (("osm_plants.json", "plants_osm.geojson"), ("osm_generators_big.json", "generators_osm.geojson")):
