@@ -247,6 +247,9 @@ const processQueue = async () => {
   }
 };
 
+// Puts since last eviction check (module scope; was an invalid `static let` inside a function).
+let putCount = 0;
+
 // Main cachedBlob function
 export async function cachedBlob(url, key) {
   // Check cacheability
@@ -321,7 +324,6 @@ export async function cachedBlob(url, key) {
         });
 
         // Evict if over cap (every 50 puts)
-        static let putCount = 0;
         putCount++;
         if (putCount % 50 === 0) {
           await evictIfNeeded();
@@ -338,49 +340,37 @@ export async function cachedBlob(url, key) {
   }
 }
 
-// Evict tiles if over capacity
+// Evict tiles if over capacity: oldest (index on t) first until under 95% of min(CAP, 80% quota).
+// Rewritten: IDBRequest is not awaitable, so the old loop never ran (and reassigned a const).
 const evictIfNeeded = async () => {
   const { quota, usage } = await getEstimate();
-  const effectiveCap = Math.floor(quota * 0.8);
-  if (usage <= effectiveCap * 0.95) return;
-
+  const cap = Math.min(CAP, quota ? Math.floor(quota * 0.8) : CAP);
+  if (!usage || usage <= cap * 0.95) return;
   const db = await getDB();
   if (!db) return;
-
-  const tx = db.transaction(STORE_NAME, 'readwrite');
-  const store = tx.objectStore(STORE_NAME);
-  const index = store.index(INDEX_NAME);
-  const cursor = await index.openCursor();
-  const toDelete = [];
-  let totalSize = 0;
-  let deletedSize = 0;
-
-  // First pass: collect all entries and total size
-  while (cursor) {
-    totalSize += cursor.value.size || 0;
-    cursor = await cursor.continue();
-  }
-
-  // Second pass: delete oldest until under cap
-  const target = effectiveCap * 0.95;
-  const cursor2 = await index.openCursor();
-  while (cursor2 && totalSize - deletedSize > target) {
-    toDelete.push(cursor2.value.key);
-    deletedSize += cursor2.value.size || 0;
-    cursor2 = await cursor2.continue();
-    if (toDelete.length >= 500) {
-      // Batch delete
-      for (const key of toDelete) {
-        await store.delete(key);
-      }
-      toDelete.length = 0;
+  const target = cap * 0.95;
+  await new Promise((resolve) => {
+    try {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      const store = tx.objectStore(STORE_NAME);
+      let left = usage;
+      const req = store.index(INDEX_NAME).openCursor();
+      req.onsuccess = () => {
+        const c = req.result;
+        if (!c || left <= target) return;
+        left -= c.value.size || 0;
+        store.delete(c.primaryKey);
+        c.continue();
+      };
+      req.onerror = () => resolve();
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => resolve();
+      tx.onabort = () => resolve();
+    } catch (e) {
+      resolve();
     }
-  }
-
-  // Delete remaining
-  for (const key of toDelete) {
-    await store.delete(key);
-  }
+  });
+  statsCache = null;
 };
 
 // Initialize

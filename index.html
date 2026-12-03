@@ -21,6 +21,7 @@
   <label>NY export <input id="ny" type="range" min="-1835" max="2400" step="10" /><b id="nyv"></b></label>
   <button id="bal" title="Re-dispatch gas/hydro/storage to remove the imbalance">Auto-balance</button>
   <button id="reset">Reset hour</button>
+  <button id="optBtn" title="Options">⚙ Options</button>
 </header>
 <div id="kpis"></div>
 <main><div id="globe"></div><div id="mapLegend"></div><div id="mapTip"></div>
@@ -28,6 +29,17 @@
   <aside id="hist" class="hidden"><h4>History <input id="year" type="range" min="1920" max="2026" value="2026" /> <b id="yearv"></b></h4><div id="hlist"></div></aside>
 </main>
 <aside id="faceplate" class="hidden"></aside>
+<aside id="options" class="hidden">
+  <h4>Options <button id="optClose" title="Close">×</button></h4>
+  <h5>Map cache</h5>
+  <div>Size <b id="mcSize">—</b> of 16 GB</div>
+  <div>Tiles <b id="mcCount">—</b></div>
+  <div>Persistent storage <b id="mcPersist">—</b> <button id="mcPersistReq">Request</button></div>
+  <div id="mcExtra"></div>
+  <p class="note">Esri imagery + AWS terrain tiles only; Bing / Cesium ion / Google tiles are never stored.</p>
+  <p class="note">Terrain: AWS Terrain Tiles · Map data © OpenStreetMap contributors (ODbL) · Imagery: Esri, Vantor, Earthstar Geographics, GIS User Community</p>
+  <button id="mcClear">Clear map cache</button>
+</aside>
 <footer id="banner">Loading…</footer>
 <script type="module" src="js/main.js"></script>
 </body>

@@ -30,3 +30,7 @@ details summary { cursor:pointer; color:var(--info); font-weight:600; margin-bot
 #banner { position:absolute; bottom:0; left:0; right:0; height:24px; padding:4px 10px; background:#0e1216; border-top:1px solid var(--line); color:var(--dim); font-size:11px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; z-index:10; }
 .cesium-widget-credits { font-size:10px; }
 .schematic-route { stroke-dasharray:5,5; opacity:0.5; }
+
+#options { position:absolute; right:8px; top:98px; width:300px; background:#0e1216e6; border:1px solid var(--line); padding:4px 8px 8px; z-index:7; font-size:12px; }
+#options h4 { margin:2px 0 4px; color:#7fd3ff; display:flex; justify-content:space-between; align-items:center; } #options h5 { margin:6px 0 2px; color:var(--dim); }
+#options .note { color:var(--dim); font-size:11px; margin:4px 0; } #options b.warn { color:var(--warn); } #mcExtra { color:var(--dim); font-size:11px; }

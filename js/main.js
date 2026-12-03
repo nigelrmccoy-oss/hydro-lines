@@ -2,6 +2,7 @@
  *  The designed UI (Explorer tree etc.) comes later; everything here reads the same data/registry.json-style records. */
 import { makeTerrain } from './terrain.js';
 import { createEngine } from './engine.js';
+import MC from './mapcache.js';
 const C = window.Cesium, $ = id => document.getElementById(id);
 const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -172,7 +173,45 @@ E.setDay(prof.days.find(d => d.id === hs.get('day')) ? hs.get('day') : prof.defa
 apply(); update();
 if (hs.get('open')) openId(hs.get('open'), !hs.get('view'));
 banner.innerHTML = `Imagery: Esri World Imagery · Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">AWS Terrain Tiles</a> · Grid: © OpenStreetMap contributors (ODbL) · Demand/units/interties: IESO public reports (2026-11-16) · cross-check: Gridwatch · Plans: IESO, Hydro One, OEB · Unofficial; model values marked ESTIMATE · v0.1.1`;
-window.HL = { viewer, E, model, gens, prof, hist, planned, reg, layers, groups, apply, update, openId, fly, byId, get R() { return R; }, version: '0.1.1' };
+window.HL = { viewer, E, model, gens, prof, hist, planned, reg, layers, groups, apply, update, openId, fly, byId, get R() { return R; }, mapcache: MC, version: '0.1.1' };
+
+// ---------- Options panel: map cache size / count / persisted / Clear (HL 00f) ----------
+function fmtBytes(b) { return b >= 2 ** 30 ? (b / 2 ** 30).toFixed(1) + ' GB' : (b / 2 ** 20).toFixed(1) + ' MB'; }
+function initOptions() {
+  const optBtn = $('optBtn'), panel = $('options'), close = $('optClose'), size = $('mcSize'), count = $('mcCount'), pers = $('mcPersist'), req = $('mcPersistReq'), clr = $('mcClear'), extra = $('mcExtra');
+  if (!optBtn || !panel || !size || !count || !pers || !clr) return;
+  let timer = null;
+  const render = async () => {
+    try {
+      const s = await MC.stats();
+      size.textContent = fmtBytes(s.bytes || 0);
+      size.classList.toggle('warn', s.cap > 0 && s.bytes > 0.9 * s.cap);
+      count.textContent = String(s.count || 0);
+      pers.textContent = s.persisted ? 'yes' : 'no';
+      if (req) req.classList.toggle('hidden', !!s.persisted);
+      if (extra) {
+        const lines = [];
+        if (s.backend) lines.push(s.backend === 'disk' ? 'Store: disk (~/.cache/hydro-lines/map-cache)' : 'Store: browser (IndexedDB)');
+        if (s.prefixes) for (const [k, v] of Object.entries(s.prefixes)) lines.push(`${k}: ${v}${k === 'esri' ? ' (browser only, Esri licence)' : ''}`);
+        const sc = window.HL && window.HL.scenery;
+        if (sc && typeof sc.status === 'function') { try { lines.push('Local OSM (127.0.0.1:12346): ' + (sc.status() ? 'up' : 'down')); } catch (e) { /* optional */ } }
+        extra.textContent = lines.join(' · ');
+      }
+    } catch (e) { console.warn('map cache stats', e); }
+  };
+  const open = () => { panel.classList.remove('hidden'); render(); if (!timer) timer = setInterval(render, 5000); };
+  const shut = () => { panel.classList.add('hidden'); if (timer) { clearInterval(timer); timer = null; } };
+  optBtn.addEventListener('click', () => (panel.classList.contains('hidden') ? open() : shut()));
+  if (close) close.addEventListener('click', shut);
+  if (req) req.addEventListener('click', async () => { try { await MC.askPersist(); } catch (e) { /* fail soft */ } render(); });
+  clr.addEventListener('click', async () => {
+    if (!confirm('Clear the map cache? Tiles will download again.')) return;
+    try { await MC.clear(); } catch (e) { console.warn('map cache clear', e); }
+    render();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.classList.contains('hidden')) shut(); });
+}
+try { initOptions(); } catch (e) { console.warn('options panel', e); }
 
 // ---------- #tour: scripted click-through for on-display QA ----------
 if (hs.has('tour')) { const S = [() => fly('on'), () => fly('kw'), () => openId('br:MID-PRE'), () => { E.toggleBranch('BRU-MIL'); update(); fly('on'); }, () => { E.toggleBranch('BRU-MIL'); update(); layers.planned = true; apply(); fly('gta'); }, () => { layers.history = true; apply(); $('year').value = 2013; showYear(2013); fly('on'); }];
