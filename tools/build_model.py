@@ -85,7 +85,7 @@ BR = [
  ("TRA-RIC", "TRAFALGAR", "RICHVIEW", 230, 4, None, ["apo_interfaces"], "'four 230 kV circuits out of Trafalgar TS to Richview TS and Hurontario SS'; the FETT-limiting path; reconductoring expected Q4 2026", False),
  ("CHE-PIC", "CHERRYWOOD", "PICKERING", 230, 4, [("Cherrywood TS", "Pickering SS A")], ["osm"], "OSM refs P6C/P7C (A) and P30C/P31C (B)", False),
  ("CHE-RIC", "CHERRYWOOD", "RICHVIEW", 230, 2, [("Cherrywood TS", "Richview Transformer Station")], ["osm"], "OSM refs C4R/C5R", False),
- ("BEC-MID", "BECK", "MIDDLEPORT", 230, 3, None, ["apo_interfaces", "osm"], "QFW: 'three 230 kV circuits into Middleport TS'; via Allanburg TS (OSM Q-circuits)", False),
+ ("BEC-MID", "BECK", "MIDDLEPORT", 230, 3, [("Allanburg TS", "Middleport Junction"), ("Middleport Junction", "Middleport TS")], ["apo_interfaces", "osm"], "QFW: 'three 230 kV circuits into Middleport TS'; via Allanburg TS (OSM Q-circuits)", False),
  ("BEC-BUR", "BECK", "BURLINGTON", 230, 2, [("Allanburg TS", "Burlington Transformer Station")], ["apo_interfaces", "osm"], "QFW remainder of 'four 230 kV circuits out of Beck 2'; OSM refs Q23BM/Q25BM (via Allanburg)", True),
  ("BUR-MID", "BURLINGTON", "MIDDLEPORT", 230, 2, [("Burlington Transformer Station", "Middleport Junction")], ["osm"], "", True),
  ("BUR-TRA", "BURLINGTON", "TRAFALGAR", 230, 2, None, ["osm"], "OSM refs T36B/T37B (Trafalgar-Burlington via Palermo)", True),
@@ -129,10 +129,11 @@ for bid, a, b, kv, nc, chain, ss, note, nc_est in BR:
     if bid == "PA301" or bid == "PA302": lim = 1000
     if bid == "BP76": lim = 400
     lim_src = src("nyiso_ties") if bid in ("PA301", "PA302", "BP76") else []
+    route_est = bid in ("ORA-ESS", "TRA-RIC", "BUR-TRA", "DET-SCH", "ESS-REST", "BOW-LEN", "LEN-REST")
     branches.append({"id": bid, "a": a, "b": b, "kv": kv, "circuits": nc, "circuits_est": nc_est, "length_km": L, "length_est": len_est,
         "x_pu": round(x, 6), "x_est": True, "limit_mw": lim, "limit_est": not lim_src, "limit_src": lim_src or None,
         "limit_note": "transformer MVA rating (sourced) used as MW limit" if lim_src else f"ESTIMATE: generic {LIM_CKT[kv]} MW per {kv} kV circuit x {nc}",
-        "osm_refs": refs, "osm_ways": ways[:400], "src": src(*ss), "note": note, "tie": bid in TIE})
+        "osm_refs": refs, "osm_ways": ways[:400], "src": src(*ss), "note": note, "tie": bid in TIE, "route_est": route_est})
 # interfaces with sourced Total Transfer Capability (2027, summer, all elements in service)
 interfaces = [
  {"id": "FETT", "name": "Flow East Towards Toronto", "branches": [["MIL-CLA", 1], ["CLA-ESS", -1], ["TRA-RIC", 1], ["ORA-ESS", 1]], "ttc_mw": 5900, "src": src("apo_interfaces"), "est_membership": True, "note": "Membership simplified to model branches (ESTIMATE)"},
