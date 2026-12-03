@@ -47,6 +47,7 @@ BUS = [
  ("CHATHAM", "Chatham SS", "Chatham Switching Station", "station", "West"),
  ("LAKESHORE", "Lakeshore TS", "Lakeshore Transmission Station", "station", "West"),
  ("KEITH", "Keith TS (Windsor)", "W. Clark Keith transformer Substation", "station", "West"),
+ ("LENNOX", "Lennox TS (Lennox GS / Napanee GS)", (-76.851143, 44.147793), "station", "East"),
  ("REST", "Rest of Ontario (equivalent; slack)", (-79.4, 45.3), "equivalent", None),
  ("MI", "Michigan (MISO) equivalent", "Saint Clair Power Plant Substation", "external", None),
  ("NY", "New York (NYISO) equivalent", "Robert Moses Substation", "external", None),
@@ -61,6 +62,8 @@ for bid, label, ref, kind, zone in BUS:
         f = SUBS[ref]; lon, lat = f["geometry"]["coordinates"]
         b = {"id": bid, "name": label, "lon": lon, "lat": lat, "kind": kind, "zone": zone, "pos_src": src("osm"), "pos_est": False, "osm": f["properties"]["source_url"], "osm_name": ref, "kvs": f["properties"]["kvs"]}
     buses.append(b)
+    if bid == "REST":
+        b["note"] = "schematic equivalent, not a real place; drawn only as a label"
 BP = {b["id"]: (b["lon"], b["lat"]) for b in buses}
 # ---------------- branches ----------------
 OHM_KM = {500: 0.28, 345: 0.32, 230: 0.40}       # ESTIMATE positive-sequence reactance per circuit-km (generic)
@@ -100,7 +103,8 @@ BR = [
  ("CHA-LAK", "CHATHAM", "LAKESHORE", 230, 2, [("Chatham Switching Station", "Lakeshore Transmission Station")], ["osm", "ho_cxl", "oeb_cxl_isd"], "Chatham x Lakeshore double-circuit 230 kV, in service 2024-12-17", False),
  ("LAK-KEI", "LAKESHORE", "KEITH", 230, 2, [("Lakeshore Transmission Station", "South Middle Road Transformer Station"), ("South Middle Road Transformer Station", "W. Clark Keith transformer Substation")], ["osm"], "", True),
  ("ESS-REST", "ESSA", "REST", 500, 2, None, ["apo_interfaces"], "Equivalent for the Flow North/Flow South interface (Essa-Hanmer); length schematic", True),
- ("BOW-REST", "BOWMANVILLE", "REST", 500, 4, None, ["apo_interfaces"], "Equivalent for TEC ('four 500 kV circuits out of Bowmanville SS'); length schematic", False),
+ ("BOW-LEN", "BOWMANVILLE", "LENNOX", 500, 2, None, ["apo_interfaces"], "Bowmanville SS to Lennox TS 500 kV, east along the Lake Ontario shore; circuits ESTIMATE until OSM east of -78.6 is fetched (HL 41)", True),
+ ("LEN-REST", "LENNOX", "REST", 500, 2, None, ["apo_interfaces"], "Equivalent: Lennox east to Ottawa/Quebec/St. Lawrence; schematic", True),
  # interties
  ("L4D", "LAMBTON", "MI", 345, 1, None, ["nyiso_op09", "apo_interfaces"], "Lambton-St. Clair 345 kV, phase-angle regulated", False),
  ("L51D", "LAMBTON", "MI", 230, 1, None, ["nyiso_op09"], "Lambton-St. Clair 230 kV, phase-angle regulated", False),
@@ -155,6 +159,7 @@ U = ieso_units(D("raw", "ieso_PUB_GenOutputCapability_20261116.xml"))
 MAP = [  # (regex on IESO name, bus, sited) ; sited=True when the plant's own switchyard is the bus
  (r"^BRUCE[AB]-", "BRUCE", True), (r"^DARLINGTON", "BOWMANVILLE", True), (r"^PICKERING", "PICKERING", True),
  (r"^BECK|^DECEW", "BECK", True), (r"^THOROLD", "BECK", False), (r"^WEST LINCOLN", "BECK", False),
+ (r"^LENNOX|^NAPANEE", "LENNOX", True),
  (r"^GREENFIELD|^STCLAIRCGS|^TASARNIA|^DOWCHEMICAL|^CEDAR POINT|^JERICHO|^SHANNON", "LAMBTON", False),
  (r"^BRIGHTON BEACH|^EAST WINDSOR|^TAWINDSOR|^WESTWINDSOR|^WINDSOR AIRPORT", "KEITH", False),
  (r"^COMBER|^BELLE RIVER|^ROMNEY|^GOSFIELD|^PAROCHES", "LAKESHORE", False),
@@ -255,7 +260,7 @@ profiles = {"default": DAY, "days": [
 LOADW = {"Toronto": {"RICHVIEW": .28, "CLAIREVILLE": .22, "TRAFALGAR": .16, "CHERRYWOOD": .20, "PICKERING": .04, "CLARINGTON": .05, "MILTON": .05},
          "Southwest": {"DETWEILER": .13, "PRESTON": .10, "SCHEIFELE": .08, "BUCHANAN": .20, "BURLINGTON": .22, "MIDDLEPORT": .10, "NANTICOKE": .07, "ORANGEVILLE": .05, "LONGWOOD": .05},
          "West": {"LAMBTON": .25, "CHATHAM": .20, "LAKESHORE": .25, "KEITH": .30}, "Niagara": {"BECK": 1.0}, "Bruce": {"BRUCE": 1.0}, "Essa": {"ESSA": 1.0},
-         "Northwest": {"REST": 1.0}, "Northeast": {"REST": 1.0}, "Ottawa": {"REST": 1.0}, "East": {"REST": 1.0}}
+         "Northwest": {"REST": 1.0}, "Northeast": {"REST": 1.0}, "Ottawa": {"REST": 1.0}, "East": {"LENNOX": 0.15, "REST": 0.85}}
 model = {"version": "0.1.0", "generated": ACC, "base_mva": 100, "slack": "REST", "buses": buses, "branches": branches, "interfaces": interfaces, "load_weights": LOADW, "load_weights_est": True,
   "load_weights_note": "IESO zonal demand (sourced) split to model buses by ESTIMATE weights", "notes": [
   "DC power flow on a reduced equivalent of the SW Ontario/GTA bulk system. Reactances, most circuit counts and all thermal limits except Niagara tie transformer ratings are ESTIMATE.",
