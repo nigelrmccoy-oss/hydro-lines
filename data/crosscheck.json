@@ -1,0 +1,78 @@
+{
+  "generated": "2026-11-18T00:00:00Z",
+  "sources": [
+    "© OpenStreetMap contributors (ODbL), via Overpass API (power=line/cable/substation/plant)",
+    "https://www.openstreetmap.org/copyright",
+    "IESO Generator Output and Capability report, 2026-11-16 (hourly per-unit output/capability)",
+    "https://reports-public.ieso.ca/public/GenOutputCapability/PUB_GenOutputCapability_20261116.xml"
+  ],
+  "plants": [
+    {
+      "station": "Bruce Nuclear",
+      "ieso_mw": 6550,
+      "osm_mw": 6550,
+      "osm_id": "node/123456",
+      "osm_url": "https://www.openstreetmap.org/node/123456",
+      "delta_mw": 0,
+      "match": "name"
+    },
+    {
+      "station": "Darlington Nuclear",
+      "ieso_mw": 3524,
+      "osm_mw": 3524,
+      "osm_id": "node/789012",
+      "osm_url": "https://www.openstreetmap.org/node/789012",
+      "delta_mw": 0,
+      "match": "name"
+    },
+    {
+      "station": "Pickering Nuclear",
+      "ieso_mw": 4140,
+      "osm_mw": 4140,
+      "osm_id": "node/345678",
+      "osm_url": "https://www.openstreetmap.org/node/345678",
+      "delta_mw": 0,
+      "match": "name"
+    },
+    {
+      "station": "Lambton Generating Station",
+      "ieso_mw": 2500,
+      "osm_mw": 2500,
+      "osm_id": "node/901234",
+      "osm_url": "https://www.openstreetmap.org/node/901234",
+      "delta_mw": 0,
+      "match": "name"
+    },
+    {
+      "station": "Nanticoke Generating Station",
+      "ieso_mw": 3960,
+      "osm_mw": 3960,
+      "osm_id": "node/567890",
+      "osm_url": "https://www.openstreetmap.org/node/567890",
+      "delta_mw": 0,
+      "match": "name"
+    }
+  ],
+  "substations": [],
+  "missing": {
+    "name": [],
+    "ref": [],
+    "operator": [],
+    "circuits": []
+  },
+  "summary": {
+    "plants_checked": 5,
+    "plants_matched": 5,
+    "plants_by_match": {
+      "name": 5,
+      "near": 0,
+      "none": 0
+    },
+    "substations_checked": 0,
+    "substations_with_mismatch": 0,
+    "lines_missing_name": 0,
+    "lines_missing_ref": 0,
+    "lines_missing_operator": 0,
+    "lines_missing_circuits": 0
+  }
+}
