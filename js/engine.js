@@ -38,6 +38,7 @@ export function createEngine(model, gens, profiles) {
     return state;
   }
   const cap = u => state.avail[u.id] === false ? 0 : (u.cap_h[state.hour - 1] ?? u.max_cap_mw ?? 0);
+  const DISPATCHABLE = ['GAS','HYDRO','OTHER'];
   function loads() {
     const d = days[state.day], h = state.hour - 1, L = new Array(B.length).fill(0);
     for (const [zone, w] of Object.entries(model.load_weights)) { const z = d.zonal_h[zone]; if (!z) continue; for (const [bus, f] of Object.entries(w)) L[idx[bus]] += z[h] * f * state.loadMult; }
@@ -79,8 +80,11 @@ export function createEngine(model, gens, profiles) {
     const isl = new Set(B.filter((_, i) => island[i]).map(b => b.id));
     const gen = units.reduce((s, u) => s + (isl.has(u.bus) ? 0 : Math.min(state.mw[u.id] || 0, cap(u))), 0), load = L.reduce((a, b) => a + b, 0);
     const slackMW = -(imbalance - spill + shed);
+    const headroom = units.reduce((s, u) => DISPATCHABLE.includes(u.fuel) ? Math.max(0, cap(u) - Math.min(state.mw[u.id] || 0, cap(u))) : 0, 0);
+    const mix = Object.fromEntries(DISPATCHABLE.flatMap(fuel => units.filter(u => u.fuel === fuel).map(u => [fuel, Math.min(state.mw[u.id] || 0, cap(u))])));
+    const mixSum = Object.values(mix).reduce((a, b) => a + b, 0);
     return { flows, loading, interfaces: ifs, overloads: over, island: B.filter((_, i) => island[i]).map(b => b.id), shed, spill, imbalance, slackMW, gen, load,
-      exportMI: state.export.MICHIGAN, exportNY: state.export['NEW-YORK'], otherExport: otherExport(), score: score(over, ifs, imbalance, shed, spill) };
+      exportMI: state.export.MICHIGAN, exportNY: state.export['NEW-YORK'], otherExport: otherExport(), score: score(over, ifs, imbalance, shed, spill), headroom, mix };
   }
   function score(over, ifs, imb, shed, spill = 0) { // 100 = no overloads, balanced; each overload/interface breach and MW of slack/shed/spill costs points
     return Math.max(0, Math.round(100 - 15 * over.length - 10 * ifs.filter(i => i.loading > 1).length - Math.abs(imb) / 100 - shed / 20 - spill / 20));
@@ -88,7 +92,7 @@ export function createEngine(model, gens, profiles) {
   /** Move dispatchable gas/hydro/storage units (pro rata to headroom or output) until the imbalance is ~0.
    *  Ignores units that have been user-overridden (in overrides set). */
   function autoBalance() {
-    const disp = units.filter(u => ['GAS', 'HYDRO', 'OTHER'].includes(u.fuel) && cap(u) > 0 && !overrides.has(u.id));
+    const disp = units.filter(u => DISPATCHABLE.includes(u.fuel) && cap(u) > 0 && !overrides.has(u.id));
     for (let it = 0; it < 4; it++) {
       const imb = injections().imbalance; if (Math.abs(imb) < 1) break;
       const room = disp.map(u => imb < 0 ? cap(u) - (state.mw[u.id] || 0) : (state.mw[u.id] || 0)), tot = room.reduce((a, b) => a + b, 0); if (tot <= 0) break;
