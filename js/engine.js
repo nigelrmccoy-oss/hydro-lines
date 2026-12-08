@@ -1,9 +1,21 @@
 /** Hydro-Lines grid engine (pure ES module, no DOM): hourly load, unit dispatch, intertie schedules, DC power flow, limits and interfaces.
  *  Works in the browser and in Node (tests/engine.mjs). All parameters come from data/grid_model.json; see SOURCES.md for what is ESTIMATE. */
-export function createEngine(model, gens, profiles) {
-  const B = model.buses, idx = Object.fromEntries(B.map((b, i) => [b.id, i])), slack = idx[model.slack];
+export function createEngine(model, gens, profiles, opts = {}) {
+  const neighbours = opts.neighbours || null;
+  const B = [...model.buses, ...(neighbours?.buses || [])];
+  const idx = Object.fromEntries(B.map((b, i) => [b.id, i]));
+  const slack = neighbours ? idx.EI : idx[model.slack];
   const units = gens.units, days = Object.fromEntries(profiles.days.map(d => [d.id, d]));
-  const state = { day: profiles.default, hour: 18, loadMult: 1, mw: {}, avail: {}, export: { MICHIGAN: 0, 'NEW-YORK': 0 }, out: new Set() };
+  const state = {
+    day: profiles.default,
+    hour: 18,
+    loadMult: 1,
+    mw: {},
+    avail: {},
+    export: { MICHIGAN: 0, 'NEW-YORK': 0 },
+    out: new Set(),
+    neighbours: neighbours ? Object.fromEntries(neighbours.buses.map(b => [b.id, { load: b.load_mw || 0, gen: b.gen_mw || 0 }])) : {}
+  };
   const overrides = new Set(); // Track user-overridden unit ids
   const overrideHour = new Map(); // Track the hour when each unit was overridden
   function setDay(id, hour = state.hour, opts = {}) {
@@ -42,6 +54,12 @@ export function createEngine(model, gens, profiles) {
   function loads() {
     const d = days[state.day], h = state.hour - 1, L = new Array(B.length).fill(0);
     for (const [zone, w] of Object.entries(model.load_weights)) { const z = d.zonal_h[zone]; if (!z) continue; for (const [bus, f] of Object.entries(w)) L[idx[bus]] += z[h] * f * state.loadMult; }
+    if (neighbours) {
+      for (const b of neighbours.buses) {
+        const n = state.neighbours[b.id];
+        L[idx[b.id]] = (n.load || 0) * state.loadMult - (n.gen || 0);
+      }
+    }
     return L;
   }
   function otherExport() { const d = days[state.day]; return d.other_net_export_h ? d.other_net_export_h[state.hour - 1] : 0; }
@@ -61,7 +79,7 @@ export function createEngine(model, gens, profiles) {
     return comp;
   }
   function solve() {
-    const active = model.branches.filter(b => !state.out.has(b.id));
+    const active = [...model.branches, ...(neighbours?.branches || [])].filter(b => !state.out.has(b.id));
     const { P, L, imbalance } = injections(); const comp = components(active), sc = comp[slack];
     let shed = 0, spill = 0; const island = B.map((_, i) => comp[i] !== sc);
     const Pp = P.slice(); for (let i = 0; i < B.length; i++) if (island[i]) { if (P[i] < 0) shed += -P[i]; else spill += P[i]; Pp[i] = 0; }
@@ -105,5 +123,11 @@ export function createEngine(model, gens, profiles) {
   const setStation = (st, frac) => { for (const id of st.units) { const u = units.find(x => x.id === id); if (!overrides.has(id)) originalMw.set(id, state.mw[id]); overrideHour.set(id, state.hour); state.mw[id] = cap(u) * frac; overrides.add(id); } };
   const clearOverrides = () => { overrides.clear(); };
   const toggleBranch = id => { state.out.has(id) ? state.out.delete(id) : state.out.add(id); };
-  return { state, setDay, solve, autoBalance, setUnit, setStation, toggleBranch, clearOverrides, cap, loads, days, units, model };
+  const setNeighbourLoad = (busId, load, gen) => {
+    if (neighbours && state.neighbours[busId]) {
+      state.neighbours[busId].load = load;
+      state.neighbours[busId].gen = gen;
+    }
+  };
+  return { state, setDay, solve, autoBalance, setUnit, setStation, toggleBranch, clearOverrides, cap, loads, days, units, model, setNeighbourLoad };
 }
