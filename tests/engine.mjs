@@ -5,6 +5,7 @@ import gens from '../data/generators.json' with { type: 'json' }; // Import gens
 
 const J = p => JSON.parse(readFileSync(new URL('../data/' + p, import.meta.url)));
 const E = createEngine(J('grid_model.json'), gens, J('day_profiles.json'));
+const E_NEIGHBOURS = createEngine(J('grid_model.json'), gens, J('day_profiles.json'), { neighbours: J('neighbours_model.json') });
 const fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); };
 
@@ -62,7 +63,21 @@ ok(ri.score < b0.score, 'score drops');
 for (const id of ['BRU-MIL', 'BRU-LON', 'BRU-ORA']) {
   E.toggleBranch(id);
 }
-// Test override persistence across hour changes
+
+// Test neighbours model
+E_NEIGHBOURS.setDay('2026-11-16', 19);
+const r_neighbours = E_NEIGHBOURS.solve();
+console.log('With neighbours - h19 load', r_neighbours.load.toFixed(0), 'gen', r_neighbours.gen.toFixed(0), 'imbalance', r_neighbours.imbalance.toFixed(0));
+ok(Number.isFinite(r_neighbours.flows['BRU-MIL']), 'finite flow with neighbours');
+ok(r_neighbours.load > 8000 && r_neighbours.load < 30000, 'load range with neighbours ' + r_neighbours.load);
+
+// Test loop effect: increasing OH-N load should increase Ontario→Michigan flow
+const base_flow = r_neighbours.flows['BRU-MIL'];
+E_NEIGHBOURS.setNeighbourLoad('OH-N', 2000, 0); // Increase load by 2000 MW
+const r_loop = E_NEIGHBOURS.solve();
+const new_flow = r_loop.flows['BRU-MIL'];
+console.log('Loop effect - base MI flow', base_flow.toFixed(0), 'after OH-N +2000', new_flow.toFixed(0));
+ok(new_flow >= base_flow, 'Ontario→Michigan flow does not decrease when OH-N load increases');
 const bruce = gens.stations.find(s => s.id === 'bruce' || s.name.includes('Bruce'));
 if (!bruce) throw new Error('Bruce station not found');
 E.setDay('2025-06-24', 19);
