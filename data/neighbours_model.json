@@ -1,0 +1,184 @@
+{
+  "buses": [
+    {
+      "id": "MI-SE",
+      "load_mw": 8000,
+      "gen_mw": 7500,
+      "est": true
+    },
+    {
+      "id": "MI-W",
+      "load_mw": 6000,
+      "gen_mw": 5500,
+      "est": true
+    },
+    {
+      "id": "OH-N",
+      "load_mw": 7000,
+      "gen_mw": 6500,
+      "est": true
+    },
+    {
+      "id": "OH-S",
+      "load_mw": 9000,
+      "gen_mw": 8500,
+      "est": true
+    },
+    {
+      "id": "PA-W",
+      "load_mw": 10000,
+      "gen_mw": 9500,
+      "est": true
+    },
+    {
+      "id": "NY-W",
+      "load_mw": 8500,
+      "gen_mw": 8000,
+      "est": true
+    },
+    {
+      "id": "NY-C",
+      "load_mw": 12000,
+      "gen_mw": 11500,
+      "est": true
+    },
+    {
+      "id": "NY-SE",
+      "load_mw": 15000,
+      "gen_mw": 14500,
+      "est": true
+    },
+    {
+      "id": "QC",
+      "load_mw": 5000,
+      "gen_mw": 6000,
+      "est": true
+    },
+    {
+      "id": "MB-MN",
+      "load_mw": 3000,
+      "gen_mw": 3500,
+      "est": true
+    },
+    {
+      "id": "EI",
+      "load_mw": 0,
+      "gen_mw": 0,
+      "est": true
+    }
+  ],
+  "branches": [
+    {
+      "id": "MI-W-MI-SE",
+      "a": "MI-W",
+      "b": "MI-SE",
+      "x_pu": 0.005,
+      "limit_mw": 4000,
+      "est": true
+    },
+    {
+      "id": "MI-SE-OH-N",
+      "a": "MI-SE",
+      "b": "OH-N",
+      "x_pu": 0.008,
+      "limit_mw": 3000,
+      "est": true
+    },
+    {
+      "id": "MI-W-OH-S",
+      "a": "MI-W",
+      "b": "OH-S",
+      "x_pu": 0.006,
+      "limit_mw": 3500,
+      "est": true
+    },
+    {
+      "id": "OH-N-OH-S",
+      "a": "OH-N",
+      "b": "OH-S",
+      "x_pu": 0.004,
+      "limit_mw": 5000,
+      "est": true
+    },
+    {
+      "id": "OH-N-PA-W",
+      "a": "OH-N",
+      "b": "PA-W",
+      "x_pu": 0.007,
+      "limit_mw": 3000,
+      "est": true
+    },
+    {
+      "id": "OH-S-PA-W",
+      "a": "OH-S",
+      "b": "PA-W",
+      "x_pu": 0.005,
+      "limit_mw": 4000,
+      "est": true
+    },
+    {
+      "id": "PA-W-NY-W",
+      "a": "PA-W",
+      "b": "NY-W",
+      "x_pu": 0.006,
+      "limit_mw": 3500,
+      "est": true
+    },
+    {
+      "id": "PA-W-NY-C",
+      "a": "PA-W",
+      "b": "NY-C",
+      "x_pu": 0.007,
+      "limit_mw": 3000,
+      "est": true
+    },
+    {
+      "id": "NY-W-NY-C",
+      "a": "NY-W",
+      "b": "NY-C",
+      "x_pu": 0.004,
+      "limit_mw": 5000,
+      "est": true
+    },
+    {
+      "id": "NY-C-NY-SE",
+      "a": "NY-C",
+      "b": "NY-SE",
+      "x_pu": 0.005,
+      "limit_mw": 4000,
+      "est": true
+    },
+    {
+      "id": "EI-OH-S",
+      "a": "EI",
+      "b": "OH-S",
+      "x_pu": 0.003,
+      "limit_mw": 6000,
+      "est": true
+    },
+    {
+      "id": "EI-PA-W",
+      "a": "EI",
+      "b": "PA-W",
+      "x_pu": 0.003,
+      "limit_mw": 6000,
+      "est": true
+    },
+    {
+      "id": "EI-MI-W",
+      "a": "EI",
+      "b": "MI-W",
+      "x_pu": 0.003,
+      "limit_mw": 6000,
+      "est": true
+    },
+    {
+      "id": "EI-NY-SE",
+      "a": "EI",
+      "b": "NY-SE",
+      "x_pu": 0.003,
+      "limit_mw": 6000,
+      "est": true
+    }
+  ]
+}
