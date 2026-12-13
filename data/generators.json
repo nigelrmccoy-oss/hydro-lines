@@ -2524,8 +2524,8 @@
   {
    "id": "LENNOX-G1",
    "fuel": "GAS",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 525.0,
    "cap_h": [
     525.0,
@@ -2582,13 +2582,13 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "LENNOX-G2",
    "fuel": "GAS",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 0.0,
    "cap_h": [
     0.0,
@@ -2645,13 +2645,13 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "LENNOX-G3",
    "fuel": "GAS",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 525.0,
    "cap_h": [
     525.0,
@@ -2708,13 +2708,13 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "LENNOX-G4",
    "fuel": "GAS",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 0.0,
    "cap_h": [
     0.0,
@@ -2771,13 +2771,13 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "NAPANEE-G1",
    "fuel": "GAS",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 260.0,
    "cap_h": [
     260.0,
@@ -2834,13 +2834,13 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "NAPANEE-G2",
    "fuel": "GAS",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 260.0,
    "cap_h": [
     260.0,
@@ -2897,13 +2897,13 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "NAPANEE-G3",
    "fuel": "GAS",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 458.0,
    "cap_h": [
     458.0,
@@ -2960,7 +2960,7 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "NIPIGONGS",
@@ -11533,8 +11533,8 @@
   {
    "id": "NAPANEE BESS",
    "fuel": "OTHER",
-   "bus": "REST",
-   "bus_est": true,
+   "bus": "LENNOX",
+   "bus_est": false,
    "max_cap_mw": 278.0,
    "cap_h": [
     278.0,
@@ -11591,7 +11591,7 @@
    "src": [
     "ieso_gen"
    ],
-   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate); bus assignment ESTIMATE"
+   "note": "cap = IESO hourly capability on 2026-11-16 (availability that day, not nameplate)"
   },
   {
    "id": "ONEIDA ENERGY STORAGE",
@@ -11965,10 +11965,11 @@
     "ieso_gen",
     "wiki_on_gs"
    ],
-   "lon": -79.048115,
-   "lat": 43.14241,
+   "lon": null,
+   "lat": null,
    "pos_src": [],
-   "pos_est": true
+   "pos_est": true,
+   "note": "position not yet sourced"
   },
   {
    "id": "st:Greenfield Energy Centre",
@@ -12030,10 +12031,11 @@
     "ieso_gen",
     "wiki_on_gs"
    ],
-   "lon": -82.467212,
-   "lat": 42.797196,
+   "lon": null,
+   "lat": null,
    "pos_src": [],
-   "pos_est": true
+   "pos_est": true,
+   "note": "position not yet sourced"
   },
   {
    "id": "st:Brighton Beach",
@@ -12209,7 +12211,7 @@
     "LENNOX-G3",
     "LENNOX-G4"
    ],
-   "bus": "REST",
+   "bus": "LENNOX",
    "cap_mw_20261116": 1050,
    "src": [
     "ieso_gen",
@@ -12233,16 +12235,20 @@
     "NAPANEE-G2",
     "NAPANEE-G3"
    ],
-   "bus": "REST",
+   "bus": "LENNOX",
    "cap_mw_20261116": 978,
    "src": [
     "ieso_gen",
     "wiki_on_gs"
    ],
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_src": [],
-   "pos_est": true
+   "lon": -76.83904,
+   "lat": 44.15099,
+   "pos_src": [
+    "iaac_napanee"
+   ],
+   "pos_est": false,
+   "osm": null,
+   "osm_name": null
   },
   {
    "id": "st:Oneida Energy Storage",
@@ -12278,10 +12284,11 @@
    "src": [
     "ieso_gen"
    ],
-   "lon": -80.055635,
-   "lat": 42.800235,
+   "lon": null,
+   "lat": null,
    "pos_src": [],
-   "pos_est": true
+   "pos_est": true,
+   "note": "position not yet sourced"
   },
   {
    "id": "st:Nanticoke Solar",

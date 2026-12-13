@@ -59,6 +59,7 @@ S = {
  "wiki_on_gs": ("Wikipedia: List of generating stations in Ontario", "https://en.wikipedia.org/wiki/List_of_generating_stations_in_Ontario"),
  "wiki_gea": ("Wikipedia: Green Energy Act, 2009 (Ontario)", "https://en.wikipedia.org/wiki/Green_Energy_Act,_2009"),
  "bp_c": ("Bruce Power: The Bruce C Project (up to 4,800 MW option; no build decision)", "https://www.brucepower.com/the-bruce-c-project/"),
+ "iaac_napanee": ("Napanee Generating Station Project Description (TransCanada/SENES, Oct 2013), Canadian Environmental Assessment Agency", "https://iaac-aeic.gc.ca/050/documents/p80056/95848E.pdf"),
  "iaac_brucec": ("Impact Assessment Agency of Canada: Bruce C Nuclear Project (88771)", "https://iaac-aeic.gc.ca/050/evaluations/proj/88771"),
  "opg_q3_26": ("OPG 2026 Q3 MD&A: DNNP Unit 1 no longer expected Oct 2030; revised schedule by mid-2027", "https://www.opg.com/wp-content/uploads/2026/11/2026-Q3-OPG-PR-MDA-FS-FINAL.pdf"),
  "ieso_rp": ("IESO Regional Planning (landing page; KWCG, GTA West, Toronto, GTA North/East)", "https://www.ieso.ca/Get-Involved/Regional-Planning"),

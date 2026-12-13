@@ -10,6 +10,7 @@ All sources accessed 2026-11-18 unless noted. Every number in `data/*.json` cite
 - Topology: OSM corridor lengths are derived automatically (`data/topology_osm.json`); some model branches have no traced OSM path and use straight-line distance x 1.15.
 - Generator-to-bus assignment for all units except Bruce, Darlington, Pickering, Beck/DeCew (sited at their own switchyards).
 - Bus load weights inside each IESO zone (zonal totals are IESO actuals).
+- FETT tune (HL 23): the MIL-TRA and BUR-TRA feeders were added to the FETT cut membership so modelled FETT reads about 4,700 MW at the 2025-06-24 peak instead of 2,200 MW; the membership is ESTIMATE (it overlaps TRA-RIC), not a Hydro One definition. Before/after: docs/fett-before.txt, docs/fett-after.txt.
 - REST (rest of Ontario) equivalent and its links; Michigan PARs not modelled.
 - Planned project routes (schematic straight lines), several positions and in-service dates (flagged per project).
 - History dates flagged `est` (month-level dates and one source conflict: Atikokan biomass 2014 vs 2015).
@@ -40,7 +41,7 @@ Snapshot Wed Nov 18, 12 AM - 1 AM: Gridwatch fuel MW {"Nuclear": 6599.0, "Hydro"
 | gridwatch_home | Gridwatch Ontario Edition (about page) | https://gridwatch.ca/ | 0 |
 | esri | Esri World Imagery tiles | https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer | 0 |
 | awsterrain | AWS Terrain Tiles (Mapzen/Tilezen terrarium) | https://registry.opendata.aws/terrain-tiles/ | 0 |
-| apo_interfaces | IESO 2025 Annual Planning Outlook: Ontario's Transmission Interfaces and Interties (Apr 2025), Table 1 TTCs | https://www.ieso.ca/-/media/Files/IESO/Document-Library/planning-forecasts/apo/2025/Ontario-Transmission-Interfaces-and-Interties-Overview.pdf | 16 |
+| apo_interfaces | IESO 2025 Annual Planning Outlook: Ontario's Transmission Interfaces and Interties (Apr 2025), Table 1 TTCs | https://www.ieso.ca/-/media/Files/IESO/Document-Library/planning-forecasts/apo/2025/Ontario-Transmission-Interfaces-and-Interties-Overview.pdf | 17 |
 | apo | IESO Annual Planning Outlook (landing page) | https://www.ieso.ca/Sector-Participants/Planning-and-Forecasting/Annual-Planning-Outlook | 0 |
 | ro | IESO Reliability Outlook (landing page) | https://www.ieso.ca/Sector-Participants/Planning-and-Forecasting/Reliability-Outlook | 0 |
 | kwcg_irrp26 | IESO 2026 Kitchener-Waterloo-Cambridge-Guelph IRRP (08/07/2026) | https://ieso.ca/-/media/Files/IESO/Document-Library/regional-planning/KWCG/KWCG-2026-IRRP-Report.pdf | 8 |
@@ -82,6 +83,7 @@ Snapshot Wed Nov 18, 12 AM - 1 AM: Gridwatch fuel MW {"Nuclear": 6599.0, "Hydro"
 | wiki_on_gs | Wikipedia: List of generating stations in Ontario | https://en.wikipedia.org/wiki/List_of_generating_stations_in_Ontario | 14 |
 | wiki_gea | Wikipedia: Green Energy Act, 2009 (Ontario) | https://en.wikipedia.org/wiki/Green_Energy_Act,_2009 | 1 |
 | bp_c | Bruce Power: The Bruce C Project (up to 4,800 MW option; no build decision) | https://www.brucepower.com/the-bruce-c-project/ | 1 |
+| iaac_napanee | Napanee Generating Station Project Description (TransCanada/SENES, Oct 2013), Canadian Environmental Assessment Agency | https://iaac-aeic.gc.ca/050/documents/p80056/95848E.pdf | 1 |
 | iaac_brucec | Impact Assessment Agency of Canada: Bruce C Nuclear Project (88771) | https://iaac-aeic.gc.ca/050/evaluations/proj/88771 | 1 |
 | opg_q3_26 | OPG 2026 Q3 MD&A: DNNP Unit 1 no longer expected Oct 2030; revised schedule by mid-2027 | https://www.opg.com/wp-content/uploads/2026/11/2026-Q3-OPG-PR-MDA-FS-FINAL.pdf | 1 |
 | ieso_rp | IESO Regional Planning (landing page; KWCG, GTA West, Toronto, GTA North/East) | https://www.ieso.ca/Get-Involved/Regional-Planning | 0 |

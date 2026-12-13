@@ -417,6 +417,18 @@
    ]
   },
   {
+   "id": "LENNOX",
+   "name": "Lennox TS (Lennox GS / Napanee GS)",
+   "lon": -76.851143,
+   "lat": 44.147793,
+   "kind": "station",
+   "zone": "East",
+   "pos_src": [],
+   "pos_est": true,
+   "osm": null,
+   "note": "schematic position (not a real place)"
+  },
+  {
    "id": "REST",
    "name": "Rest of Ontario (equivalent; slack)",
    "lon": -79.4,
@@ -426,7 +438,7 @@
    "pos_src": [],
    "pos_est": true,
    "osm": null,
-   "note": "schematic position (not a real place)"
+   "note": "schematic equivalent, not a real place; drawn only as a label"
   },
   {
    "id": "MI",
@@ -498,7 +510,8 @@
     "b2m_news"
    ],
    "note": "Four 500 kV circuits Bruce-Milton (two owned by B2M LP); new double circuit in service 2012",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "BRU-LON",
@@ -528,7 +541,8 @@
     "osm"
    ],
    "note": "OSM ways named 'Bruce to Longwood'; wind connections tap at K2 and Evergreen SS",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "LON-NAN",
@@ -560,7 +574,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "NAN-MID",
@@ -595,7 +610,8 @@
     "osm"
    ],
    "note": "OSM refs include N580M/N581M",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "MID-MIL",
@@ -623,7 +639,8 @@
     "osm"
    ],
    "note": "OSM refs M585M/V586M",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "MIL-CLA",
@@ -655,7 +672,8 @@
     "apo_interfaces"
    ],
    "note": "Part of FETT ('four 500 kV circuits into Claireville')",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "MIL-TRA",
@@ -682,7 +700,8 @@
     "osm"
    ],
    "note": "OSM refs M572T/M573T",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "CLA-CHE",
@@ -709,7 +728,8 @@
     "osm"
    ],
    "note": "OSM refs C550V/C551V",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "CLA-ESS",
@@ -735,7 +755,8 @@
     "apo_interfaces"
    ],
    "note": "Part of FETT",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "CHE-BOW",
@@ -765,7 +786,8 @@
     "osm"
    ],
    "note": "OSM refs B542C/B543C",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "CHE-CLR",
@@ -793,7 +815,8 @@
     "osm"
    ],
    "note": "OSM refs B540C/B541C",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "CLR-BOW",
@@ -823,7 +846,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "TRA-RIC",
@@ -846,7 +870,8 @@
     "apo_interfaces"
    ],
    "note": "'four 230 kV circuits out of Trafalgar TS to Richview TS and Hurontario SS'; the FETT-limiting path; reconductoring expected Q4 2026",
-   "tie": false
+   "tie": false,
+   "route_est": true
   },
   {
    "id": "CHE-PIC",
@@ -874,7 +899,8 @@
     "osm"
    ],
    "note": "OSM refs P6C/P7C (A) and P30C/P31C (B)",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "CHE-RIC",
@@ -907,7 +933,8 @@
     "osm"
    ],
    "note": "OSM refs C4R/C5R",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "BEC-MID",
@@ -916,22 +943,35 @@
    "kv": 230,
    "circuits": 3,
    "circuits_est": false,
-   "length_km": 91.9,
-   "length_est": true,
-   "x_pu": 0.023163,
+   "length_km": 70.8,
+   "length_est": false,
+   "x_pu": 0.017845,
    "x_est": true,
    "limit_mw": 1350,
    "limit_est": true,
    "limit_src": null,
    "limit_note": "ESTIMATE: generic 450 MW per 230 kV circuit x 3",
-   "osm_refs": [],
-   "osm_ways": [],
+   "osm_refs": [
+    "Q25BM",
+    "Q30M"
+   ],
+   "osm_ways": [
+    "way/97926012",
+    "way/273896424",
+    "way/70050028",
+    "way/70017054",
+    "way/70012409",
+    "way/394749310",
+    "way/1074345182",
+    "way/136691223"
+   ],
    "src": [
     "apo_interfaces",
     "osm"
    ],
    "note": "QFW: 'three 230 kV circuits into Middleport TS'; via Allanburg TS (OSM Q-circuits)",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "BEC-BUR",
@@ -975,7 +1015,8 @@
     "osm"
    ],
    "note": "QFW remainder of 'four 230 kV circuits out of Beck 2'; OSM refs Q23BM/Q25BM (via Allanburg)",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "BUR-MID",
@@ -1013,7 +1054,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "BUR-TRA",
@@ -1036,7 +1078,8 @@
     "osm"
    ],
    "note": "OSM refs T36B/T37B (Trafalgar-Burlington via Palermo)",
-   "tie": false
+   "tie": false,
+   "route_est": true
   },
   {
    "id": "MID-PRE",
@@ -1071,7 +1114,8 @@
     "kwcg_scope24"
    ],
    "note": "M20D/M21D (KWCG 2024: Galt JCT-Cambridge JCT section overload need by 2026)",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "PRE-DET",
@@ -1101,7 +1145,8 @@
     "kwcg_scope24"
    ],
    "note": "M20D/M21D continue to Detweiler (KWCG 'MxD sub-system')",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "DET-SCH",
@@ -1124,7 +1169,8 @@
     "kwcg_irrp26"
    ],
    "note": "Waterloo supply (KWCG 'DxV sub-system'); route not traced in OSM extract",
-   "tie": false
+   "tie": false,
+   "route_est": true
   },
   {
    "id": "SCH-ORA",
@@ -1153,7 +1199,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "ORA-ESS",
@@ -1176,7 +1223,8 @@
     "apo_interfaces"
    ],
    "note": "'two 230 kV circuits out of Orangeville TS to Essa TS' (FETT)",
-   "tie": false
+   "tie": false,
+   "route_est": true
   },
   {
    "id": "BRU-ORA",
@@ -1219,7 +1267,8 @@
     "osm"
    ],
    "note": "OSM refs B4V/B5V via Hanover TS",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "DET-BUC",
@@ -1244,7 +1293,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "BUC-LON",
@@ -1272,7 +1322,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "LON-LAM",
@@ -1302,7 +1353,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "LAM-CHA",
@@ -1332,7 +1384,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "LON-CHA",
@@ -1359,7 +1412,8 @@
     "osm"
    ],
    "note": "via Cowal Junction",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "CHA-LAK",
@@ -1387,7 +1441,8 @@
     "oeb_cxl_isd"
    ],
    "note": "Chatham x Lakeshore double-circuit 230 kV, in service 2024-12-17",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "LAK-KEI",
@@ -1414,7 +1469,8 @@
     "osm"
    ],
    "note": "",
-   "tie": false
+   "tie": false,
+   "route_est": false
   },
   {
    "id": "ESS-REST",
@@ -1437,30 +1493,56 @@
     "apo_interfaces"
    ],
    "note": "Equivalent for the Flow North/Flow South interface (Essa-Hanmer); length schematic",
-   "tie": false
+   "tie": false,
+   "route_est": true
   },
   {
-   "id": "BOW-REST",
+   "id": "BOW-LEN",
    "a": "BOWMANVILLE",
-   "b": "REST",
+   "b": "LENNOX",
    "kv": 500,
-   "circuits": 4,
-   "circuits_est": false,
-   "length_km": 192.1,
+   "circuits": 2,
+   "circuits_est": true,
+   "length_km": 175.8,
    "length_est": true,
-   "x_pu": 0.005379,
+   "x_pu": 0.009845,
    "x_est": true,
-   "limit_mw": 8000,
+   "limit_mw": 4000,
    "limit_est": true,
    "limit_src": null,
-   "limit_note": "ESTIMATE: generic 2000 MW per 500 kV circuit x 4",
+   "limit_note": "ESTIMATE: generic 2000 MW per 500 kV circuit x 2",
    "osm_refs": [],
    "osm_ways": [],
    "src": [
     "apo_interfaces"
    ],
-   "note": "Equivalent for TEC ('four 500 kV circuits out of Bowmanville SS'); length schematic",
-   "tie": false
+   "note": "Bowmanville SS to Lennox TS 500 kV, east along the Lake Ontario shore; circuits ESTIMATE until OSM east of -78.6 is fetched (HL 41)",
+   "tie": false,
+   "route_est": true
+  },
+  {
+   "id": "LEN-REST",
+   "a": "LENNOX",
+   "b": "REST",
+   "kv": 500,
+   "circuits": 2,
+   "circuits_est": true,
+   "length_km": 274.5,
+   "length_est": true,
+   "x_pu": 0.015372,
+   "x_est": true,
+   "limit_mw": 4000,
+   "limit_est": true,
+   "limit_src": null,
+   "limit_note": "ESTIMATE: generic 2000 MW per 500 kV circuit x 2",
+   "osm_refs": [],
+   "osm_ways": [],
+   "src": [
+    "apo_interfaces"
+   ],
+   "note": "Equivalent: Lennox east to Ottawa/Quebec/St. Lawrence; schematic",
+   "tie": false,
+   "route_est": true
   },
   {
    "id": "L4D",
@@ -1484,7 +1566,8 @@
     "apo_interfaces"
    ],
    "note": "Lambton-St. Clair 345 kV, phase-angle regulated",
-   "tie": true
+   "tie": true,
+   "route_est": false
   },
   {
    "id": "L51D",
@@ -1507,7 +1590,8 @@
     "nyiso_op09"
    ],
    "note": "Lambton-St. Clair 230 kV, phase-angle regulated",
-   "tie": true
+   "tie": true,
+   "route_est": false
   },
   {
    "id": "B3N",
@@ -1530,7 +1614,8 @@
     "nyiso_op09"
    ],
    "note": "Scott TS (Sarnia)-Bunce Creek 230 kV, PAR; drawn from Lambton bus (ESTIMATE)",
-   "tie": true
+   "tie": true,
+   "route_est": false
   },
   {
    "id": "J5D",
@@ -1553,7 +1638,8 @@
     "nyiso_op09"
    ],
    "note": "Keith-Waterman 230 kV, phase-angle regulated",
-   "tie": true
+   "tie": true,
+   "route_est": false
   },
   {
    "id": "PA301",
@@ -1578,7 +1664,8 @@
     "nyiso_ties"
    ],
    "note": "Beck 2-Niagara (Moses) 345 kV with 1000 MVA regulating transformer",
-   "tie": true
+   "tie": true,
+   "route_est": false
   },
   {
    "id": "PA302",
@@ -1603,7 +1690,8 @@
     "nyiso_ties"
    ],
    "note": "Beck 2-Niagara (Moses) 345 kV with 1000 MVA regulating transformer",
-   "tie": true
+   "tie": true,
+   "route_est": false
   },
   {
    "id": "BP76",
@@ -1628,7 +1716,8 @@
     "nyiso_ties"
    ],
    "note": "Beck-Packard 230 kV with 400 MVA transformer",
-   "tie": true
+   "tie": true,
+   "route_est": false
   }
  ],
  "interfaces": [
@@ -1651,6 +1740,14 @@
     [
      "ORA-ESS",
      1
+    ],
+    [
+     "MIL-TRA",
+     1
+    ],
+    [
+     "BUR-TRA",
+     1
     ]
    ],
    "ttc_mw": 5900,
@@ -1658,7 +1755,8 @@
     "apo_interfaces"
    ],
    "est_membership": true,
-   "note": "Membership simplified to model branches (ESTIMATE)"
+   "tuned": true,
+   "note": "Membership simplified to model branches (ESTIMATE). Tuned (ESTIMATE, HL 23): MIL-TRA and BUR-TRA feeders into Trafalgar added to the cut so FETT is no longer understated (about 2,200 MW before, about 4,700 MW at the 2025-06-24 peak, TTC 5,900); they overlap TRA-RIC, which carries the same power on to Richview."
   },
   {
    "id": "QFW",
@@ -1793,7 +1891,8 @@
    "REST": 1.0
   },
   "East": {
-   "REST": 1.0
+   "LENNOX": 0.15,
+   "REST": 0.85
   }
  },
  "load_weights_est": true,

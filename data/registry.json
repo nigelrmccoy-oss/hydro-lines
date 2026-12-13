@@ -63,21 +63,6 @@
    ]
   },
   {
-   "id": "st:DeCew Falls",
-   "path": [
-    "Generation",
-    "Hydro",
-    "DeCew Falls"
-   ],
-   "type": "station",
-   "lon": -79.048115,
-   "lat": 43.14241,
-   "src": [
-    "ieso_gen",
-    "wiki_on_gs"
-   ]
-  },
-  {
    "id": "st:Greenfield Energy Centre",
    "path": [
     "Generation",
@@ -102,21 +87,6 @@
    "type": "station",
    "lon": -82.398425,
    "lat": 42.897267,
-   "src": [
-    "ieso_gen",
-    "wiki_on_gs"
-   ]
-  },
-  {
-   "id": "st:TransAlta Sarnia",
-   "path": [
-    "Generation",
-    "Gas",
-    "TransAlta Sarnia"
-   ],
-   "type": "station",
-   "lon": -82.467212,
-   "lat": 42.797196,
    "src": [
     "ieso_gen",
     "wiki_on_gs"
@@ -250,8 +220,8 @@
     "Napanee GS"
    ],
    "type": "station",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.83904,
+   "lat": 44.15099,
    "src": [
     "ieso_gen",
     "wiki_on_gs"
@@ -270,20 +240,6 @@
    "src": [
     "ieso_gen",
     "wiki_on_gs"
-   ]
-  },
-  {
-   "id": "st:Hagersville BESS",
-   "path": [
-    "Generation",
-    "Storage/Other",
-    "Hagersville BESS"
-   ],
-   "type": "station",
-   "lon": -80.055635,
-   "lat": 42.800235,
-   "src": [
-    "ieso_gen"
    ]
   },
   {
@@ -573,54 +529,6 @@
    ]
   },
   {
-   "id": "gen:CARDINAL",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "CARDINAL"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:COCHRANECGS",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "COCHRANECGS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:DESTEC",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "DESTEC"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:DOWCHEMICAL",
    "path": [
     "Generation",
@@ -631,22 +539,6 @@
    "type": "unit",
    "lon": -82.467212,
    "lat": 42.797196,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:DPNTMTLND",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "DPNTMTLND"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -909,38 +801,6 @@
    ]
   },
   {
-   "id": "gen:KAPGS",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "KAPGS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:LAKESUPERIOR",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "LAKESUPERIOR"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:LENNOX-G1",
    "path": [
     "Generation",
@@ -949,8 +809,8 @@
     "LENNOX-G1"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -965,8 +825,8 @@
     "LENNOX-G2"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -981,8 +841,8 @@
     "LENNOX-G3"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -997,8 +857,8 @@
     "LENNOX-G4"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -1013,8 +873,8 @@
     "NAPANEE-G1"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -1029,8 +889,8 @@
     "NAPANEE-G2"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -1045,88 +905,8 @@
     "NAPANEE-G3"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:NIPIGONGS",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "NIPIGONGS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:NORTHBAYGS",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "NORTHBAYGS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:NPIROQFALLS",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "NPIROQFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:NPKIRKLAND-G1-G5",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "NPKIRKLAND-G1-G5"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:NPKIRKLAND-G6",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "NPKIRKLAND-G6"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -1261,22 +1041,6 @@
    ]
   },
   {
-   "id": "gen:TAOHSC",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "TAOHSC"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:TASARNIA",
    "path": [
     "Generation",
@@ -1319,22 +1083,6 @@
    "type": "unit",
    "lon": -79.048115,
    "lat": 43.14241,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:TUNISGS",
-   "path": [
-    "Generation",
-    "Gas",
-    "Units (IESO)",
-    "TUNISGS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -1405,118 +1153,6 @@
    ]
   },
   {
-   "id": "gen:ABKENORA",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "ABKENORA"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:AGUASABON",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "AGUASABON"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:ALEXANDER",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "ALEXANDER"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:APIROQUOIS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "APIROQUOIS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:ARNPRIOR",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "ARNPRIOR"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:AUBREYFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "AUBREYFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:BARRETT",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "BARRETT"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:BECK1",
    "path": [
     "Generation",
@@ -1565,134 +1201,6 @@
    ]
   },
   {
-   "id": "gen:CAMERONFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "CAMERONFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:CANYON",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "CANYON"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:CARIBOUFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "CARIBOUFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:CARMICHAEL",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "CARMICHAEL"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:CHATSFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "CHATSFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:CHENAUX",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "CHENAUX"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:CLERGUE",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "CLERGUE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:DA WATSON",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "DA WATSON"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:DECEWFALLS",
    "path": [
     "Generation",
@@ -1719,582 +1227,6 @@
    "type": "unit",
    "lon": -79.048115,
    "lat": 43.14241,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:DESJOACHIMS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "DESJOACHIMS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:EARFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "EARFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:FORTFRANCSWC",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "FORTFRANCSWC"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:GARTSHORE",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "GARTSHORE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:HARMON",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "HARMON"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:HARMON 2",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "HARMON 2"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:HARRIS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "HARRIS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:HOLDEN",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "HOLDEN"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:HOLINGSWTH",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "HOLINGSWTH"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:KAKABEKA",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "KAKABEKA"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:KIPLING",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "KIPLING"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:KIPLING 2",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "KIPLING 2"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:LITTLELONG",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "LITTLELONG"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:LITTLELONG 2",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "LITTLELONG 2"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:LONGSAULTE",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "LONGSAULTE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:LOWER WHITE RIVER",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "LOWER WHITE RIVER"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:LOWERNOTCH",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "LOWERNOTCH"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:MACKAYGS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "MACKAYGS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:MANITOUFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "MANITOUFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:MISSION",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "MISSION"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:MTNCHUTE",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "MTNCHUTE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:NAGAGAMI",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "NAGAGAMI"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:OTTERRAPIDS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "OTTERRAPIDS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:PETER SUTHERLAND SR",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "PETER SUTHERLAND SR"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:PINEPORTAGE",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "PINEPORTAGE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:RAYNER",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "RAYNER"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:REDROCK",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "REDROCK"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:SAUNDERS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "SAUNDERS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:SILVERFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "SILVERFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:SMOKY 2",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "SMOKY 2"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:STEEPHILL",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "STEEPHILL"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:STEWARTVLE",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "STEWARTVLE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:UMBATAFALLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "UMBATAFALLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:UPPER WHITE RIVER",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "UPPER WHITE RIVER"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:WELLS",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "WELLS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:WHITEDOG",
-   "path": [
-    "Generation",
-    "Hydro",
-    "Units (IESO)",
-    "WHITEDOG"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -2333,22 +1265,6 @@
    ]
   },
   {
-   "id": "gen:AMHERST ISLAND",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "AMHERST ISLAND"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:ARMOW",
    "path": [
     "Generation",
@@ -2381,22 +1297,6 @@
    ]
   },
   {
-   "id": "gen:BLAKE",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "BLAKE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:BORNISH",
    "path": [
     "Generation",
@@ -2407,38 +1307,6 @@
    "type": "unit",
    "lon": -81.586455,
    "lat": 42.855362,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:BOW LAKE",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "BOW LAKE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:BOW LAKE 2",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "BOW LAKE 2"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -2477,22 +1345,6 @@
    ]
   },
   {
-   "id": "gen:CRYSLER",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "CRYSLER"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:DILLON",
    "path": [
     "Generation",
@@ -2503,22 +1355,6 @@
    "type": "unit",
    "lon": -82.095886,
    "lat": 42.388544,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:EAST LAKE",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "EAST LAKE"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -2573,22 +1409,6 @@
    ]
   },
   {
-   "id": "gen:GOULAIS",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "GOULAIS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:GRAND VALLEY 3",
    "path": [
     "Generation",
@@ -2615,54 +1435,6 @@
    "type": "unit",
    "lon": -80.055635,
    "lat": 42.800235,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:GREENWICH",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "GREENWICH"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:HENVEY NORTH",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "HENVEY NORTH"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:HENVEY SOUTH",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "HENVEY SOUTH"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -2727,22 +1499,6 @@
    "type": "unit",
    "lon": -82.095886,
    "lat": 42.388544,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:MCLEANSMTNWF-LT.AG_T1",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "MCLEANSMTNWF-LT.AG_T1"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -2823,22 +1579,6 @@
    "type": "unit",
    "lon": -82.095886,
    "lat": 42.388544,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:PRINCEFARM",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "PRINCEFARM"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -2989,22 +1729,6 @@
    ]
   },
   {
-   "id": "gen:WOLFE ISLAND",
-   "path": [
-    "Generation",
-    "Wind",
-    "Units (IESO)",
-    "WOLFE ISLAND"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:ZURICH",
    "path": [
     "Generation",
@@ -3037,22 +1761,6 @@
    ]
   },
   {
-   "id": "gen:KINGSTONSF",
-   "path": [
-    "Generation",
-    "Solar",
-    "Units (IESO)",
-    "KINGSTONSF"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:NANTICOKE SOLAR",
    "path": [
     "Generation",
@@ -3063,22 +1771,6 @@
    "type": "unit",
    "lon": -80.055635,
    "lat": 42.800235,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:NORTHLAND POWER SOLAR FACILITIES",
-   "path": [
-    "Generation",
-    "Solar",
-    "Units (IESO)",
-    "NORTHLAND POWER SOLAR FACILITIES"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -3101,22 +1793,6 @@
    ]
   },
   {
-   "id": "gen:STONE MILLS SF",
-   "path": [
-    "Generation",
-    "Solar",
-    "Units (IESO)",
-    "STONE MILLS SF"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
    "id": "gen:WINDSOR AIRPORT SF",
    "path": [
     "Generation",
@@ -3127,54 +1803,6 @@
    "type": "unit",
    "lon": -83.091853,
    "lat": 42.280902,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:ATIKOKAN-G1",
-   "path": [
-    "Generation",
-    "Biofuel",
-    "Units (IESO)",
-    "ATIKOKAN-G1"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:CALSTOCKGS",
-   "path": [
-    "Generation",
-    "Biofuel",
-    "Units (IESO)",
-    "CALSTOCKGS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
-   "pos_est": true,
-   "src": [
-    "ieso_gen"
-   ]
-  },
-  {
-   "id": "gen:TBAYBOWATER CTS",
-   "path": [
-    "Generation",
-    "Biofuel",
-    "Units (IESO)",
-    "TBAYBOWATER CTS"
-   ],
-   "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -3237,8 +1865,8 @@
     "NAPANEE BESS"
    ],
    "type": "unit",
-   "lon": -79.4,
-   "lat": 45.3,
+   "lon": -76.851143,
+   "lat": 44.147793,
    "pos_est": true,
    "src": [
     "ieso_gen"
@@ -3780,15 +2408,29 @@
    ]
   },
   {
-   "id": "br:BOW-REST",
+   "id": "br:BOW-LEN",
    "path": [
     "Transmission",
     "500 kV",
-    "BOW-REST"
+    "BOW-LEN"
    ],
    "type": "branch",
-   "lon": -79.0624265,
-   "lat": 44.5885725,
+   "lon": -77.78799799999999,
+   "lat": 44.012468999999996,
+   "src": [
+    "apo_interfaces"
+   ]
+  },
+  {
+   "id": "br:LEN-REST",
+   "path": [
+    "Transmission",
+    "500 kV",
+    "LEN-REST"
+   ],
+   "type": "branch",
+   "lon": -78.1255715,
+   "lat": 44.723896499999995,
    "src": [
     "apo_interfaces"
    ]
@@ -4227,6 +2869,18 @@
    "src": [
     "osm"
    ]
+  },
+  {
+   "id": "bus:LENNOX",
+   "path": [
+    "Stations",
+    "Model buses",
+    "Lennox TS (Lennox GS / Napanee GS)"
+   ],
+   "type": "bus",
+   "lon": -76.851143,
+   "lat": 44.147793,
+   "src": []
   },
   {
    "id": "bus:REST",

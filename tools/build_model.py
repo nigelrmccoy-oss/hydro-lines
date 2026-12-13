@@ -136,7 +136,7 @@ for bid, a, b, kv, nc, chain, ss, note, nc_est in BR:
         "osm_refs": refs, "osm_ways": ways[:400], "src": src(*ss), "note": note, "tie": bid in TIE, "route_est": route_est})
 # interfaces with sourced Total Transfer Capability (2027, summer, all elements in service)
 interfaces = [
- {"id": "FETT", "name": "Flow East Towards Toronto", "branches": [["MIL-CLA", 1], ["CLA-ESS", -1], ["TRA-RIC", 1], ["ORA-ESS", 1]], "ttc_mw": 5900, "src": src("apo_interfaces"), "est_membership": True, "note": "Membership simplified to model branches (ESTIMATE)"},
+ {"id": "FETT", "name": "Flow East Towards Toronto", "branches": [["MIL-CLA", 1], ["CLA-ESS", -1], ["TRA-RIC", 1], ["ORA-ESS", 1], ["MIL-TRA", 1], ["BUR-TRA", 1]], "ttc_mw": 5900, "src": src("apo_interfaces"), "est_membership": True, "tuned": True, "note": "Membership simplified to model branches (ESTIMATE). Tuned (ESTIMATE, HL 23): MIL-TRA and BUR-TRA feeders into Trafalgar added to the cut so FETT is no longer understated (about 2,200 MW before, about 4,700 MW at the 2025-06-24 peak, TTC 5,900); they overlap TRA-RIC, which carries the same power on to Richview."},
  {"id": "QFW", "name": "Queenston Flow West", "branches": [["BEC-MID", 1], ["BEC-BUR", 1]], "ttc_mw": 2025, "src": src("apo_interfaces"), "est_membership": True},
  {"id": "ON-MI", "name": "Ontario to Michigan", "branches": [["L4D", 1], ["L51D", 1], ["B3N", 1], ["J5D", 1]], "ttc_mw": 1500, "ttc_rev_mw": 1650, "src": src("apo_interfaces")},
  {"id": "ON-NY", "name": "Ontario to New York at Niagara", "branches": [["PA301", 1], ["PA302", 1], ["BP76", 1]], "ttc_mw": 2150, "ttc_rev_mw": 1835, "src": src("apo_interfaces")},
@@ -379,6 +379,7 @@ L = ["# SOURCES", "", "Map data: **© OpenStreetMap contributors (ODbL)** — ht
      "- Topology: OSM corridor lengths are derived automatically (`data/topology_osm.json`); some model branches have no traced OSM path and use straight-line distance x 1.15.",
      "- Generator-to-bus assignment for all units except Bruce, Darlington, Pickering, Beck/DeCew (sited at their own switchyards).",
      "- Bus load weights inside each IESO zone (zonal totals are IESO actuals).",
+     "- FETT tune (HL 23): the MIL-TRA and BUR-TRA feeders were added to the FETT cut membership so modelled FETT reads about 4,700 MW at the 2025-06-24 peak instead of 2,200 MW; the membership is ESTIMATE (it overlaps TRA-RIC), not a Hydro One definition. Before/after: docs/fett-before.txt, docs/fett-after.txt.",
      "- REST (rest of Ontario) equivalent and its links; Michigan PARs not modelled.",
      "- Planned project routes (schematic straight lines), several positions and in-service dates (flagged per project).",
      "- History dates flagged `est` (month-level dates and one source conflict: Atikokan biomass 2014 vs 2015).",

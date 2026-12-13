@@ -69,7 +69,7 @@
   "apo_interfaces": {
    "title": "IESO 2025 Annual Planning Outlook: Ontario's Transmission Interfaces and Interties (Apr 2025), Table 1 TTCs",
    "url": "https://www.ieso.ca/-/media/Files/IESO/Document-Library/planning-forecasts/apo/2025/Ontario-Transmission-Interfaces-and-Interties-Overview.pdf",
-   "uses": 16
+   "uses": 17
   },
   "apo": {
    "title": "IESO Annual Planning Outlook (landing page)",
@@ -274,6 +274,11 @@
   "bp_c": {
    "title": "Bruce Power: The Bruce C Project (up to 4,800 MW option; no build decision)",
    "url": "https://www.brucepower.com/the-bruce-c-project/",
+   "uses": 1
+  },
+  "iaac_napanee": {
+   "title": "Napanee Generating Station Project Description (TransCanada/SENES, Oct 2013), Canadian Environmental Assessment Agency",
+   "url": "https://iaac-aeic.gc.ca/050/documents/p80056/95848E.pdf",
    "uses": 1
   },
   "iaac_brucec": {
