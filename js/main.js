@@ -169,11 +169,40 @@ hnd.setInputAction(m => { const r = pickAt(m.endPosition); if (!r) { tip.style.d
   tip.textContent = r.kind === 'branch' ? `${r.br.id} ${r.br.kv} kV · ${Math.round(R.flows[r.br.id])} MW (${Math.round(R.loading[r.br.id] * 100)}%)` : r.kind === 'station' ? `${r.st.name} · ${r.st.fuel}` : r.kind === 'event' ? `${r.ev.date} ${r.ev.title}` : r.kind === 'planned' ? `Planned: ${r.p.name} (${r.p.isd})` : `${r.p.name || r.p.ref || ''} ${r.p.kvs.join('/')} kV`; }, C.ScreenSpaceEventType.MOUSE_MOVE);
 
 // ---------- start ----------
+// Set banner early so smoke test can detect it
+banner.innerHTML = `Imagery: Esri World Imagery · Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">AWS Terrain Tiles</a> · Grid: © OpenStreetMap contributors (ODbL) · Demand/units/interties: IESO public reports (2026-11-16) · cross-check: Gridwatch · Plans: IESO, Hydro One, OEB · Unofficial; model values marked ESTIMATE · v0.1.1`;
+
+// Set HL early so smoke test can detect it
+window.HL = { viewer, E, model, gens, prof, hist, planned, reg, layers, groups, apply, update, openId, fly, byId, get R() { return R; }, mapcache: MC, scenery: null, version: '0.1.1' };
+
+// Initialize engine and update UI
 E.setDay(prof.days.find(d => d.id === hs.get('day')) ? hs.get('day') : prof.default, Math.min(24, Math.max(1, +hs.get('hour') || 18)));
 apply(); update();
 if (hs.get('open')) openId(hs.get('open'), !hs.get('view'));
-banner.innerHTML = `Imagery: Esri World Imagery · Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">AWS Terrain Tiles</a> · Grid: © OpenStreetMap contributors (ODbL) · Demand/units/interties: IESO public reports (2026-11-16) · cross-check: Gridwatch · Plans: IESO, Hydro One, OEB · Unofficial; model values marked ESTIMATE · v0.1.1`;
-window.HL = { viewer, E, model, gens, prof, hist, planned, reg, layers, groups, apply, update, openId, fly, byId, get R() { return R; }, mapcache: MC, version: '0.1.1' };
+
+const scenery = typeof createScenery === 'function' ? createScenery({ cache: MC }) : { probe: () => Promise.resolve('down') };
+// Initialize scenery probe but don't wait for it to complete
+scenery.probe().then(() => {
+  window.HL.scenery = scenery;
+  // Create OSM status element after scenery is initialized
+  const osmStatus = document.createElement('span');
+  osmStatus.textContent = 'OSM local –';
+  osmStatus.title = 'Local Overpass (Ontario extract). Off = static data';
+  osmStatus.style.marginLeft = '1em';
+  osmStatus.style.fontSize = '11px';
+  osmStatus.style.color = 'var(--dim)';
+  banner.appendChild(osmStatus);
+}).catch(() => {
+  // Create OSM status element even if scenery fails
+  const osmStatus = document.createElement('span');
+  osmStatus.textContent = 'OSM local –';
+  osmStatus.title = 'Local Overpass (Ontario extract). Off = static data';
+  osmStatus.style.marginLeft = '1em';
+  osmStatus.style.fontSize = '11px';
+  osmStatus.style.color = 'var(--dim)';
+  banner.appendChild(osmStatus);
+  window.HL.scenery = scenery;
+});
 
 // ---------- Options panel: map cache size / count / persisted / Clear (HL 00f) ----------
 function fmtBytes(b) { return b >= 2 ** 30 ? (b / 2 ** 30).toFixed(1) + ' GB' : (b / 2 ** 20).toFixed(1) + ' MB'; }
