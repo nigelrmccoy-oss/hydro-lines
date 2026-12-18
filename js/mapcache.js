@@ -13,6 +13,8 @@ const MAX_CONCURRENT = 8;
 const COOLDOWN_SECONDS = 60;
 const MAX_AGE_DAYS = 30;
 const SOFT_CAP_ESRI = 2 * 2 ** 30; // 2 GiB for Esri tiles
+const DISK_BACKEND_URL = 'http://127.0.0.1:8790/cache';
+let backend = 'idb'; // 'idb' or 'disk'
 
 // Allowlist: hosts that may be cached
 const ALLOWLIST = [
@@ -179,9 +181,33 @@ export async function stats() {
     return statsCache;
   }
 
+  if (backend === 'disk') {
+    try {
+      const response = await fetch(DISK_BACKEND_URL + '/stats', {
+        method: 'GET',
+        headers: { Host: '127.0.0.1' }
+      });
+      if (response.ok) {
+        const data = await response.json();
+        statsCache = {
+          bytes: data.bytes,
+          count: data.count,
+          cap: data.cap,
+          persisted: true,
+          version: V,
+          backend: 'disk'
+        };
+        statsCacheTime = now;
+        return statsCache;
+      }
+    } catch (e) {
+      // Fall back to IndexedDB stats
+    }
+  }
+
   const db = await getDB();
   if (!db) {
-    statsCache = { bytes: 0, count: 0, cap: CAP, persisted: false, version: V };
+    statsCache = { bytes: 0, count: 0, cap: CAP, persisted: false, version: V, backend: 'idb' };
     statsCacheTime = now;
     return statsCache;
   }
@@ -209,13 +235,24 @@ export async function stats() {
     ? await navigator.storage.persisted()
     : false;
 
-  statsCache = { bytes, count, cap: CAP, persisted, version: V };
+  statsCache = { bytes, count, cap: CAP, persisted, version: V, backend: 'idb' };
   statsCacheTime = now;
   return statsCache;
 }
 
 // Clear cache
 export async function clear() {
+  if (backend === 'disk') {
+    try {
+      await fetch(DISK_BACKEND_URL + '/clear', {
+        method: 'POST',
+        headers: { Host: '127.0.0.1' }
+      });
+    } catch (e) {
+      // Ignore errors
+    }
+  }
+
   const db = await getDB();
   if (!db) return;
   const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -266,7 +303,13 @@ export async function cachedBlob(url, key) {
     throw new Error('Host in cooldown');
   }
 
-  // Try to read from cache first
+  // Use disk backend for non-Esri tiles
+  const isEsri = key.startsWith(V + ':esri:');
+  if (!isEsri && backend === 'disk') {
+    return diskCachedBlob(url, key, host);
+  }
+
+  // Try to read from IndexedDB cache first
   const db = await getDB();
   if (db) {
     try {
@@ -276,7 +319,6 @@ export async function cachedBlob(url, key) {
       await new Promise((resolve) => req.onsuccess = resolve);
       if (req.result) {
         // Check max age for Esri tiles
-        const isEsri = key.startsWith(V + ':esri:');
         const age = (Date.now() - req.result.t) / (1000 * 60 * 60 * 24);
         if (isEsri && age > MAX_AGE_DAYS) {
           // Stale, but return it anyway
@@ -308,7 +350,7 @@ export async function cachedBlob(url, key) {
     const blob = await promise;
     resetCooldown(host);
 
-    // Store in cache
+    // Store in IndexedDB cache
     if (db && blob.size > 0) {
       try {
         const tx = db.transaction(STORE_NAME, 'readwrite');
@@ -328,6 +370,57 @@ export async function cachedBlob(url, key) {
         if (putCount % 50 === 0) {
           await evictIfNeeded();
         }
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    return blob;
+  } catch (e) {
+    markFailed(host);
+    throw e;
+  }
+}
+
+// Disk backend functions
+async function diskCachedBlob(url, key, host) {
+  try {
+    // Try to read from disk cache first
+    const response = await fetch(DISK_BACKEND_URL + '/get?key=' + encodeURIComponent(key), {
+      method: 'GET',
+      headers: { Host: '127.0.0.1' }
+    });
+
+    if (response.ok) {
+      const blob = await response.blob();
+      resetCooldown(host);
+      return blob;
+    }
+  } catch (e) {
+    // Fall through to network fetch
+  }
+
+  // Network fetch
+  const promise = new Promise((resolve, reject) => {
+    fetchQueue.push({ url, resolve, reject });
+    setTimeout(processQueue, 0);
+  });
+
+  try {
+    const blob = await promise;
+    resetCooldown(host);
+
+    // Store in disk cache
+    if (blob.size > 0) {
+      try {
+        await fetch(DISK_BACKEND_URL + '/put?key=' + encodeURIComponent(key), {
+          method: 'PUT',
+          headers: {
+            Host: '127.0.0.1',
+            'Content-Type': 'application/octet-stream'
+          },
+          body: blob
+        });
       } catch (e) {
         // Ignore storage errors
       }
@@ -378,6 +471,21 @@ const init = async () => {
   await getDB();
   await cleanupOldVersions();
   await askPersist();
+
+  // Check if disk backend is available
+  try {
+    const response = await fetch(DISK_BACKEND_URL + '/stats', {
+      method: 'GET',
+      headers: { Host: '127.0.0.1' },
+      signal: AbortSignal.timeout(1000)
+    });
+    if (response.ok) {
+      backend = 'disk';
+    }
+  } catch (e) {
+    backend = 'idb';
+  }
+
   // Try to persist on first pointerdown
   if (typeof window !== 'undefined') {
     window.addEventListener('pointerdown', async () => {
