@@ -1,0 +1,20 @@
+{
+  "id": "heatwave",
+  "title": "Summer peak heat wave",
+  "kind": "whatif",
+  "day": "2025-06-24",
+  "start_hour": 16,
+  "tz": "EDT (UTC-4)",
+  "summary": "What-if game scenario, not history. Start from the 2025 peak day (2025-06-24); load climbs 6% over three hours and a gas unit trips at the peak. Goal: keep reserves (headroom) positive using exports, dispatch and conservation.",
+  "goal": {"metric": "headroom", "min_mw": 0, "text": "Keep reserves positive (headroom above 0 MW) through the peak."},
+  "player_actions": [{"type": "load_mult", "mult": 0.97, "text": "Conservation appeal: load multiplier 0.97"}],
+  "src": [{"id": "ieso_demand25"}, {"id": "ieso_gen"}],
+  "note": "Load ramp, unit trip and conservation multiplier are game settings (ESTIMATE), not recorded events.",
+  "events": [
+    {"t": "15:00", "phase": 1, "kind": "info", "text": "Hot summer afternoon on the 2025 peak day. Demand is already high.", "est": true},
+    {"t": "15:00", "phase": 1, "kind": "load_ramp", "mult": 1.06, "minutes": 180, "text": "Heat-wave load ramp: +6% over three hours.", "est": true},
+    {"t": "17:30", "phase": 2, "kind": "trip_unit", "unit": "STCLAIRCGS", "target": "St. Clair Energy Centre", "text": "A large gas unit trips at the evening peak.", "est": true},
+    {"t": "18:00", "phase": 3, "kind": "info", "text": "Peak hour. Watch reserves: reduce exports, dispatch more units, or call for conservation.", "est": true},
+    {"t": "19:00", "phase": 3, "kind": "summary", "text": "Scenario over. Did reserves stay positive?", "est": true}
+  ]
+}

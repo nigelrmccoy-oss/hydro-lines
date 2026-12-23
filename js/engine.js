@@ -99,8 +99,9 @@ export function createEngine(model, gens, profiles, opts = {}) {
     const gen = units.reduce((s, u) => s + (isl.has(u.bus) ? 0 : Math.min(state.mw[u.id] || 0, cap(u))), 0), load = L.reduce((a, b) => a + b, 0);
     const slackMW = -(imbalance - spill + shed);
     const headroom = units.reduce((s, u) => DISPATCHABLE.includes(u.fuel) ? Math.max(0, cap(u) - Math.min(state.mw[u.id] || 0, cap(u))) : 0, 0);
-    const mix = Object.fromEntries(DISPATCHABLE.flatMap(fuel => units.filter(u => u.fuel === fuel).map(u => [fuel, Math.min(state.mw[u.id] || 0, cap(u))])));
-    const mixSum = Object.values(mix).reduce((a, b) => a + b, 0);
+    const mix = {}; // fuel -> MW, summed over all units of that fuel (islanded units excluded, like gen)
+    for (const u of units) if (!isl.has(u.bus)) mix[u.fuel] = (mix[u.fuel] || 0) + Math.min(state.mw[u.id] || 0, cap(u));
+    for (const f of Object.keys(mix)) mix[f] = Math.round(mix[f]);
     return { flows, loading, interfaces: ifs, overloads: over, island: B.filter((_, i) => island[i]).map(b => b.id), shed, spill, imbalance, slackMW, gen, load,
       exportMI: state.export.MICHIGAN, exportNY: state.export['NEW-YORK'], otherExport: otherExport(), score: score(over, ifs, imbalance, shed, spill), headroom, mix };
   }
@@ -129,5 +130,10 @@ export function createEngine(model, gens, profiles, opts = {}) {
       state.neighbours[busId].gen = gen;
     }
   };
-  return { state, setDay, solve, autoBalance, setUnit, setStation, toggleBranch, clearOverrides, cap, loads, days, units, model, setNeighbourLoad };
+  /** HL 35 hook: buses (incl. neighbour equivalents), branches, in-service component index per bus, bus loads and slack index. */
+  function topo() {
+    const active = [...model.branches, ...(neighbours?.branches || [])].filter(b => !state.out.has(b.id));
+    return { buses: B, branches: [...model.branches, ...(neighbours?.branches || [])], active, comp: components(active), L: loads(), slack, neighbours: !!neighbours };
+  }
+  return { state, setDay, solve, autoBalance, setUnit, setStation, toggleBranch, clearOverrides, cap, loads, days, units, model, setNeighbourLoad, topo };
 }

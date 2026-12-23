@@ -1,0 +1,46 @@
+{
+  "generated": "2026-12-23",
+  "day": "2025-06-24",
+  "note": "HL 24 peak-day overload verdicts from tests/validate_peak.mjs. Ratings and peak dispatch are ESTIMATE; no limit_mw was changed.",
+  "items": [
+    {
+      "branch": "BUC-LON",
+      "verdict": "dispatch artefact",
+      "base_pct": 128,
+      "a_pct": 97,
+      "b_pct": 86,
+      "hour": 21,
+      "note": "Clears when West-zone gas is shifted to the GTA: driven by the auto-balance dispatch estimate, not necessarily a real constraint.",
+      "src": [
+        "osm"
+      ],
+      "est": true
+    },
+    {
+      "branch": "TRA-RIC",
+      "verdict": "plausible (sourced constraint)",
+      "base_pct": 110,
+      "a_pct": 95,
+      "b_pct": 88,
+      "hour": 15,
+      "note": "Documented FETT-limiting path (apo_interfaces); Richview-Trafalgar reconductoring planned (p_tra_ric, Q4 2026).",
+      "src": [
+        "apo_interfaces"
+      ],
+      "est": true
+    },
+    {
+      "branch": "LON-LAM",
+      "verdict": "dispatch artefact",
+      "base_pct": 101,
+      "a_pct": 78,
+      "b_pct": 67,
+      "hour": 23,
+      "note": "Clears when West-zone gas is shifted to the GTA: driven by the auto-balance dispatch estimate, not necessarily a real constraint.",
+      "src": [
+        "osm"
+      ],
+      "est": true
+    }
+  ]
+}

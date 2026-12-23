@@ -1,0 +1,18 @@
+{
+  "id": "bruce_milton_trip",
+  "title": "Lose a Bruce-Milton 500 kV circuit at evening peak",
+  "kind": "whatif",
+  "day": "2025-06-24",
+  "start_hour": 17,
+  "tz": "EDT (UTC-4)",
+  "summary": "What-if game scenario, not history. One of the four Bruce-Milton 500 kV circuits trips at 17:30 on the 2025 peak day. Goal: keep FETT and the lines west of London under their limits.",
+  "goal": {"metric": "limits", "interfaces": ["FETT"], "branches": ["LON-LAM", "BUC-LON", "LON-CHA"], "text": "Keep FETT and the West-of-London paths under their limits."},
+  "src": [{"id": "b2m_lp"}, {"id": "apo_interfaces"}],
+  "note": "The trip time is a game setting (ESTIMATE). The model has one Bruce-Milton branch (BRU-MIL, four circuits); tripping it takes out the modelled corridor, so the effect is stronger than losing one circuit.",
+  "events": [
+    {"t": "17:00", "phase": 1, "kind": "info", "text": "Evening peak on the 2025 peak day. Bruce is sending power east toward Milton and Toronto."},
+    {"t": "17:30", "phase": 2, "kind": "trip_line", "target": "BRU-MIL", "branches": ["BRU-MIL"], "text": "A Bruce-Milton 500 kV circuit trips.", "est": true},
+    {"t": "18:00", "phase": 3, "kind": "info", "text": "Flows shift to the other paths out of Bruce and through the west. Watch FETT and West of London."},
+    {"t": "19:00", "phase": 3, "kind": "summary", "text": "Scenario over. Did FETT and the West-of-London paths stay within limits?"}
+  ]
+}

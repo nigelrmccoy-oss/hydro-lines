@@ -72,10 +72,10 @@ ok(Number.isFinite(r_neighbours.flows['BRU-MIL']), 'finite flow with neighbours'
 ok(r_neighbours.load > 8000 && r_neighbours.load < 30000, 'load range with neighbours ' + r_neighbours.load);
 
 // Test loop effect: increasing OH-N load should increase Ontario→Michigan flow
-const base_flow = r_neighbours.flows['BRU-MIL'];
-E_NEIGHBOURS.setNeighbourLoad('OH-N', 2000, 0); // Increase load by 2000 MW
+const base_flow = r_neighbours.interfaces.find(i => i.id === 'ON-MI').flow; // Ontario->Michigan interface (BRU-MIL is not the MI tie)
+E_NEIGHBOURS.setNeighbourLoad('OH-N', E_NEIGHBOURS.state.neighbours['OH-N'].load + 2000, E_NEIGHBOURS.state.neighbours['OH-N'].gen); // Increase OH-N load by 2000 MW
 const r_loop = E_NEIGHBOURS.solve();
-const new_flow = r_loop.flows['BRU-MIL'];
+const new_flow = r_loop.interfaces.find(i => i.id === 'ON-MI').flow;
 console.log('Loop effect - base MI flow', base_flow.toFixed(0), 'after OH-N +2000', new_flow.toFixed(0));
 ok(new_flow >= base_flow, 'Ontario→Michigan flow does not decrease when OH-N load increases');
 const bruce = gens.stations.find(s => s.id === 'bruce' || s.name.includes('Bruce'));
@@ -97,5 +97,28 @@ const afterReset = E.state.mw[bruce.units[0]];
 // The value should be restored to what it was at hour 19 (original), not necessarily non-zero
 ok(afterReset === original, 'Bruce restored to original value after clearOverrides');
 
+// HL 04: headroom + fuel mix
+E.setDay('2025-06-24', 19);
+{
+  const r = E.solve();
+  const mixSum = Object.values(r.mix).reduce((a, b) => a + b, 0);
+  console.log('headroom', r.headroom.toFixed(0), 'mix', JSON.stringify(r.mix));
+  ok(Math.abs(mixSum - r.gen) < 5, 'mix sums to gen');
+  ok(r.headroom >= 0, 'headroom >= 0');
+}
+// HL 33: neighbours loop effect on the Ontario->Michigan interface
+{
+  const EN = createEngine(J('grid_model.json'), gens, J('day_profiles.json'), { neighbours: J('neighbours_model.json') });
+  EN.setDay('2026-11-16', 19);
+  const a = EN.solve();
+  const mi = r => r.interfaces.find(i => i.id === 'ON-MI').flow;
+  ok(a.interfaces.every(i => Number.isFinite(i.flow)), 'neighbours: interface flows finite');
+  ok(!a.island.includes('BRUCE'), 'neighbours: Ontario connected to EI slack');
+  const n0 = EN.state.neighbours['OH-N'];
+  EN.setNeighbourLoad('OH-N', n0.load + 2000, n0.gen);
+  const b = EN.solve();
+  console.log('neighbours ON-MI flow', mi(a).toFixed(0), '-> OH-N +2000 MW', mi(b).toFixed(0));
+  ok(mi(b) > mi(a), 'neighbours: OH-N +2000 MW increases Ontario->Michigan flow (loop effect)');
+}
 console.log(fails.length ? 'ENGINE FAIL ' + fails.join('; ') : 'ENGINE PASS');
 process.exit(fails.length ? 1 : 0);

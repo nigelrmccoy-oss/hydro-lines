@@ -1,0 +1,4413 @@
+{
+ "note": "HL 26: circuit endpoints (terminal station or open end) and taps per circuit ref, KW + GTA, from public OSM only. Open ends, name-only refs and split graphs are flagged est:true. © OpenStreetMap contributors (ODbL).",
+ "osm_base": "2026-12-23T23:50:43Z",
+ "generated": "2026-12-23",
+ "circuits": [
+  {
+   "ref": "B22D",
+   "kv": 230,
+   "region": "KW",
+   "from": {
+    "station": "Detweiler",
+    "station_full": "Detweiler TS",
+    "open": false,
+    "lon": -80.5599143,
+    "lat": 43.4290619,
+    "osm": "node/2789592439",
+    "snap_m": 105
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.5633396,
+    "lat": 43.4288516,
+    "osm": "node/1800092881"
+   },
+   "ends": [
+    {
+     "station": "Detweiler",
+     "station_full": "Detweiler TS",
+     "open": false,
+     "lon": -80.5599143,
+     "lat": 43.4290619,
+     "osm": "node/2789592439",
+     "snap_m": 105
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.6254555,
+     "lat": 43.4228556,
+     "osm": "node/1553249550"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.6207971,
+     "lat": 43.4233891,
+     "osm": "node/1553249513"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.5633396,
+     "lat": 43.4288516,
+     "osm": "node/1800092881"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 0.8,
+   "ways": 2,
+   "components": 2,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "B23C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1139889,
+    "lat": 43.850871,
+    "osm": "node/1791438700",
+    "snap_m": 179
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.8474251,
+    "lat": 43.9826897,
+    "osm": "node/379844642"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1139889,
+     "lat": 43.850871,
+     "osm": "node/1791438700",
+     "snap_m": 179
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642",
+     "refs": [
+      "H24C",
+      "H26C",
+      "M29C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 26.3,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "B23D",
+   "kv": 230,
+   "region": "KW",
+   "from": {
+    "station": "Detweiler",
+    "station_full": "Detweiler TS",
+    "open": false,
+    "lon": -80.5602549,
+    "lat": 43.4288437,
+    "osm": "node/2789592435",
+    "snap_m": 96
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.6847259,
+    "lat": 43.4138752,
+    "osm": "node/1553971815"
+   },
+   "ends": [
+    {
+     "station": "Detweiler",
+     "station_full": "Detweiler TS",
+     "open": false,
+     "lon": -80.5602549,
+     "lat": 43.4288437,
+     "osm": "node/2789592435",
+     "snap_m": 96
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.6847259,
+     "lat": 43.4138752,
+     "osm": "node/1553971815"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -80.6254555,
+     "lat": 43.4228556,
+     "osm": "node/1553249550",
+     "refs": [
+      "B22D"
+     ],
+     "est": true
+    },
+    {
+     "lon": -80.6207971,
+     "lat": 43.4233891,
+     "osm": "node/1553249513",
+     "refs": [
+      "B22D"
+     ],
+     "est": true
+    },
+    {
+     "lon": -80.5633396,
+     "lat": 43.4288516,
+     "osm": "node/1800092881",
+     "refs": [
+      "B22D"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 10.7,
+   "ways": 4,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "B540C",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1130209,
+    "lat": 43.8515713,
+    "osm": "node/1791438859",
+    "snap_m": 114
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.8445593,
+    "lat": 43.9837246,
+    "osm": "node/379844630"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1130209,
+     "lat": 43.8515713,
+     "osm": "node/1791438859",
+     "snap_m": 114
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.8445593,
+     "lat": 43.9837246,
+     "osm": "node/379844630"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1093473,
+     "lat": 43.8549267,
+     "osm": "node/371227896",
+     "refs": [
+      "B541C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 26.5,
+   "ways": 3,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "B541C",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1139981,
+    "lat": 43.8530934,
+    "osm": "node/1791439127",
+    "snap_m": 74
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1093473,
+    "lat": 43.8549267,
+    "osm": "node/371227896"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1139981,
+     "lat": 43.8530934,
+     "osm": "node/1791439127",
+     "snap_m": 74
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1093473,
+     "lat": 43.8549267,
+     "osm": "node/371227896"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 0.5,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "B542C",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1147067,
+    "lat": 43.8530543,
+    "osm": "node/1791439120",
+    "snap_m": 103
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.7794827,
+    "lat": 43.9982774,
+    "osm": "node/379844751"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1147067,
+     "lat": 43.8530543,
+     "osm": "node/1791439120",
+     "snap_m": 103
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.7794827,
+     "lat": 43.9982774,
+     "osm": "node/379844751"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1096184,
+     "lat": 43.8555326,
+     "osm": "node/371227808",
+     "refs": [
+      "B543C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 32.1,
+   "ways": 3,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "B543C",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1126276,
+    "lat": 43.8512155,
+    "osm": "node/1791438780",
+    "snap_m": 164
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1096184,
+    "lat": 43.8555326,
+    "osm": "node/371227808"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1126276,
+     "lat": 43.8512155,
+     "osm": "node/1791438780",
+     "snap_m": 164
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1096184,
+     "lat": 43.8555326,
+     "osm": "node/371227808"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 1,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "B560V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.7125197,
+    "lat": 43.6519607,
+    "osm": "node/378613600"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.6618082,
+    "lat": 43.7432379,
+    "osm": "node/414595107"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.7125197,
+     "lat": 43.6519607,
+     "osm": "node/378613600"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.6618082,
+     "lat": 43.7432379,
+     "osm": "node/414595107"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 11.4,
+   "ways": 1,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C10A",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.3056515,
+    "lat": 43.8092057,
+    "osm": "node/369645103"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1182374,
+    "lat": 43.8612542,
+    "osm": "node/1790716162"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3056515,
+     "lat": 43.8092057,
+     "osm": "node/369645103"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1182374,
+     "lat": 43.8612542,
+     "osm": "node/1790716162"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.3056515,
+     "lat": 43.8092057,
+     "osm": "node/369645103",
+     "refs": [
+      "P21R",
+      "P22R"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1182374,
+     "lat": 43.8612542,
+     "osm": "node/1790716162",
+     "refs": [
+      "C28C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 17.6,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C14L",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Leaside",
+    "station_full": "Leaside Transformer Station",
+    "open": false,
+    "lon": -79.3550139,
+    "lat": 43.70437,
+    "osm": "node/314151878",
+    "snap_m": 127
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.17178,
+    "lat": 43.8113555,
+    "osm": "node/380044662"
+   },
+   "ends": [
+    {
+     "station": "Leaside",
+     "station_full": "Leaside Transformer Station",
+     "open": false,
+     "lon": -79.3550139,
+     "lat": 43.70437,
+     "osm": "node/314151878",
+     "snap_m": 127
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2711998,
+     "lat": 43.7466444,
+     "osm": "node/1790716101",
+     "snap_m": 28
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1130209,
+     "lat": 43.8515713,
+     "osm": "node/1791438859",
+     "snap_m": 114
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1126276,
+     "lat": 43.8512155,
+     "osm": "node/1791438780",
+     "snap_m": 164
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662",
+     "refs": [
+      "C15L",
+      "C2L",
+      "C3L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1182374,
+     "lat": 43.8612542,
+     "osm": "node/1790716162",
+     "refs": [
+      "C10A",
+      "C28C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1161456,
+     "lat": 43.8545848,
+     "osm": "node/1791439332",
+     "refs": [
+      "P15C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 19,
+   "ways": 15,
+   "components": 3,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C15L",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Leaside",
+    "station_full": "Leaside Transformer Station",
+    "open": false,
+    "lon": -79.3550139,
+    "lat": 43.70437,
+    "osm": "node/314151878",
+    "snap_m": 127
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.17178,
+    "lat": 43.8113555,
+    "osm": "node/380044662"
+   },
+   "ends": [
+    {
+     "station": "Leaside",
+     "station_full": "Leaside Transformer Station",
+     "open": false,
+     "lon": -79.3550139,
+     "lat": 43.70437,
+     "osm": "node/314151878",
+     "snap_m": 127
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2711998,
+     "lat": 43.7466444,
+     "osm": "node/1790716101",
+     "snap_m": 28
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1150217,
+     "lat": 43.8504248,
+     "osm": "node/2789404171",
+     "snap_m": 250
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1126276,
+     "lat": 43.8512155,
+     "osm": "node/1791438780",
+     "snap_m": 164
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662",
+     "refs": [
+      "C14L",
+      "C2L",
+      "C3L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1182374,
+     "lat": 43.8612542,
+     "osm": "node/1790716162",
+     "refs": [
+      "C10A",
+      "C28C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1161456,
+     "lat": 43.8545848,
+     "osm": "node/1791439332",
+     "refs": [
+      "P15C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 18.7,
+   "ways": 14,
+   "components": 3,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C16L",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1714178,
+    "lat": 43.811276,
+    "osm": "node/380044664"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1152917,
+    "lat": 43.8493003,
+    "osm": "node/1791438518"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1714178,
+     "lat": 43.811276,
+     "osm": "node/380044664"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1152917,
+     "lat": 43.8493003,
+     "osm": "node/1791438518"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1714178,
+     "lat": 43.811276,
+     "osm": "node/380044664",
+     "refs": [
+      "C17L"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 6.2,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C17L",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1714178,
+    "lat": 43.811276,
+    "osm": "node/380044664"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.115163,
+    "lat": 43.8492127,
+    "osm": "node/1791438506"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1714178,
+     "lat": 43.811276,
+     "osm": "node/380044664"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.115163,
+     "lat": 43.8492127,
+     "osm": "node/1791438506"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1714178,
+     "lat": 43.811276,
+     "osm": "node/380044664",
+     "refs": [
+      "C16L"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 6.2,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C18R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5783042,
+    "lat": 43.6849923,
+    "osm": "node/416628004",
+    "snap_m": 142
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.120594,
+    "lat": 43.8473916,
+    "osm": "node/379813563"
+   },
+   "ends": [
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5783042,
+     "lat": 43.6849923,
+     "osm": "node/416628004",
+     "snap_m": 142
+    },
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5762855,
+     "lat": 43.6847723,
+     "osm": "node/416628006",
+     "snap_m": 151
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1165286,
+     "lat": 43.8507138,
+     "osm": "node/1791438698",
+     "snap_m": 298
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1159097,
+     "lat": 43.8512111,
+     "osm": "node/1791438772",
+     "snap_m": 225
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.2207969,
+     "lat": 43.8292669,
+     "osm": "node/388368023"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.162476,
+     "lat": 43.8439528,
+     "osm": "node/371222762",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.1355681,
+     "lat": 43.8479702,
+     "osm": "node/371223366",
+     "refs": [
+      "C35P",
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1329628,
+     "lat": 43.847643,
+     "osm": "node/371224636",
+     "refs": [
+      "C35P",
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1179399,
+     "lat": 43.85027,
+     "osm": "node/1036764584",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.162476,
+     "lat": 43.8443676,
+     "osm": "node/371222682",
+     "refs": [
+      "C35P",
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563",
+     "refs": [
+      "C20R",
+      "C4R",
+      "C5R"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.2207969,
+     "lat": 43.8292669,
+     "osm": "node/388368023",
+     "refs": [
+      "C20R"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 93.6,
+   "ways": 18,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C20R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5783042,
+    "lat": 43.6849923,
+    "osm": "node/416628004",
+    "snap_m": 142
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.120594,
+    "lat": 43.8473916,
+    "osm": "node/379813563"
+   },
+   "ends": [
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5783042,
+     "lat": 43.6849923,
+     "osm": "node/416628004",
+     "snap_m": 142
+    },
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5762855,
+     "lat": 43.6847723,
+     "osm": "node/416628006",
+     "snap_m": 151
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1165286,
+     "lat": 43.8507138,
+     "osm": "node/1791438698",
+     "snap_m": 298
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1159097,
+     "lat": 43.8512111,
+     "osm": "node/1791438772",
+     "snap_m": 225
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.2207969,
+     "lat": 43.8292669,
+     "osm": "node/388368023"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.162476,
+     "lat": 43.8439528,
+     "osm": "node/371222762",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.1355681,
+     "lat": 43.8479702,
+     "osm": "node/371223366",
+     "refs": [
+      "C35P",
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1329628,
+     "lat": 43.847643,
+     "osm": "node/371224636",
+     "refs": [
+      "C35P",
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1179399,
+     "lat": 43.85027,
+     "osm": "node/1036764584",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.162476,
+     "lat": 43.8443676,
+     "osm": "node/371222682",
+     "refs": [
+      "C35P",
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563",
+     "refs": [
+      "C18R",
+      "C4R",
+      "C5R"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.2207969,
+     "lat": 43.8292669,
+     "osm": "node/388368023",
+     "refs": [
+      "C18R"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 93.6,
+   "ways": 18,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C28C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1182374,
+    "lat": 43.8612542,
+    "osm": "node/1790716162"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.8472548,
+    "lat": 43.9843672,
+    "osm": "node/904909413"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1182374,
+     "lat": 43.8612542,
+     "osm": "node/1790716162"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.8472548,
+     "lat": 43.9843672,
+     "osm": "node/904909413"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1182374,
+     "lat": 43.8612542,
+     "osm": "node/1790716162",
+     "refs": [
+      "C10A"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 26.9,
+   "ways": 3,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C2L",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Leaside",
+    "station_full": "Leaside Transformer Station",
+    "open": false,
+    "lon": -79.3554189,
+    "lat": 43.7044902,
+    "osm": "node/314151880",
+    "snap_m": 127
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1189323,
+    "lat": 43.8475194,
+    "osm": "node/1036764583"
+   },
+   "ends": [
+    {
+     "station": "Leaside",
+     "station_full": "Leaside Transformer Station",
+     "open": false,
+     "lon": -79.3554189,
+     "lat": 43.7044902,
+     "osm": "node/314151880",
+     "snap_m": 127
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2713677,
+     "lat": 43.746567,
+     "osm": "node/1790716100",
+     "snap_m": 42
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2694147,
+     "lat": 43.744887,
+     "osm": "node/1790716075",
+     "snap_m": 257
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2688355,
+     "lat": 43.7453802,
+     "osm": "node/12357092920",
+     "snap_m": 244
+    },
+    {
+     "station": "Sheppard",
+     "station_full": "Sheppard TS",
+     "open": false,
+     "lon": -79.1764928,
+     "lat": 43.8087675,
+     "osm": "node/12357128836",
+     "snap_m": 71
+    },
+    {
+     "station": "Sheppard",
+     "station_full": "Sheppard TS",
+     "open": false,
+     "lon": -79.1754922,
+     "lat": 43.8092939,
+     "osm": "node/12357128838",
+     "snap_m": 45
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.2065396,
+     "lat": 43.7878567,
+     "osm": "node/402288094"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1822282,
+     "lat": 43.8049259,
+     "osm": "node/1790716105"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1189323,
+     "lat": 43.8475194,
+     "osm": "node/1036764583"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1189323,
+     "lat": 43.8475194,
+     "osm": "node/1036764583",
+     "refs": [
+      "C3L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1822282,
+     "lat": 43.8049259,
+     "osm": "node/1790716105",
+     "refs": [
+      "C3L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.2065396,
+     "lat": 43.7878567,
+     "osm": "node/402288094",
+     "refs": [
+      "C3L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662",
+     "refs": [
+      "C14L",
+      "C15L",
+      "C3L"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 39.3,
+   "ways": 11,
+   "components": 4,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C35P",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Parkway",
+    "station_full": "Parkway TS",
+    "open": false,
+    "lon": -79.3377923,
+    "lat": 43.836393,
+    "osm": "node/1791438216",
+    "snap_m": 203
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1329628,
+    "lat": 43.847643,
+    "osm": "node/371224636"
+   },
+   "ends": [
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3377923,
+     "lat": 43.836393,
+     "osm": "node/1791438216",
+     "snap_m": 203
+    },
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3351965,
+     "lat": 43.836998,
+     "osm": "node/1791438229",
+     "snap_m": 226
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1165286,
+     "lat": 43.8507138,
+     "osm": "node/1791438698",
+     "snap_m": 298
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1159097,
+     "lat": 43.8512111,
+     "osm": "node/1791438772",
+     "snap_m": 225
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.162476,
+     "lat": 43.8443676,
+     "osm": "node/371222682"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1355681,
+     "lat": 43.8479702,
+     "osm": "node/371223366"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1329628,
+     "lat": 43.847643,
+     "osm": "node/371224636"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.162476,
+     "lat": 43.8443676,
+     "osm": "node/371222682",
+     "refs": [
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1355681,
+     "lat": 43.8479702,
+     "osm": "node/371223366",
+     "refs": [
+      "C36P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1329628,
+     "lat": 43.847643,
+     "osm": "node/371224636",
+     "refs": [
+      "C36P"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 16.1,
+   "ways": 6,
+   "components": 3,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C36P",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Parkway",
+    "station_full": "Parkway TS",
+    "open": false,
+    "lon": -79.3377923,
+    "lat": 43.836393,
+    "osm": "node/1791438216",
+    "snap_m": 203
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1329628,
+    "lat": 43.847643,
+    "osm": "node/371224636"
+   },
+   "ends": [
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3377923,
+     "lat": 43.836393,
+     "osm": "node/1791438216",
+     "snap_m": 203
+    },
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3351965,
+     "lat": 43.836998,
+     "osm": "node/1791438229",
+     "snap_m": 226
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1165286,
+     "lat": 43.8507138,
+     "osm": "node/1791438698",
+     "snap_m": 298
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1159097,
+     "lat": 43.8512111,
+     "osm": "node/1791438772",
+     "snap_m": 225
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.162476,
+     "lat": 43.8443676,
+     "osm": "node/371222682"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1355681,
+     "lat": 43.8479702,
+     "osm": "node/371223366"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1329628,
+     "lat": 43.847643,
+     "osm": "node/371224636"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.162476,
+     "lat": 43.8443676,
+     "osm": "node/371222682",
+     "refs": [
+      "C35P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1355681,
+     "lat": 43.8479702,
+     "osm": "node/371223366",
+     "refs": [
+      "C35P"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1329628,
+     "lat": 43.847643,
+     "osm": "node/371224636",
+     "refs": [
+      "C35P"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 16.1,
+   "ways": 6,
+   "components": 3,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C3L",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Leaside",
+    "station_full": "Leaside Transformer Station",
+    "open": false,
+    "lon": -79.3554189,
+    "lat": 43.7044902,
+    "osm": "node/314151880",
+    "snap_m": 127
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1189323,
+    "lat": 43.8475194,
+    "osm": "node/1036764583"
+   },
+   "ends": [
+    {
+     "station": "Leaside",
+     "station_full": "Leaside Transformer Station",
+     "open": false,
+     "lon": -79.3554189,
+     "lat": 43.7044902,
+     "osm": "node/314151880",
+     "snap_m": 127
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2713677,
+     "lat": 43.746567,
+     "osm": "node/1790716100",
+     "snap_m": 42
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2694147,
+     "lat": 43.744887,
+     "osm": "node/1790716075",
+     "snap_m": 257
+    },
+    {
+     "station": "Scarboro",
+     "station_full": "Scarboro TS",
+     "open": false,
+     "lon": -79.2688355,
+     "lat": 43.7453802,
+     "osm": "node/12357092920",
+     "snap_m": 244
+    },
+    {
+     "station": "Sheppard",
+     "station_full": "Sheppard TS",
+     "open": false,
+     "lon": -79.1764928,
+     "lat": 43.8087675,
+     "osm": "node/12357128836",
+     "snap_m": 71
+    },
+    {
+     "station": "Sheppard",
+     "station_full": "Sheppard TS",
+     "open": false,
+     "lon": -79.1754922,
+     "lat": 43.8092939,
+     "osm": "node/12357128838",
+     "snap_m": 45
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.2065396,
+     "lat": 43.7878567,
+     "osm": "node/402288094"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1822282,
+     "lat": 43.8049259,
+     "osm": "node/1790716105"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1189323,
+     "lat": 43.8475194,
+     "osm": "node/1036764583"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1189323,
+     "lat": 43.8475194,
+     "osm": "node/1036764583",
+     "refs": [
+      "C2L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1822282,
+     "lat": 43.8049259,
+     "osm": "node/1790716105",
+     "refs": [
+      "C2L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.2065396,
+     "lat": 43.7878567,
+     "osm": "node/402288094",
+     "refs": [
+      "C2L"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.17178,
+     "lat": 43.8113555,
+     "osm": "node/380044662",
+     "refs": [
+      "C14L",
+      "C15L",
+      "C2L"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 39.3,
+   "ways": 11,
+   "components": 4,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C4R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1150778,
+    "lat": 43.8505511,
+    "osm": "node/1791438654",
+    "snap_m": 239
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.120594,
+    "lat": 43.8473916,
+    "osm": "node/379813563"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1150778,
+     "lat": 43.8505511,
+     "osm": "node/1791438654",
+     "snap_m": 239
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563",
+     "refs": [
+      "C18R",
+      "C20R",
+      "C5R"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 0.6,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C550V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1144666,
+    "lat": 43.8528416,
+    "osm": "node/1791439113",
+    "snap_m": 74
+   },
+   "to": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1125551,
+    "lat": 43.8518356,
+    "osm": "node/1791438905",
+    "snap_m": 116
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1144666,
+     "lat": 43.8528416,
+     "osm": "node/1791439113",
+     "snap_m": 74
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1125551,
+     "lat": 43.8518356,
+     "osm": "node/1791438905",
+     "snap_m": 116
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1138972,
+     "lat": 43.8556817,
+     "osm": "node/842885037",
+     "refs": [
+      "C550VP"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1137093,
+     "lat": 43.8559722,
+     "osm": "node/1791439343",
+     "refs": [
+      "C551V"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 1.3,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": false
+  },
+  {
+   "ref": "C550VP",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Claireville",
+    "station_full": "Claireville TS",
+    "open": false,
+    "lon": -79.6148578,
+    "lat": 43.76473,
+    "osm": "node/1790716103",
+    "snap_m": 66
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1138972,
+    "lat": 43.8556817,
+    "osm": "node/842885037"
+   },
+   "ends": [
+    {
+     "station": "Claireville",
+     "station_full": "Claireville TS",
+     "open": false,
+     "lon": -79.6148578,
+     "lat": 43.76473,
+     "osm": "node/1790716103",
+     "snap_m": 66
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1138972,
+     "lat": 43.8556817,
+     "osm": "node/842885037"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1181749,
+     "lat": 43.856398,
+     "osm": "node/371224662",
+     "refs": [
+      "C551V"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3377299,
+     "lat": 43.8409772,
+     "osm": "node/1791438307",
+     "refs": [
+      "C551V"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1138972,
+     "lat": 43.8556817,
+     "osm": "node/842885037",
+     "refs": [
+      "C550V"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 45.8,
+   "ways": 2,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C551V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Parkway",
+    "station_full": "Parkway TS",
+    "open": false,
+    "lon": -79.3360225,
+    "lat": 43.836822,
+    "osm": "node/1791438226",
+    "snap_m": 193
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1137093,
+    "lat": 43.8559722,
+    "osm": "node/1791439343"
+   },
+   "ends": [
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3360225,
+     "lat": 43.836822,
+     "osm": "node/1791438226",
+     "snap_m": 193
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1150252,
+     "lat": 43.853978,
+     "osm": "node/10012189334",
+     "snap_m": 199
+    },
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1114161,
+     "lat": 43.8507877,
+     "osm": "node/10012189332",
+     "snap_m": 262
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3377299,
+     "lat": 43.8409772,
+     "osm": "node/1791438307"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1181749,
+     "lat": 43.856398,
+     "osm": "node/371224662"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1137093,
+     "lat": 43.8559722,
+     "osm": "node/1791439343"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1135414,
+     "lat": 43.8562082,
+     "osm": "node/1790716154",
+     "refs": [
+      "C552V"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1133566,
+     "lat": 43.8564734,
+     "osm": "node/1791439346",
+     "refs": [
+      "C553VP"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.1137093,
+     "lat": 43.8559722,
+     "osm": "node/1791439343",
+     "refs": [
+      "C550V"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 2.2,
+   "ways": 6,
+   "components": 3,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C552V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Claireville",
+    "station_full": "Claireville TS",
+    "open": false,
+    "lon": -79.6150237,
+    "lat": 43.7651223,
+    "osm": "node/1790716104",
+    "snap_m": 108
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1135414,
+    "lat": 43.8562082,
+    "osm": "node/1790716154"
+   },
+   "ends": [
+    {
+     "station": "Claireville",
+     "station_full": "Claireville TS",
+     "open": false,
+     "lon": -79.6150237,
+     "lat": 43.7651223,
+     "osm": "node/1790716104",
+     "snap_m": 108
+    },
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3371653,
+     "lat": 43.8365489,
+     "osm": "node/1791438222",
+     "snap_m": 186
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1135414,
+     "lat": 43.8562082,
+     "osm": "node/1790716154"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1178751,
+     "lat": 43.8569458,
+     "osm": "node/371224687",
+     "refs": [
+      "C553VP"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3392688,
+     "lat": 43.8412485,
+     "osm": "node/388360227",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.1135414,
+     "lat": 43.8562082,
+     "osm": "node/1790716154",
+     "refs": [
+      "C551V"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 46.5,
+   "ways": 5,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C553VP",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1178751,
+    "lat": 43.8569458,
+    "osm": "node/371224687"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1133566,
+    "lat": 43.8564734,
+    "osm": "node/1791439346"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1178751,
+     "lat": 43.8569458,
+     "osm": "node/371224687"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1133566,
+     "lat": 43.8564734,
+     "osm": "node/1791439346"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1133566,
+     "lat": 43.8564734,
+     "osm": "node/1791439346",
+     "refs": [
+      "C551V"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 0.4,
+   "ways": 1,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "C5R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1150778,
+    "lat": 43.8505511,
+    "osm": "node/1791438654",
+    "snap_m": 239
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.120594,
+    "lat": 43.8473916,
+    "osm": "node/379813563"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1150778,
+     "lat": 43.8505511,
+     "osm": "node/1791438654",
+     "snap_m": 239
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.120594,
+     "lat": 43.8473916,
+     "osm": "node/379813563",
+     "refs": [
+      "C18R",
+      "C20R",
+      "C4R"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 0.6,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "D10H",
+   "kv": 115,
+   "region": "KW",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.8266977,
+    "lat": 43.8359392,
+    "osm": "node/5844209571"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.5698684,
+    "lat": 43.4554292,
+    "osm": "node/543638178"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.8266977,
+     "lat": 43.8359392,
+     "osm": "node/5844209571"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.5698684,
+     "lat": 43.4554292,
+     "osm": "node/543638178"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 47.7,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "D7F",
+   "kv": 115,
+   "region": "KW",
+   "from": {
+    "station": "Detweiler",
+    "station_full": "Detweiler TS",
+    "open": false,
+    "lon": -80.5576061,
+    "lat": 43.4281333,
+    "osm": "node/543638125",
+    "snap_m": 155
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.4394396,
+    "lat": 43.4228045,
+    "osm": "node/9878376205"
+   },
+   "ends": [
+    {
+     "station": "Detweiler",
+     "station_full": "Detweiler TS",
+     "open": false,
+     "lon": -80.5576061,
+     "lat": 43.4281333,
+     "osm": "node/543638125",
+     "snap_m": 155
+    },
+    {
+     "station": "Freeport",
+     "station_full": "Freeport Switching Station",
+     "open": false,
+     "lon": -80.4339268,
+     "lat": 43.4229313,
+     "osm": "node/9878376180",
+     "snap_m": 14,
+     "termination": true
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.4553854,
+     "lat": 43.4197084,
+     "osm": "node/9878376206"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.4394396,
+     "lat": 43.4228045,
+     "osm": "node/9878376205"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 9.5,
+   "ways": 5,
+   "components": 2,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "D9F",
+   "kv": 115,
+   "region": "KW",
+   "from": {
+    "station": "Detweiler",
+    "station_full": "Detweiler TS",
+    "open": false,
+    "lon": -80.5576061,
+    "lat": 43.4281333,
+    "osm": "node/543638125",
+    "snap_m": 155
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.439451,
+    "lat": 43.4228488,
+    "osm": "node/9878376204"
+   },
+   "ends": [
+    {
+     "station": "Detweiler",
+     "station_full": "Detweiler TS",
+     "open": false,
+     "lon": -80.5576061,
+     "lat": 43.4281333,
+     "osm": "node/543638125",
+     "snap_m": 155
+    },
+    {
+     "station": "Freeport",
+     "station_full": "Freeport Switching Station",
+     "open": false,
+     "lon": -80.4339794,
+     "lat": 43.4230804,
+     "osm": "node/9878376179",
+     "snap_m": 20,
+     "termination": true
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.4554035,
+     "lat": 43.419799,
+     "osm": "node/9878376207"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.439451,
+     "lat": 43.4228488,
+     "osm": "node/9878376204"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 9.5,
+   "ways": 5,
+   "components": 2,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "E510V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Claireville",
+    "station_full": "Claireville TS",
+    "open": false,
+    "lon": -79.6155735,
+    "lat": 43.7652822,
+    "osm": "node/1765637657",
+    "snap_m": 133
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.8193363,
+    "lat": 44.3547065,
+    "osm": "node/2784714085"
+   },
+   "ends": [
+    {
+     "station": "Claireville",
+     "station_full": "Claireville TS",
+     "open": false,
+     "lon": -79.6155735,
+     "lat": 43.7652822,
+     "osm": "node/1765637657",
+     "snap_m": 133
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.8193363,
+     "lat": 44.3547065,
+     "osm": "node/2784714085"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 69,
+   "ways": 1,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "E511V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Essa",
+    "station_full": "Essa TS",
+    "open": false,
+    "lon": -79.8190213,
+    "lat": 44.3548294,
+    "osm": "node/2784714076",
+    "snap_m": 277
+   },
+   "to": {
+    "station": "Claireville",
+    "station_full": "Claireville TS",
+    "open": false,
+    "lon": -79.6153151,
+    "lat": 43.7653396,
+    "osm": "node/1765637658",
+    "snap_m": 134
+   },
+   "ends": [
+    {
+     "station": "Essa",
+     "station_full": "Essa TS",
+     "open": false,
+     "lon": -79.8190213,
+     "lat": 44.3548294,
+     "osm": "node/2784714076",
+     "snap_m": 277
+    },
+    {
+     "station": "Claireville",
+     "station_full": "Claireville TS",
+     "open": false,
+     "lon": -79.6153151,
+     "lat": 43.7653396,
+     "osm": "node/1765637658",
+     "snap_m": 134
+    }
+   ],
+   "taps": [],
+   "km_drawn": 69,
+   "ways": 1,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "F11C",
+   "kv": 115,
+   "region": "KW",
+   "from": {
+    "station": "5",
+    "station_full": "5 TS",
+    "open": false,
+    "lon": -80.4557252,
+    "lat": 43.4455658,
+    "osm": "node/1710043316",
+    "snap_m": 11
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.2659708,
+    "lat": 43.5212016,
+    "osm": "node/479630595"
+   },
+   "ends": [
+    {
+     "station": "5",
+     "station_full": "5 TS",
+     "open": false,
+     "lon": -80.4557252,
+     "lat": 43.4455658,
+     "osm": "node/1710043316",
+     "snap_m": 11
+    },
+    {
+     "station": "Freeport",
+     "station_full": "Freeport Switching Station",
+     "open": false,
+     "lon": -80.4339794,
+     "lat": 43.4230804,
+     "osm": "node/9878376179",
+     "snap_m": 20,
+     "termination": true
+    },
+    {
+     "station": "Freeport",
+     "station_full": "Freeport Switching Station",
+     "open": false,
+     "lon": -80.43389,
+     "lat": 43.4228343,
+     "osm": "node/9878376158",
+     "snap_m": 20,
+     "termination": true
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.2659708,
+     "lat": 43.5212016,
+     "osm": "node/479630595"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -80.2659708,
+     "lat": 43.5212016,
+     "osm": "node/479630595",
+     "refs": [
+      "F12C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -80.3432728,
+     "lat": 43.4182397,
+     "osm": "node/1655520580",
+     "refs": [
+      "F12C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -80.3426575,
+     "lat": 43.4182487,
+     "osm": "node/1655520484",
+     "refs": [
+      "F12C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 27.1,
+   "ways": 6,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "F12C",
+   "kv": 115,
+   "region": "KW",
+   "from": {
+    "station": "5",
+    "station_full": "5 TS",
+    "open": false,
+    "lon": -80.4557252,
+    "lat": 43.4455658,
+    "osm": "node/1710043316",
+    "snap_m": 11
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -80.2659708,
+    "lat": 43.5212016,
+    "osm": "node/479630595"
+   },
+   "ends": [
+    {
+     "station": "5",
+     "station_full": "5 TS",
+     "open": false,
+     "lon": -80.4557252,
+     "lat": 43.4455658,
+     "osm": "node/1710043316",
+     "snap_m": 11
+    },
+    {
+     "station": "Freeport",
+     "station_full": "Freeport Switching Station",
+     "open": false,
+     "lon": -80.4339268,
+     "lat": 43.4229313,
+     "osm": "node/9878376180",
+     "snap_m": 14,
+     "termination": true
+    },
+    {
+     "station": "Freeport",
+     "station_full": "Freeport Switching Station",
+     "open": false,
+     "lon": -80.4337146,
+     "lat": 43.422863,
+     "osm": "node/9878376160",
+     "snap_m": 15,
+     "termination": true
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -80.2659708,
+     "lat": 43.5212016,
+     "osm": "node/479630595"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -80.2659708,
+     "lat": 43.5212016,
+     "osm": "node/479630595",
+     "refs": [
+      "F11C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -80.3432728,
+     "lat": 43.4182397,
+     "osm": "node/1655520580",
+     "refs": [
+      "F11C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -80.3426575,
+     "lat": 43.4182487,
+     "osm": "node/1655520484",
+     "refs": [
+      "F11C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 27,
+   "ways": 6,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "H24C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1155253,
+    "lat": 43.8523432,
+    "osm": "node/1791438948",
+    "snap_m": 146
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.8474251,
+    "lat": 43.9826897,
+    "osm": "node/379844642"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1155253,
+     "lat": 43.8523432,
+     "osm": "node/1791438948",
+     "snap_m": 146
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642",
+     "refs": [
+      "B23C",
+      "H26C",
+      "M29C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 26.4,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "H26C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1146075,
+    "lat": 43.8517794,
+    "osm": "node/1791438900",
+    "snap_m": 105
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.8474251,
+    "lat": 43.9826897,
+    "osm": "node/379844642"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1146075,
+     "lat": 43.8517794,
+     "osm": "node/1791438900",
+     "snap_m": 105
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642",
+     "refs": [
+      "B23C",
+      "H24C",
+      "M29C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 26.3,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "L13W",
+   "kv": 115,
+   "region": "GTA",
+   "from": {
+    "station": "Wiltshire",
+    "station_full": "Wiltshire TS",
+    "open": false,
+    "lon": -79.451023,
+    "lat": 43.6709222,
+    "osm": "node/9632314962",
+    "snap_m": 125
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.3590235,
+    "lat": 43.6988135,
+    "osm": "node/314151445"
+   },
+   "ends": [
+    {
+     "station": "Wiltshire",
+     "station_full": "Wiltshire TS",
+     "open": false,
+     "lon": -79.451023,
+     "lat": 43.6709222,
+     "osm": "node/9632314962",
+     "snap_m": 125
+    },
+    {
+     "station": "Bridgman",
+     "station_full": "Bridgman TS",
+     "open": false,
+     "lon": -79.4047189,
+     "lat": 43.6763,
+     "osm": "node/12353383783",
+     "snap_m": 53
+    },
+    {
+     "station": "Bridgman",
+     "station_full": "Bridgman TS",
+     "open": false,
+     "lon": -79.4040438,
+     "lat": 43.6764786,
+     "osm": "node/393528158",
+     "snap_m": 72
+    },
+    {
+     "station": "Bayview Junction",
+     "station_full": "Bayview Junction",
+     "open": false,
+     "lon": -79.3696948,
+     "lat": 43.6924228,
+     "osm": "node/9251891875",
+     "snap_m": 1
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3917382,
+     "lat": 43.6811865,
+     "osm": "node/12353496034"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3851812,
+     "lat": 43.6823471,
+     "osm": "node/9956928685"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3593023,
+     "lat": 43.6996654,
+     "osm": "node/314151320"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3590235,
+     "lat": 43.6988135,
+     "osm": "node/314151445"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.3851812,
+     "lat": 43.6823471,
+     "osm": "node/9956928685",
+     "refs": [
+      "L14W"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3917382,
+     "lat": 43.6811865,
+     "osm": "node/12353496034",
+     "refs": [
+      "L14W"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3590235,
+     "lat": 43.6988135,
+     "osm": "node/314151445",
+     "refs": [
+      "L14W"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3593023,
+     "lat": 43.6996654,
+     "osm": "node/314151320",
+     "refs": [
+      "L14W"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 9.3,
+   "ways": 8,
+   "components": 4,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "L14W",
+   "kv": 115,
+   "region": "GTA",
+   "from": {
+    "station": "Wiltshire",
+    "station_full": "Wiltshire TS",
+    "open": false,
+    "lon": -79.451023,
+    "lat": 43.6709222,
+    "osm": "node/9632314962",
+    "snap_m": 125
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.3590235,
+    "lat": 43.6988135,
+    "osm": "node/314151445"
+   },
+   "ends": [
+    {
+     "station": "Wiltshire",
+     "station_full": "Wiltshire TS",
+     "open": false,
+     "lon": -79.451023,
+     "lat": 43.6709222,
+     "osm": "node/9632314962",
+     "snap_m": 125
+    },
+    {
+     "station": "Bridgman",
+     "station_full": "Bridgman TS",
+     "open": false,
+     "lon": -79.4047189,
+     "lat": 43.6763,
+     "osm": "node/12353383783",
+     "snap_m": 53
+    },
+    {
+     "station": "Bridgman",
+     "station_full": "Bridgman TS",
+     "open": false,
+     "lon": -79.4040438,
+     "lat": 43.6764786,
+     "osm": "node/393528158",
+     "snap_m": 72
+    },
+    {
+     "station": "Bayview Junction",
+     "station_full": "Bayview Junction",
+     "open": false,
+     "lon": -79.3696948,
+     "lat": 43.6924228,
+     "osm": "node/9251891875",
+     "snap_m": 1
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3917382,
+     "lat": 43.6811865,
+     "osm": "node/12353496034"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3851812,
+     "lat": 43.6823471,
+     "osm": "node/9956928685"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3593023,
+     "lat": 43.6996654,
+     "osm": "node/314151320"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3590235,
+     "lat": 43.6988135,
+     "osm": "node/314151445"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.3851812,
+     "lat": 43.6823471,
+     "osm": "node/9956928685",
+     "refs": [
+      "L13W"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3917382,
+     "lat": 43.6811865,
+     "osm": "node/12353496034",
+     "refs": [
+      "L13W"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3590235,
+     "lat": 43.6988135,
+     "osm": "node/314151445",
+     "refs": [
+      "L13W"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3593023,
+     "lat": 43.6996654,
+     "osm": "node/314151320",
+     "refs": [
+      "L13W"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 9.3,
+   "ways": 8,
+   "components": 4,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "L15W",
+   "kv": 115,
+   "region": "GTA",
+   "from": {
+    "station": "Bridgman",
+    "station_full": "Bridgman TS",
+    "open": false,
+    "lon": -79.407097,
+    "lat": 43.6757395,
+    "osm": "node/393528156",
+    "snap_m": 214
+   },
+   "to": {
+    "station": "Bridgman",
+    "station_full": "Bridgman TS",
+    "open": false,
+    "lon": -79.4040438,
+    "lat": 43.6764786,
+    "osm": "node/393528158",
+    "snap_m": 72
+   },
+   "ends": [
+    {
+     "station": "Bridgman",
+     "station_full": "Bridgman TS",
+     "open": false,
+     "lon": -79.407097,
+     "lat": 43.6757395,
+     "osm": "node/393528156",
+     "snap_m": 214
+    },
+    {
+     "station": "Bridgman",
+     "station_full": "Bridgman TS",
+     "open": false,
+     "lon": -79.4040438,
+     "lat": 43.6764786,
+     "osm": "node/393528158",
+     "snap_m": 72
+    }
+   ],
+   "taps": [],
+   "km_drawn": 0.2,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": false
+  },
+  {
+   "ref": "L24CR",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.6028957,
+    "lat": 43.641209,
+    "osm": "node/387208155"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.5625489,
+    "lat": 43.6138248,
+    "osm": "node/2720429582"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.6028957,
+     "lat": 43.641209,
+     "osm": "node/387208155"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.5625489,
+     "lat": 43.6138248,
+     "osm": "node/2720429582"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 4.7,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "M29C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1131997,
+    "lat": 43.8512232,
+    "osm": "node/1791438788",
+    "snap_m": 144
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.8474251,
+    "lat": 43.9826897,
+    "osm": "node/379844642"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1131997,
+     "lat": 43.8512232,
+     "osm": "node/1791438788",
+     "snap_m": 144
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -78.8474251,
+     "lat": 43.9826897,
+     "osm": "node/379844642",
+     "refs": [
+      "B23C",
+      "H24C",
+      "H26C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 26.2,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "M570V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Milton",
+    "station_full": "Milton SS",
+    "open": false,
+    "lon": -79.8498608,
+    "lat": 43.5405843,
+    "osm": "node/378614169",
+    "snap_m": 240
+   },
+   "to": {
+    "station": "Claireville",
+    "station_full": "Claireville TS",
+    "open": false,
+    "lon": -79.6156385,
+    "lat": 43.76499,
+    "osm": "node/1765637655",
+    "snap_m": 105
+   },
+   "ends": [
+    {
+     "station": "Milton",
+     "station_full": "Milton SS",
+     "open": false,
+     "lon": -79.8498608,
+     "lat": 43.5405843,
+     "osm": "node/378614169",
+     "snap_m": 240
+    },
+    {
+     "station": "Claireville",
+     "station_full": "Claireville TS",
+     "open": false,
+     "lon": -79.6156385,
+     "lat": 43.76499,
+     "osm": "node/1765637655",
+     "snap_m": 105
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.7130148,
+     "lat": 43.6524279,
+     "osm": "node/378613604",
+     "refs": [
+      "V586M"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.6625221,
+     "lat": 43.7436828,
+     "osm": "node/414595101",
+     "refs": [
+      "V586M"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 33.5,
+   "ways": 4,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "M571V",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": "Milton",
+    "station_full": "Milton SS",
+    "open": false,
+    "lon": -79.8492765,
+    "lat": 43.5401894,
+    "osm": "node/378614172",
+    "snap_m": 228
+   },
+   "to": {
+    "station": "Claireville",
+    "station_full": "Claireville TS",
+    "open": false,
+    "lon": -79.6154684,
+    "lat": 43.764588,
+    "osm": "node/1765637653",
+    "snap_m": 60
+   },
+   "ends": [
+    {
+     "station": "Milton",
+     "station_full": "Milton SS",
+     "open": false,
+     "lon": -79.8492765,
+     "lat": 43.5401894,
+     "osm": "node/378614172",
+     "snap_m": 228
+    },
+    {
+     "station": "Claireville",
+     "station_full": "Claireville TS",
+     "open": false,
+     "lon": -79.6154684,
+     "lat": 43.764588,
+     "osm": "node/1765637653",
+     "snap_m": 60
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.6618082,
+     "lat": 43.7432379,
+     "osm": "node/414595107",
+     "refs": [
+      "B560V"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.7125197,
+     "lat": 43.6519607,
+     "osm": "node/378613600",
+     "refs": [
+      "B560V"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 33.5,
+   "ways": 4,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P15C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1161456,
+    "lat": 43.8545848,
+    "osm": "node/1791439332"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -78.622508,
+    "lat": 44.1587727,
+    "osm": "node/916005641"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1161456,
+     "lat": 43.8545848,
+     "osm": "node/1791439332"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -78.622508,
+     "lat": 44.1587727,
+     "osm": "node/916005641"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 54.4,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P21R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5768322,
+    "lat": 43.6848557,
+    "osm": "node/416628005",
+    "snap_m": 132
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.3056515,
+    "lat": 43.8092057,
+    "osm": "node/369645103"
+   },
+   "ends": [
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5768322,
+     "lat": 43.6848557,
+     "osm": "node/416628005",
+     "snap_m": 132
+    },
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3357255,
+     "lat": 43.8370154,
+     "osm": "node/1791438230",
+     "snap_m": 193
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3056515,
+     "lat": 43.8092057,
+     "osm": "node/369645103"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.3247853,
+     "lat": 43.80477,
+     "osm": "node/369645096",
+     "refs": [
+      "P22R"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.3056515,
+     "lat": 43.8092057,
+     "osm": "node/369645103",
+     "refs": [
+      "C10A",
+      "P22R"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 32.5,
+   "ways": 5,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P22R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5768322,
+    "lat": 43.6848557,
+    "osm": "node/416628005",
+    "snap_m": 132
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.3056515,
+    "lat": 43.8092057,
+    "osm": "node/369645103"
+   },
+   "ends": [
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5768322,
+     "lat": 43.6848557,
+     "osm": "node/416628005",
+     "snap_m": 132
+    },
+    {
+     "station": "Parkway",
+     "station_full": "Parkway TS",
+     "open": false,
+     "lon": -79.3357255,
+     "lat": 43.8370154,
+     "osm": "node/1791438230",
+     "snap_m": 193
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.3056515,
+     "lat": 43.8092057,
+     "osm": "node/369645103"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.3249551,
+     "lat": 43.804575,
+     "osm": "node/5635492814",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.3056515,
+     "lat": 43.8092057,
+     "osm": "node/369645103",
+     "refs": [
+      "C10A",
+      "P21R"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 32.4,
+   "ways": 5,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P27C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.116377,
+    "lat": 43.8505905,
+    "osm": "node/1791438661",
+    "snap_m": 299
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1139252,
+    "lat": 43.8494826,
+    "osm": "node/1791438541"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.116377,
+     "lat": 43.8505905,
+     "osm": "node/1791438661",
+     "snap_m": 299
+    },
+    {
+     "station": "Pickering SS B",
+     "station_full": "Pickering SS B",
+     "open": false,
+     "lon": -79.0633056,
+     "lat": 43.8124545,
+     "osm": "node/1790716114",
+     "snap_m": 140
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1139252,
+     "lat": 43.8494826,
+     "osm": "node/1791438541"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1141294,
+     "lat": 43.8479212,
+     "osm": "node/379813557",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.1139252,
+     "lat": 43.8494826,
+     "osm": "node/1791438541",
+     "refs": [
+      "P32C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 8,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P30C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Pickering SS B",
+    "station_full": "Pickering SS B",
+    "open": false,
+    "lon": -79.0622519,
+    "lat": 43.8122632,
+    "osm": "node/1790716112",
+    "snap_m": 142
+   },
+   "to": null,
+   "ends": [
+    {
+     "station": "Pickering SS B",
+     "station_full": "Pickering SS B",
+     "open": false,
+     "lon": -79.0622519,
+     "lat": 43.8122632,
+     "osm": "node/1790716112",
+     "snap_m": 142
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1078671,
+     "lat": 43.8493687,
+     "osm": "node/379813551",
+     "refs": [],
+     "est": true
+    }
+   ],
+   "km_drawn": 7.5,
+   "ways": 3,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P31C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Pickering SS B",
+    "station_full": "Pickering SS B",
+    "open": false,
+    "lon": -79.0622519,
+    "lat": 43.8122632,
+    "osm": "node/1790716112",
+    "snap_m": 142
+   },
+   "to": null,
+   "ends": [
+    {
+     "station": "Pickering SS B",
+     "station_full": "Pickering SS B",
+     "open": false,
+     "lon": -79.0622519,
+     "lat": 43.8122632,
+     "osm": "node/1790716112",
+     "snap_m": 142
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1078671,
+     "lat": 43.8493687,
+     "osm": "node/379813551",
+     "refs": [],
+     "est": true
+    }
+   ],
+   "km_drawn": 7.5,
+   "ways": 3,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P32C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.116377,
+    "lat": 43.8505905,
+    "osm": "node/1791438661",
+    "snap_m": 299
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1139252,
+    "lat": 43.8494826,
+    "osm": "node/1791438541"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.116377,
+     "lat": 43.8505905,
+     "osm": "node/1791438661",
+     "snap_m": 299
+    },
+    {
+     "station": "Pickering SS B",
+     "station_full": "Pickering SS B",
+     "open": false,
+     "lon": -79.0633056,
+     "lat": 43.8124545,
+     "osm": "node/1790716114",
+     "snap_m": 140
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1139252,
+     "lat": 43.8494826,
+     "osm": "node/1791438541"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1141294,
+     "lat": 43.8479212,
+     "osm": "node/379813557",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.1139252,
+     "lat": 43.8494826,
+     "osm": "node/1791438541",
+     "refs": [
+      "P27C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 8,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P6C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1127749,
+    "lat": 43.8497701,
+    "osm": "node/1036762341"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.0662282,
+    "lat": 43.8178754,
+    "osm": "node/379813439"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1127749,
+     "lat": 43.8497701,
+     "osm": "node/1036762341"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.0662282,
+     "lat": 43.8178754,
+     "osm": "node/379813439"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1127749,
+     "lat": 43.8497701,
+     "osm": "node/1036762341",
+     "refs": [
+      "P7C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.0662282,
+     "lat": 43.8178754,
+     "osm": "node/379813439",
+     "refs": [
+      "P7C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 6.4,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P7C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1127749,
+    "lat": 43.8497701,
+    "osm": "node/1036762341"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.0662282,
+    "lat": 43.8178754,
+    "osm": "node/379813439"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1127749,
+     "lat": 43.8497701,
+     "osm": "node/1036762341"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.0662282,
+     "lat": 43.8178754,
+     "osm": "node/379813439"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1127749,
+     "lat": 43.8497701,
+     "osm": "node/1036762341",
+     "refs": [
+      "P6C"
+     ],
+     "est": true
+    },
+    {
+     "lon": -79.0662282,
+     "lat": 43.8178754,
+     "osm": "node/379813439",
+     "refs": [
+      "P6C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 6.4,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P8C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1155253,
+    "lat": 43.8523432,
+    "osm": "node/1791438948",
+    "snap_m": 146
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1154072,
+    "lat": 43.8484063,
+    "osm": "node/1791438346"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1155253,
+     "lat": 43.8523432,
+     "osm": "node/1791438948",
+     "snap_m": 146
+    },
+    {
+     "station": "Pickering SS A",
+     "station_full": "Pickering SS A",
+     "open": false,
+     "lon": -79.0688194,
+     "lat": 43.8130335,
+     "osm": "node/1790716115",
+     "snap_m": 129
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1154072,
+     "lat": 43.8484063,
+     "osm": "node/1791438346"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1142571,
+     "lat": 43.8475891,
+     "osm": "node/379813559",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.1154072,
+     "lat": 43.8484063,
+     "osm": "node/1791438346",
+     "refs": [
+      "P9C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 7.8,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "P9C",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Cherrywood",
+    "station_full": "Cherrywood TS",
+    "open": false,
+    "lon": -79.1155253,
+    "lat": 43.8523432,
+    "osm": "node/1791438948",
+    "snap_m": 146
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.1154072,
+    "lat": 43.8484063,
+    "osm": "node/1791438346"
+   },
+   "ends": [
+    {
+     "station": "Cherrywood",
+     "station_full": "Cherrywood TS",
+     "open": false,
+     "lon": -79.1155253,
+     "lat": 43.8523432,
+     "osm": "node/1791438948",
+     "snap_m": 146
+    },
+    {
+     "station": "Pickering SS A",
+     "station_full": "Pickering SS A",
+     "open": false,
+     "lon": -79.0688194,
+     "lat": 43.8130335,
+     "osm": "node/1790716115",
+     "snap_m": 129
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.1154072,
+     "lat": 43.8484063,
+     "osm": "node/1791438346"
+    }
+   ],
+   "taps": [
+    {
+     "lon": -79.1142571,
+     "lat": 43.8475891,
+     "osm": "node/379813559",
+     "refs": [],
+     "est": true
+    },
+    {
+     "lon": -79.1154072,
+     "lat": 43.8484063,
+     "osm": "node/1791438346",
+     "refs": [
+      "P8C"
+     ],
+     "est": true
+    }
+   ],
+   "km_drawn": 7.8,
+   "ways": 4,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "R14T",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Trafalgar",
+    "station_full": "Trafalgar TS",
+    "open": false,
+    "lon": -79.7312479,
+    "lat": 43.5268525,
+    "osm": "node/378678935",
+    "snap_m": 206
+   },
+   "to": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5775661,
+    "lat": 43.682976,
+    "osm": "node/6899824631",
+    "snap_m": 93
+   },
+   "ends": [
+    {
+     "station": "Trafalgar",
+     "station_full": "Trafalgar TS",
+     "open": false,
+     "lon": -79.7312479,
+     "lat": 43.5268525,
+     "osm": "node/378678935",
+     "snap_m": 206
+    },
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5775661,
+     "lat": 43.682976,
+     "osm": "node/6899824631",
+     "snap_m": 93
+    }
+   ],
+   "taps": [],
+   "km_drawn": 21.5,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": false
+  },
+  {
+   "ref": "R17T",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Trafalgar",
+    "station_full": "Trafalgar TS",
+    "open": false,
+    "lon": -79.7312479,
+    "lat": 43.5268525,
+    "osm": "node/378678935",
+    "snap_m": 206
+   },
+   "to": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5775661,
+    "lat": 43.682976,
+    "osm": "node/6899824631",
+    "snap_m": 93
+   },
+   "ends": [
+    {
+     "station": "Trafalgar",
+     "station_full": "Trafalgar TS",
+     "open": false,
+     "lon": -79.7312479,
+     "lat": 43.5268525,
+     "osm": "node/378678935",
+     "snap_m": 206
+    },
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5775661,
+     "lat": 43.682976,
+     "osm": "node/6899824631",
+     "snap_m": 93
+    }
+   ],
+   "taps": [],
+   "km_drawn": 21.5,
+   "ways": 2,
+   "components": 1,
+   "src": "osm",
+   "est": false
+  },
+  {
+   "ref": "R19T",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Trafalgar",
+    "station_full": "Trafalgar TS",
+    "open": false,
+    "lon": -79.732868,
+    "lat": 43.5276143,
+    "osm": "node/1765655811",
+    "snap_m": 51
+   },
+   "to": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5785505,
+    "lat": 43.6830963,
+    "osm": "node/6899824633",
+    "snap_m": 109
+   },
+   "ends": [
+    {
+     "station": "Trafalgar",
+     "station_full": "Trafalgar TS",
+     "open": false,
+     "lon": -79.732868,
+     "lat": 43.5276143,
+     "osm": "node/1765655811",
+     "snap_m": 51
+    },
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5785505,
+     "lat": 43.6830963,
+     "osm": "node/6899824633",
+     "snap_m": 109
+    }
+   ],
+   "taps": [],
+   "km_drawn": 21.7,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": false
+  },
+  {
+   "ref": "R21T",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Trafalgar",
+    "station_full": "Trafalgar TS",
+    "open": false,
+    "lon": -79.732868,
+    "lat": 43.5276143,
+    "osm": "node/1765655811",
+    "snap_m": 51
+   },
+   "to": {
+    "station": "Richview",
+    "station_full": "Richview Transformer Station",
+    "open": false,
+    "lon": -79.5785505,
+    "lat": 43.6830963,
+    "osm": "node/6899824633",
+    "snap_m": 109
+   },
+   "ends": [
+    {
+     "station": "Trafalgar",
+     "station_full": "Trafalgar TS",
+     "open": false,
+     "lon": -79.732868,
+     "lat": 43.5276143,
+     "osm": "node/1765655811",
+     "snap_m": 51
+    },
+    {
+     "station": "Richview",
+     "station_full": "Richview Transformer Station",
+     "open": false,
+     "lon": -79.5785505,
+     "lat": 43.6830963,
+     "osm": "node/6899824633",
+     "snap_m": 109
+    }
+   ],
+   "taps": [],
+   "km_drawn": 21.7,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": false
+  },
+  {
+   "ref": "V586M",
+   "kv": 500,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.7130148,
+    "lat": 43.6524279,
+    "osm": "node/378613604"
+   },
+   "to": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.6625221,
+    "lat": 43.7436828,
+    "osm": "node/414595101"
+   },
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.7130148,
+     "lat": 43.6524279,
+     "osm": "node/378613604"
+    },
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.6625221,
+     "lat": 43.7436828,
+     "osm": "node/414595101"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 11.4,
+   "ways": 1,
+   "components": 1,
+   "ref_from_name": true,
+   "src": "osm",
+   "est": true
+  },
+  {
+   "ref": "V72R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": "Bramalea",
+    "station_full": "Bramalea TS",
+    "open": false,
+    "lon": -79.6795234,
+    "lat": 43.6962486,
+    "osm": "node/1765637646",
+    "snap_m": 109
+   },
+   "to": {
+    "station": "Claireville",
+    "station_full": "Claireville TS",
+    "open": false,
+    "lon": -79.6171853,
+    "lat": 43.765092,
+    "osm": "node/1765637656",
+    "snap_m": 202
+   },
+   "ends": [
+    {
+     "station": "Bramalea",
+     "station_full": "Bramalea TS",
+     "open": false,
+     "lon": -79.6795234,
+     "lat": 43.6962486,
+     "osm": "node/1765637646",
+     "snap_m": 109
+    },
+    {
+     "station": "Claireville",
+     "station_full": "Claireville TS",
+     "open": false,
+     "lon": -79.6171853,
+     "lat": 43.765092,
+     "osm": "node/1765637656",
+     "snap_m": 202
+    }
+   ],
+   "taps": [],
+   "km_drawn": 10.5,
+   "ways": 1,
+   "components": 1,
+   "src": "osm",
+   "est": false
+  },
+  {
+   "ref": "V76R",
+   "kv": 230,
+   "region": "GTA",
+   "from": {
+    "station": null,
+    "open": true,
+    "est": true,
+    "lon": -79.663122,
+    "lat": 43.7392572,
+    "osm": "node/414595115"
+   },
+   "to": null,
+   "ends": [
+    {
+     "station": null,
+     "open": true,
+     "est": true,
+     "lon": -79.663122,
+     "lat": 43.7392572,
+     "osm": "node/414595115"
+    }
+   ],
+   "taps": [],
+   "km_drawn": 5.4,
+   "ways": 3,
+   "components": 1,
+   "src": "osm",
+   "est": true
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "note": "Scenario menu order. kind history = real events; whatif = game scenarios (not history); narrative = event log only.",
+  "scenarios": [
+    {
+      "id": "blackout2003",
+      "file": "blackout2003.json",
+      "title": "August 14, 2003: the Northeast blackout",
+      "kind": "history",
+      "group": "History"
+    },
+    {
+      "id": "coal_lastday_2014",
+      "file": "coal_lastday_2014.json",
+      "title": "The end of coal in Ontario",
+      "kind": "narrative",
+      "group": "History"
+    },
+    {
+      "id": "heatwave",
+      "file": "heatwave.json",
+      "title": "Summer peak heat wave",
+      "kind": "whatif",
+      "group": "What-if"
+    },
+    {
+      "id": "bruce_milton_trip",
+      "file": "bruce_milton_trip.json",
+      "title": "Lose a Bruce-Milton 500 kV circuit at evening peak",
+      "kind": "whatif",
+      "group": "What-if"
+    }
+  ]
+}

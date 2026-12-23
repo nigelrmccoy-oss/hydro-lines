@@ -4,17 +4,54 @@ import http.server, sys, os, functools, threading, subprocess, time, hashlib, js
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FETCH_LOCK = threading.Lock()
 LAST_FETCH_TIME = 0
+LAST_FETCH_FAILED = False
 CACHE_LOCK = threading.Lock()
 
-def fetch_live():
-    global LAST_FETCH_TIME
-    if time.time() - LAST_FETCH_TIME < 300:  # 5 minutes
-        return
+def fetch_live(force=False):
+    """HL 30: run tools/fetch_live.py when data/live/now.json is missing or older than 5 min. Never attempts more than once
+    per 5 min (even on failure); force=1 ignores the file-age check but keeps a 60 s minimum between attempts.
+    Returns True when the last attempt failed (callers add X-Live-Stale)."""
+    global LAST_FETCH_TIME, LAST_FETCH_FAILED
+    path = os.path.join(ROOT, 'data', 'live', 'now.json')
+    now = time.time()
+    since = now - LAST_FETCH_TIME
+    fresh = os.path.exists(path) and now - os.path.getmtime(path) < 300
+    if since < (60 if force else 300) or (fresh and not force):
+        return LAST_FETCH_FAILED
+    LAST_FETCH_TIME = now
     try:
-        subprocess.run([sys.executable, 'tools/fetch_live.py', '--quiet'], cwd=ROOT, timeout=120)
-        LAST_FETCH_TIME = time.time()
+        r = subprocess.run([sys.executable, 'tools/fetch_live.py', '--quiet'], cwd=ROOT, timeout=120)
+        LAST_FETCH_FAILED = r.returncode != 0 or not os.path.exists(path)
     except Exception as e:
-        print(f"Fetch failed: {e}", file=sys.stderr)
+        print(f"Fetch failed: {e}", file=sys.stderr); LAST_FETCH_FAILED = True
+    return LAST_FETCH_FAILED
+
+def live_response(handler):
+    from urllib.parse import urlsplit, parse_qs
+    q = parse_qs(urlsplit(handler.path).query)
+    force = q.get('force', ['0'])[0] == '1'
+    with FETCH_LOCK:
+        failed = fetch_live(force)
+        path = os.path.join(ROOT, 'data', 'live', 'now.json')
+        try:
+            with open(path, 'rb') as f: data = f.read()
+            json.loads(data)
+        except Exception:
+            body = b'{"error":"No live data available"}'
+            handler.send_response(503)
+            handler.send_header('Content-Type', 'application/json')
+            handler.send_header('Cache-Control', 'no-store')
+            handler.send_header('Content-Length', str(len(body)))
+            handler.end_headers()
+            if handler.command != 'HEAD': handler.wfile.write(body)
+            return
+    handler.send_response(200)
+    handler.send_header('Content-Type', 'application/json')
+    handler.send_header('Cache-Control', 'no-store')
+    if failed: handler.send_header('X-Live-Stale', '1')
+    handler.send_header('Content-Length', str(len(data)))
+    handler.end_headers()
+    if handler.command != 'HEAD': handler.wfile.write(data)
 
 def get_cache_dir():
     return os.environ.get('HL_CACHE_DIR', os.path.join(os.path.expanduser('~'), '.cache', 'hydro-lines', 'map-cache'))
@@ -102,21 +139,8 @@ class H(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         if self._blocked(): return self.send_error(404)
-        if self.path == '/api/live':
-            with FETCH_LOCK:
-                fetch_live()
-                try:
-                    with open(os.path.join(ROOT, 'data', 'live', 'now.json'), 'r') as f:
-                        data = f.read()
-                        self.send_response(200)
-                        self.send_header('Content-Type', 'application/json')
-                        self.send_header('Cache-Control', 'no-store')
-                        self.end_headers()
-                        self.wfile.write(data.encode('utf-8'))
-                except FileNotFoundError:
-                    self.send_error(503, '{"error":"No live data available"}')
-                except Exception as e:
-                    self.send_error(500, f'{{"error":"{str(e)}"}}')
+        if self.path.split('?', 1)[0] == '/api/live':
+            return live_response(self)
         elif self.path.startswith('/cache/'):
             if not self._check_host():
                 return self.send_error(403, '{"error":"Host not allowed"}')
@@ -177,19 +201,8 @@ class H(http.server.SimpleHTTPRequestHandler):
 
     def do_HEAD(self):
         if self._blocked(): return self.send_error(404)
-        if self.path == '/api/live':
-            with FETCH_LOCK:
-                fetch_live()
-                try:
-                    with open(os.path.join(ROOT, 'data', 'live', 'now.json'), 'r') as f:
-                        self.send_response(200)
-                        self.send_header('Content-Type', 'application/json')
-                        self.send_header('Cache-Control', 'no-store')
-                        self.end_headers()
-                except FileNotFoundError:
-                    self.send_error(503, '{"error":"No live data available"}')
-                except Exception as e:
-                    self.send_error(500, f'{{"error":"{str(e)}"}}')
+        if self.path.split('?', 1)[0] == '/api/live':
+            return live_response(self)
         elif self.path.startswith('/cache/'):
             if not self._check_host():
                 return self.send_error(403, '{"error":"Host not allowed"}')

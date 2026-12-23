@@ -1,0 +1,129 @@
+{
+  "id": "coal_lastday_2014",
+  "title": "The end of coal in Ontario",
+  "kind": "narrative",
+  "summary": "Narrative scenario, no physics: the History-layer coal events, with titles and dates as written in data/history.json, ending with Ontario's grid with zero coal.",
+  "src": [
+    {
+      "id": "on_end_coal"
+    },
+    {
+      "id": "on_coal_bg"
+    },
+    {
+      "id": "sierra_coal"
+    },
+    {
+      "id": "opg_atikokan"
+    }
+  ],
+  "note": "Event clock times are a playback device (one event per hour); the dates in each event are the history dates.",
+  "events": [
+    {
+      "t": "08:00",
+      "date": "1962",
+      "phase": 1,
+      "kind": "info",
+      "text": "Lakeview GS (coal, Mississauga) in service",
+      "history_id": "ev002",
+      "src": [
+        "wiki_lakeview"
+      ]
+    },
+    {
+      "t": "09:00",
+      "date": "1969",
+      "phase": 1,
+      "kind": "info",
+      "text": "Lambton GS (coal) in service",
+      "history_id": "ev003",
+      "src": [
+        "wiki_lambton"
+      ]
+    },
+    {
+      "t": "10:00",
+      "date": "1972",
+      "phase": 1,
+      "kind": "info",
+      "text": "Nanticoke GS (coal) first units - Largest coal station in North America at the time",
+      "history_id": "ev005",
+      "src": [
+        "wiki_nanticoke"
+      ]
+    },
+    {
+      "t": "11:00",
+      "date": "2005",
+      "phase": 1,
+      "kind": "info",
+      "text": "Lakeview GS closes (coal, 2,400 MW) - First step of the coal phase-out",
+      "history_id": "ev011",
+      "src": [
+        "on_end_coal",
+        "on_coal_bg"
+      ]
+    },
+    {
+      "t": "12:00",
+      "date": "2010",
+      "phase": 1,
+      "kind": "info",
+      "text": "Two units each at Nanticoke and Lambton shut",
+      "history_id": "ev013",
+      "src": [
+        "on_coal_bg"
+      ]
+    },
+    {
+      "t": "13:00",
+      "date": "2012-09-11",
+      "phase": 1,
+      "kind": "info",
+      "text": "Atikokan GS burns last coal",
+      "history_id": "ev015",
+      "src": [
+        "opg_atikokan",
+        "on_end_coal"
+      ]
+    },
+    {
+      "t": "14:00",
+      "date": "2013-10",
+      "phase": 1,
+      "kind": "info",
+      "text": "Lambton GS closes (coal, 1,980 MW) - Month per Sierra Club",
+      "history_id": "ev017",
+      "src": [
+        "on_end_coal",
+        "sierra_coal"
+      ]
+    },
+    {
+      "t": "15:00",
+      "date": "2013-12",
+      "phase": 1,
+      "kind": "info",
+      "text": "Nanticoke GS closes (coal, 3,940 MW)",
+      "history_id": "ev018",
+      "src": [
+        "on_end_coal",
+        "sierra_coal"
+      ]
+    },
+    {
+      "t": "16:00",
+      "date": "2014-04-08",
+      "phase": 1,
+      "kind": "summary",
+      "text": "Thunder Bay GS burns last coal; Ontario coal-free - Later converted to advanced biomass",
+      "history_id": "ev019",
+      "src": [
+        "opg_atikokan",
+        "sierra_coal",
+        "on_end_coal",
+        "wiki_tbay"
+      ]
+    }
+  ]
+}

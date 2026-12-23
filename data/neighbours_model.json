@@ -2,66 +2,77 @@
   "buses": [
     {
       "id": "MI-SE",
+      "name": "DTE, Detroit",
       "load_mw": 8000,
       "gen_mw": 7500,
       "est": true
     },
     {
       "id": "MI-W",
+      "name": "Consumers, west Michigan",
       "load_mw": 6000,
       "gen_mw": 5500,
       "est": true
     },
     {
       "id": "OH-N",
+      "name": "FirstEnergy, Cleveland-Akron",
       "load_mw": 7000,
       "gen_mw": 6500,
       "est": true
     },
     {
       "id": "OH-S",
+      "name": "AEP and Dayton",
       "load_mw": 9000,
       "gen_mw": 8500,
       "est": true
     },
     {
       "id": "PA-W",
+      "name": "PJM west, plus Erie",
       "load_mw": 10000,
       "gen_mw": 9500,
       "est": true
     },
     {
       "id": "NY-W",
+      "name": "NYISO zones A-B, Niagara and Buffalo",
       "load_mw": 8500,
       "gen_mw": 8000,
       "est": true
     },
     {
       "id": "NY-C",
+      "name": "NYISO zones C-F, central and Albany",
       "load_mw": 12000,
       "gen_mw": 11500,
       "est": true
     },
     {
       "id": "NY-SE",
+      "name": "NYISO zones G-K, NYC and Long Island",
       "load_mw": 15000,
       "gen_mw": 14500,
       "est": true
     },
     {
       "id": "QC",
+      "name": "Hydro-Quebec, DC and radial ties",
       "load_mw": 5000,
       "gen_mw": 6000,
       "est": true
     },
     {
       "id": "MB-MN",
+      "name": "Manitoba and Minnesota via Northwest Ontario",
       "load_mw": 3000,
       "gen_mw": 3500,
       "est": true
     },
     {
       "id": "EI",
+      "name": "Rest of the Eastern Interconnection (slack)",
       "load_mw": 0,
       "gen_mw": 0,
       "est": true
@@ -96,8 +107,8 @@
       "id": "OH-N-OH-S",
       "a": "OH-N",
       "b": "OH-S",
-      "x_pu": 0.004,
-      "limit_mw": 5000,
+      "x_pu": 0.006,
+      "limit_mw": 3500,
       "est": true
     },
     {
@@ -112,16 +123,16 @@
       "id": "OH-S-PA-W",
       "a": "OH-S",
       "b": "PA-W",
-      "x_pu": 0.005,
-      "limit_mw": 4000,
+      "x_pu": 0.006,
+      "limit_mw": 3500,
       "est": true
     },
     {
       "id": "PA-W-NY-W",
       "a": "PA-W",
       "b": "NY-W",
-      "x_pu": 0.006,
-      "limit_mw": 3500,
+      "x_pu": 0.008,
+      "limit_mw": 3000,
       "est": true
     },
     {
@@ -129,7 +140,7 @@
       "a": "PA-W",
       "b": "NY-C",
       "x_pu": 0.007,
-      "limit_mw": 3000,
+      "limit_mw": 3500,
       "est": true
     },
     {
@@ -179,6 +190,68 @@
       "x_pu": 0.003,
       "limit_mw": 6000,
       "est": true
+    },
+    {
+      "id": "MI-MI-SE",
+      "a": "MI",
+      "b": "MI-SE",
+      "x_pu": 0.002,
+      "limit_mw": 3000,
+      "est": true,
+      "tie": true,
+      "note": "ESTIMATE: links the Ontario model's Michigan intertie bus MI to the MI-SE equivalent"
+    },
+    {
+      "id": "NY-NY-W",
+      "a": "NY",
+      "b": "NY-W",
+      "x_pu": 0.002,
+      "limit_mw": 3000,
+      "est": true,
+      "tie": true,
+      "note": "ESTIMATE: links the Ontario model's New York intertie bus NY to the NY-W equivalent"
+    },
+    {
+      "id": "REST-QC",
+      "a": "REST",
+      "b": "QC",
+      "x_pu": 0.01,
+      "limit_mw": 2500,
+      "est": true,
+      "tie": true,
+      "note": "ESTIMATE: Quebec ties via the rest-of-Ontario equivalent (DC and radial ties, simplified as AC link)"
+    },
+    {
+      "id": "REST-MB-MN",
+      "a": "REST",
+      "b": "MB-MN",
+      "x_pu": 0.01,
+      "limit_mw": 2500,
+      "est": true,
+      "tie": true,
+      "note": "ESTIMATE: Manitoba/Minnesota ties via Northwest Ontario (rest-of-Ontario equivalent)"
     }
-  ]
+  ],
+  "intertie_map": {
+    "MICHIGAN": "MI-SE",
+    "NEW-YORK": "NY-W",
+    "QUEBEC": "QC",
+    "MANITOBA-MINNESOTA": "MB-MN"
+  },
+  "intertie_branches": {
+    "MICHIGAN": [
+      "L4D",
+      "L51D",
+      "B3N",
+      "J5D"
+    ],
+    "NEW-YORK": [
+      "PA301",
+      "PA302",
+      "BP76"
+    ]
+  },
+  "slack": "EI",
+  "est": true,
+  "note": "Eastern Interconnection equivalent around Ontario (Lake Erie loop). All values ESTIMATE. Real hourly data later: EIA-930 hourly demand/generation by balancing authority, plus MISO, PJM and NYISO public data. intertie_branches are the Ontario intertie branch ids in grid_model.json (MICHIGAN ties end at bus MI, NEW-YORK ties at bus NY); MI-MI-SE and NY-NY-W join those buses to the equivalents, REST-QC and REST-MB-MN join the rest-of-Ontario equivalent."
 }

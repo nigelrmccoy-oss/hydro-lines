@@ -3,7 +3,7 @@ Endpoint order: self-hosted Overpass at http://127.0.0.1:12346/api/interpreter f
 then the public mirrors (IPv4 forced; polite: one query at a time, pauses between queries).
 The local server holds an Ontario-only extract; neighbour queries (US/Michigan, US/New York, Canada/Quebec)
 go straight to the public mirrors unless --local-only is passed.
-Usage: python3 tools/fetch_osm.py [--local-only|--public-only] [lines cables substations plants generators_big neighbours neighbour_subs]"""
+Usage: python3 tools/fetch_osm.py [--local-only|--public-only] [lines cables substations plants generators_big neighbours neighbour_subs line_nodes_kwgta circuit_rels_kwgta]"""
 import json, os, sys, time, socket, urllib.request, urllib.parse
 LOCAL = os.environ.get("OVERPASS_LOCAL", "http://127.0.0.1:12346/api/interpreter")
 _gai = socket.getaddrinfo
@@ -23,6 +23,9 @@ Q = {
   "plants": f'[out:json][timeout:300];nwr["power"="plant"]({ONB});out tags center;',
   "generators_big": f'[out:json][timeout:300];nwr["power"="generator"]["generator:output:electricity"~"^[0-9.]+ ?MW"]({ONB});out tags center;',
   "neighbours": f'[out:json][timeout:300];(way["power"="line"]["voltage"~"(500000|345000|765000|230000)"]({MI_B});(way["power"="line"]["voltage"~"(500000|345000|765000|230000)"]({NY_B});(way["power"="line"]["voltage"~"(500000|345000|765000|230000)"]({QC_B}););out tags geom;',
+  # HL 26: node-level line extract for circuit endpoints/taps (KW + GTA)
+  "line_nodes_kwgta": '[out:json][timeout:300];(way[power=line][voltage~"(115000|230000|500000)"](43.33,-80.65,43.55,-80.25);way[power=line][voltage~"(115000|230000|500000)"](43.55,-79.75,43.90,-79.10););out body geom;node(w)[line_management];out tags;(nwr[power=substation](43.33,-80.65,43.55,-80.25);nwr[power=substation](43.55,-79.75,43.90,-79.10););out tags center;',
+  "circuit_rels_kwgta": '[out:json][timeout:300];(relation[route=power](43.33,-80.65,43.55,-80.25);relation[power=circuit](43.33,-80.65,43.55,-80.25);relation[route=power](43.55,-79.75,43.90,-79.10);relation[power=circuit](43.55,-79.75,43.90,-79.10););out body;',
   "neighbour_subs": f'[out:json][timeout:300];(nwr["power"="substation"]["voltage"~"(500000|345000|230000)"]({MI_B});(nwr["power"="substation"]["voltage"~"(500000|345000|230000)"]({NY_B});(nwr["power"="substation"]["voltage"~"(500000|345000|230000)"]({QC_B}););(nwr["power"="plant"]["voltage"~"(500000|345000|230000)"]({MI_B});(nwr["power"="plant"]["voltage"~"(500000|345000|230000)"]({NY_B});(nwr["power"="plant"]["voltage"~"(500000|345000|230000)"]({QC_B}););out tags center;',
 }
 US_OPS = ("ITC", "DTE", "National Grid", "NYSEG", "Penelec", "Pennsylvania", "Niagara Mohawk", "New York Power", "Consumers")
@@ -63,10 +66,31 @@ def run(k, q, mode):
             try: return post(ep, q, 300), ep
             except Exception as e: print("  ", ep, "fail", e, file=sys.stderr); time.sleep(10)
     raise SystemExit("all Overpass endpoints failed")
+
+KWGTA = ("line_nodes_kwgta", "circuit_rels_kwgta")
+def run_kwgta(q):
+    """HL 26: local Overpass first (skipped when it errors or returns nothing, e.g. an Ontario-only or damaged extract), then public mirrors."""
+    if mode != "public":
+        try:
+            d = post(LOCAL, q, 600)
+            if d.get("elements") and "remark" not in d: return d, LOCAL
+            print("   kwgta: local Overpass result empty or with remark; falling back to public mirrors", file=sys.stderr)
+        except Exception as e:
+            if mode == "local": raise SystemExit(f"local Overpass failed: {e}")
+            print("  ", LOCAL, "fail", e, file=sys.stderr)
+    if mode == "local": raise SystemExit("local Overpass returned no kwgta data")
+    for ep in EPS:
+        for t in range(2):
+            try:
+                d = post(ep, q, 300)
+                if d.get("elements") and "remark" not in d: return d, ep
+            except Exception as e: print("  ", ep, "fail", e, file=sys.stderr)
+            time.sleep(10)
+    raise SystemExit("all Overpass endpoints failed")
 args = sys.argv[1:]; mode = "local" if "--local-only" in args else "public" if "--public-only" in args else "auto"
 only = [a for a in args if not a.startswith("--")]
 for k, q in Q.items():
     if only and k not in only: continue
-    d, ep = run(k, q, mode); d["_query"] = q; d["_endpoint"] = ep; d["_fetched"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    d, ep = run_kwgta(q) if k in KWGTA else run(k, q, mode); d["_query"] = q; d["_endpoint"] = ep; d["_fetched"] = time.strftime("%Y-%m-%dT%H:%M:%S%z")
     json.dump(d, open(os.path.join(ROOT, "data/raw", f"osm_{k}.json"), "w"))
     print(k, len(d.get("elements", [])), ep); time.sleep(0 if ep == LOCAL else 5)
