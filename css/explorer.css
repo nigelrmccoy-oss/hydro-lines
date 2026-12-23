@@ -1,0 +1,80 @@
+/* HL 08-15, 21a: Grid Explorer, value pane, alarms dock, one-line inset.
+   Integration: add <link rel="stylesheet" href="css/explorer.css"> after css/style.css. */
+
+/* ---------- Explorer (#exp) ---------- */
+#exp .ttl { height:24px; display:flex; align-items:center; gap:6px; padding:0 8px; background:#151c23; border-bottom:1px solid var(--line); font-size:11.5px; color:var(--txt); flex:none; }
+#exp .ttl-ico { color:#c9a14a; }
+#exp .tabs, #exptree ~ .tabs { display:flex; padding:4px 6px 0; gap:2px; border-bottom:1px solid var(--line); flex:none; }
+#exp .tab { padding:4px 10px; font-size:11px; border:1px solid var(--line); border-bottom:none; background:var(--panel); color:var(--dim); border-radius:3px 3px 0 0; cursor:pointer; }
+#exp .tab.on { background:var(--panel2); color:#fff; }
+#exp .tab em { font-style:normal; font-family:ui-monospace,Consolas,monospace; color:var(--ev); margin-left:4px; }
+#exp .expfilter { margin:5px 6px; width:calc(100% - 12px); box-sizing:border-box; padding:3px 6px; font-size:10.5px; background:#080b0e; border:1px solid var(--line); color:var(--txt); flex:none; }
+#exptree.tree, .tree { flex:1 1 40%; min-height:80px; overflow:auto; padding:3px 0; font-size:11px; border-bottom:1px solid var(--line); font-family:ui-monospace,Consolas,monospace; outline:none; }
+.tree .trow { white-space:nowrap; padding:0 6px 0 calc(6px + var(--d, 0) * 13px); height:17px; display:flex; align-items:center; gap:5px; cursor:pointer; }
+.tree .trow:hover { background:rgba(255,255,255,.04); }
+.tree .tw { width:9px; color:var(--dim); font-size:9px; flex:none; }
+.tree .fd { width:12px; height:9px; background:#c9a14a; border-radius:1px; position:relative; opacity:.85; flex:none; }
+.tree .fd:before { content:""; position:absolute; left:0; top:-2px; width:5px; height:2px; background:#c9a14a; }
+.tree .lf { width:9px; height:3px; flex:none; }
+.tree .trow.sl { background:#1f4a73; color:#fff; outline:1px dotted #8cc4ff; outline-offset:-1px; }
+.tree:focus .trow.cur:not(.sl) { outline:1px dotted var(--dim); outline-offset:-1px; }
+.tree .cnt { color:#5f6d7a; font-size:10px; }
+.tree .r { margin-left:auto; font-size:10px; }
+.tree .star { color:var(--dim); font-size:11px; padding:0 2px; cursor:pointer; flex:none; }
+.tree .star.push { margin-left:auto; }
+.tree .star.on { color:#ffd23d; }
+.tree .tempty { color:var(--dim); padding:6px 10px; font-style:italic; cursor:default; }
+
+/* ---------- Value pane (#expvals / #faceplate.valuepane) ---------- */
+#expvals { flex:1 1 50%; min-height:60px; overflow:auto; display:flex; flex-direction:column; }
+#faceplate.valuepane { position:static; width:auto; right:auto; top:auto; bottom:auto; border:none; background:transparent; padding:4px 0 0; overflow:auto; z-index:auto; flex:1; font-family:ui-monospace,Consolas,monospace; font-size:10.5px; }
+#faceplate.valuepane h3 { margin:2px 8px 4px; font-size:12px; color:#7fd3ff; }
+#faceplate.valuepane .vtools { display:flex; gap:6px; padding:2px 8px 4px; }
+#faceplate.valuepane table { width:100%; border-collapse:collapse; font-family:ui-monospace,Consolas,monospace; font-size:10.5px; }
+#faceplate.valuepane thead th { text-align:left; font-weight:normal; font-size:10px; color:var(--dim); background:var(--panel2); border-bottom:1px solid var(--line); padding:3px 6px; }
+#faceplate.valuepane td { border-bottom:1px solid #161c22; padding:2px 6px; vertical-align:top; word-break:break-word; width:auto; color:var(--txt); }
+#faceplate.valuepane tbody tr:nth-child(odd) td { background:#0d1115; }
+#faceplate.valuepane td:first-child { color:var(--dim); width:auto; }
+#faceplate.valuepane td.vt, #faceplate.valuepane td:nth-child(2).vt { color:#8fb7d9; width:auto; white-space:nowrap; }
+#faceplate.valuepane td.vs { color:var(--ev); white-space:nowrap; }
+#faceplate.valuepane .est { color:var(--est); font-size:9.5px; border:1px solid var(--est); border-radius:2px; padding:0 3px; }
+#faceplate.valuepane .vfoot { min-height:20px; border-top:1px solid var(--line); display:flex; align-items:center; padding:0 8px; font-size:10px; color:var(--dim); }
+
+/* ---------- Alarms dock (#dock) + counters (#almct) ---------- */
+#almct { display:inline-flex; gap:4px; }
+#almct span { font-family:ui-monospace,Consolas,monospace; font-size:11px; padding:2px 6px; border-radius:2px; color:#000; font-weight:bold; }
+#almct .p1b { background:var(--p1); } #almct .p2b { background:var(--p2); } #almct .p3b { background:var(--p3); } #almct .evb { background:var(--ev); }
+#almct .p1b.blink { animation:hl-blink 1s steps(2) infinite; }
+@keyframes hl-blink { 50% { opacity:.25; } }
+#dock .dtabs { display:flex; height:22px; border-bottom:1px solid var(--line); background:var(--panel2); font-size:11px; }
+#dock .dtabs span { padding:0 12px; display:flex; align-items:center; color:var(--dim); border-right:1px solid var(--line); cursor:pointer; }
+#dock .dtabs span.on { color:#fff; background:var(--panel); box-shadow:inset 0 2px 0 var(--p1); }
+#dock .dtabs .r { margin-left:auto; font-family:ui-monospace,Consolas,monospace; font-size:10px; border:none; cursor:default; }
+#dock .dbody { height:calc(100% - 23px); overflow:auto; }
+#dock .dbody[hidden] { display:none; }
+#dock #dispatch.in-dock { position:static; width:auto; max-height:none; background:transparent; border:none; }
+#dock table.al { width:100%; border-collapse:collapse; font-family:ui-monospace,Consolas,monospace; font-size:10.5px; }
+#dock table.al th { text-align:left; font-weight:normal; color:var(--dim); font-size:9.5px; padding:2px 6px; border-bottom:1px solid var(--line); }
+#dock table.al td { padding:1px 6px; height:19px; white-space:nowrap; border-bottom:1px solid #141a20; }
+#dock table.al th.c-hour { width:90px; } #dock table.al th.c-pri { width:30px; } #dock table.al th.c-zone { width:80px; } #dock table.al th.c-obj { width:150px; } #dock table.al th.c-state { width:60px; }
+#dock .pr { display:inline-block; width:22px; text-align:center; color:#000; font-weight:bold; border-radius:1px; font-size:10px; }
+#dock tr.un td { color:#fff; } #dock tr.ak td { color:var(--dim); }
+#dock tr.p1 { background:rgba(255,45,58,.09); } #dock tr.p1 td:first-child { box-shadow:inset 3px 0 0 var(--p1); }
+#dock tr.sl td { outline:1px dotted #8cc4ff; background:#1f4a73; }
+#dock tr[data-key] { cursor:pointer; }
+#dock .st { font-size:9px; padding:0 4px; border:1px solid var(--line); border-radius:2px; }
+#dock .unval { font-size:9px; padding:0 4px; border:1px solid var(--dim); border-radius:2px; color:var(--dim); }
+#dock .est { color:var(--est); font-size:9.5px; }
+
+/* ---------- One-line inset (#oneline) ---------- */
+#oneline { position:absolute; z-index:3; right:8px; bottom:32px; width:240px; height:208px; background:rgba(8,11,14,.94); border:1px solid #5d7183; box-shadow:0 8px 30px rgba(0,0,0,.7); font-family:ui-monospace,Consolas,monospace; }
+#oneline .ih { height:19px; display:flex; align-items:center; gap:4px; padding:0 4px; font-size:8.5px; letter-spacing:-.2px; color:#fff; background:#151c23; border-bottom:1px solid var(--line); white-space:nowrap; overflow:hidden; }
+#oneline .ih .ihk { color:var(--dim); margin-left:auto; }
+#oneline svg { position:absolute; left:0; top:19px; }
+#oneline .ibr { cursor:pointer; }
+#oneline text { font-family:ui-monospace,Consolas,monospace; }
+#oneline .ilbl { font-size:8px; paint-order:stroke; stroke:#080b0e; stroke-width:2.5px; }
+#oneline .iexit { font-size:7.5px; fill:var(--dim); }
+#oneline .ibuslbl { font-size:8px; fill:#fff; font-weight:bold; }
+#oneline .iosm { font-size:6.5px; fill:var(--dim); }
+#oneline .iplanlbl { font-size:7.5px; }
