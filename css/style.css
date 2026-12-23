@@ -1,5 +1,5 @@
 /* Placeholder shell styling (derived from swo-pipelines). Final UI pending design approval. */
-:root { --bg:#14181d; --panel:#1d232a; --panel2:#252c35; --line:#33404d; --txt:#d7dee6; --dim:#8696a6; --warn:#ffb020; --crit:#ff4d4d; --info:#4aa3ff; --est:#c9a0ff; }
+:root { --bg:#14181d; --panel:#1d232a; --panel2:#252c35; --line:#33404d; --txt:#d7dee6; --dim:#8696a6; --warn:#ffb020; --crit:#ff4d4d; --info:#4aa3ff; --est:#ffb84d; --v500:#e0483e; --v345:#e8902a; --v230:#3d8fe0; --v115:#2fb874; --p1:#ff2d3a; --p2:#ff9a1f; --p3:#f2d43a; --ev:#4ec9ff; --ok:#38d07a; }
 * { box-sizing:border-box; }
 html,body { margin:0; height:100%; overflow:hidden; background:var(--bg); color:var(--txt); font:13px/1.35 system-ui,"Segoe UI",Roboto,sans-serif; }
 body { position:fixed; inset:0; display:flex; flex-direction:column; }
