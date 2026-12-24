@@ -3,6 +3,8 @@
 import { makeTerrain } from './terrain.js';
 import { createEngine } from './engine.js';
 import MC from './mapcache.js';
+import { PALETTE, rampColor } from './palette.js';
+import { decoratePlannedHtml } from './planned_layer.js';
 const C = window.Cesium, $ = id => document.getElementById(id);
 const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -20,7 +22,7 @@ fly(VIEWS[hs.get('view')] ? hs.get('view') : 'on', 0);
 const [lines, subs, model, gens, prof, hist, planned, reg, srcs, crosscheck] = await Promise.all(['lines.geojson', 'substations.geojson', 'grid_model.json', 'generators.json', 'day_profiles.json', 'history.json', 'planned.geojson', 'registry.json', 'sources.json', 'crosscheck.json'].map(f => J('data/' + f)).map(p => p.catch(() => null)));
 const SRC = srcs.sources, srcLinks = ids => (ids || []).map(i => SRC[i] ? `<a href="${esc(SRC[i].url)}" target="_blank" rel="noopener" title="${esc(SRC[i].title)}">[${esc(i)}]</a>` : `[${esc(i)}]`).join(' ');
 const E = createEngine(model, gens, prof);
-const KVC = { 500: '#ff3b3b', 345: '#ff9f1a', 230: '#ffd400', 115: '#3fd0ff' };
+const KVC = { ...PALETTE.kv }; // HL 02 p3: colours from the single palette module
 const layers = { kv500: true, kv345: true, kv230: true, kv115: true, subs: true, plants: true, flows: true, planned: false, history: false, neighbour: true };
 const groups = {}; const add = (g, o) => (groups[g] ||= []).push(o);
 const byId = {}; // registry id -> record for popups / deep links
@@ -37,14 +39,14 @@ for (const [kv, inst] of Object.entries(per)) if (!inst.some(i => i.id.p.country
 const pts = viewer.scene.primitives.add(new C.PointPrimitiveCollection()), labs = viewer.scene.primitives.add(new C.LabelCollection());
 for (const f of subs.features) { const p = f.properties, [lon, lat] = f.geometry.coordinates, kv = p.kv || 115; if (p.country === 'US' && kv < 345) continue;
   if (p.id !== 'REST') {
-    const o = pts.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), pixelSize: kv >= 500 ? 9 : kv >= 230 ? 6 : 4, color: C.Color.fromCssColorString(KVC[kv] || '#ccc'), outlineColor: C.Color.BLACK, outlineWidth: 1, disableDepthTestDistance: Infinity, id: { kind: 'sub', p } }); add('subs', o);
+    const o = pts.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), pixelSize: kv >= 500 ? 9 : kv >= 230 ? 6 : 4, color: C.Color.fromCssColorString(KVC[kv] || PALETTE.retired), outlineColor: C.Color.BLACK, outlineWidth: 1, disableDepthTestDistance: Infinity, id: { kind: 'sub', p } }); add('subs', o);
     if (p.name && kv >= 230) add('subs', labs.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), text: p.name, font: '11px system-ui', fillColor: C.Color.WHITE, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(8, -8), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, kv >= 500 ? 4e5 : 1.2e5) }));
   } else {
-    add('subs', labs.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), text: 'Rest of Ontario (schematic)', font: '10px system-ui', fillColor: C.Color.fromCssColorString('#888'), outlineColor: C.Color.BLACK, outlineWidth: 2, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -12), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, 1.2e5) }));
+    add('subs', labs.add({ position: C.Cartesian3.fromDegrees(lon, lat, 30), text: 'Rest of Ontario (schematic)', font: '10px system-ui', fillColor: C.Color.fromCssColorString(PALETTE.retired), outlineColor: C.Color.BLACK, outlineWidth: 2, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(0, -12), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, 1.2e5) }));
   }
   byId['osm:' + p.osm] = { kind: 'sub', p }; }
 // ---------- generating stations (IESO units grouped) ----------
-const FC = { NUCLEAR: '#b061ff', HYDRO: '#2e86ff', GAS: '#ff7a1a', WIND: '#7dff7a', SOLAR: '#ffe14d', OTHER: '#00e0c0', BIOFUEL: '#9b7b4b' };
+const FC = { ...PALETTE.fuel };
 for (const st of gens.stations) { const o = pts.add({ position: C.Cartesian3.fromDegrees(st.lon, st.lat, 40), pixelSize: 8 + Math.sqrt(st.cap_mw_20261116 || 1) / 5, color: C.Color.fromCssColorString(FC[st.fuel]), outlineColor: C.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Infinity, id: { kind: 'station', st } }); add('plants', o);
   add('plants', labs.add({ position: C.Cartesian3.fromDegrees(st.lon, st.lat, 40), text: st.name, font: 'bold 12px system-ui', fillColor: C.Color.fromCssColorString(FC[st.fuel]), outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(10, 10), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, 6e5) }));
   byId[st.id] = { kind: 'station', st }; }
@@ -59,8 +61,8 @@ for (const br of model.branches) {
 for (const b of model.buses) byId['bus:' + b.id] = { kind: 'bus', b };
 // ---------- planned + history ----------
 for (const f of planned.features) { const p = f.properties, g = f.geometry; let e;
-  if (g.type === 'LineString') e = viewer.entities.add({ polyline: { positions: C.Cartesian3.fromDegreesArrayHeights(g.coordinates.flatMap(c => [c[0], c[1], 900])), width: 3, material: new C.PolylineDashMaterialProperty({ color: C.Color.fromCssColorString('#ff4fd8'), dashLength: 24 }) } });
-  else e = viewer.entities.add({ position: C.Cartesian3.fromDegrees(g.coordinates[0], g.coordinates[1], 900), point: { pixelSize: 10, color: C.Color.fromCssColorString('#ff4fd8'), outlineColor: C.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Infinity }, label: { text: p.name, font: '11px system-ui', fillColor: C.Color.fromCssColorString('#ffb3f0'), outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(10, -10), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, 1.5e5) } });
+  if (g.type === 'LineString') e = viewer.entities.add({ polyline: { positions: C.Cartesian3.fromDegreesArrayHeights(g.coordinates.flatMap(c => [c[0], c[1], 900])), width: 3, material: new C.PolylineDashMaterialProperty({ color: C.Color.fromCssColorString(PALETTE.planned), dashLength: 24 }) } });
+  else e = viewer.entities.add({ position: C.Cartesian3.fromDegrees(g.coordinates[0], g.coordinates[1], 900), point: { pixelSize: 10, color: C.Color.fromCssColorString(PALETTE.planned), outlineColor: C.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Infinity }, label: { text: p.name, font: '11px system-ui', fillColor: C.Color.fromCssColorString(PALETTE.planned), outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(10, -10), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, 1.5e5) } });
   e.hl = { kind: 'planned', p }; add('planned', e); byId['plan:' + p.id] = { kind: 'planned', p }; }
 const histEnts = hist.events.map(ev => { const e = viewer.entities.add({ position: C.Cartesian3.fromDegrees(ev.lon, ev.lat, 1200), point: { pixelSize: 11, color: C.Color.GOLD, outlineColor: C.Color.BLACK, outlineWidth: 2, disableDepthTestDistance: Infinity }, label: { text: `${ev.date} ${ev.title}`, font: '11px system-ui', fillColor: C.Color.GOLD, outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(10, 12), disableDepthTestDistance: Infinity } }); e.hl = { kind: 'event', ev }; byId['hist:' + ev.id] = { kind: 'event', ev }; return e; });
 function showYear(y) { $('yearv').textContent = y; hs.set('year', y); writeHash();
@@ -75,7 +77,7 @@ function apply() { for (const [k, on] of Object.entries(layers)) (groups[k] || [
 $('layers').innerHTML = Object.entries(LBL).map(([k, v]) => `<button data-l="${k}">${v}</button>`).join(''); $('layers').onclick = e => { const k = e.target.dataset.l; if (k) { layers[k] = !layers[k]; apply(); } };
 if (hs.get('layers')) { const on = new Set(hs.get('layers').split(',')); for (const k in layers) layers[k] = on.has(k); }
 if (hs.get('year')) $('year').value = hs.get('year');
-$('mapLegend').innerHTML = `<b>Lines (OSM)</b><br>${[500, 345, 230, 115].map(k => `<i style="background:${KVC[k]}"></i>${k} kV`).join('<br>')}<br><b>Flows</b> (model loading)<br><i style="background:#5f5"></i>&lt;70% <i style="background:#fd0"></i>70-100% <i style="background:#f33"></i>&gt;100%<br><i style="background:#fff;height:2px"></i>dashed = schematic route<br><b>Generation</b> ${Object.entries(FC).map(([k, c]) => `<i style="background:${c};width:8px"></i>${k.toLowerCase()}`).join(' ')}<br><i style="background:#ff4fd8"></i>Planned (schematic)<br><span class="est">ESTIMATE</span> = not from a source`;
+$('mapLegend').innerHTML = `<b>Lines (OSM)</b><br>${[500, 345, 230, 115].map(k => `<i style="background:${KVC[k]}"></i>${k} kV`).join('<br>')}<br><b>Flows</b> (model loading)<br><i style="background:${rampColor(0.5)}"></i>&lt;80% <i style="background:${rampColor(0.85)}"></i>80-100% <i style="background:${rampColor(1.05)}"></i>&gt;100%<br><i style="background:#fff;height:2px"></i>dashed = schematic route<br><b>Generation</b> ${Object.entries(FC).map(([k, c]) => `<i style="background:${c};width:8px"></i>${k.toLowerCase()}`).join(' ')}<br><i style="background:${PALETTE.planned}"></i>Planned (schematic)<br><span class="est">ESTIMATE</span> = not from a source`;
 
 // ---------- game controls ----------
 $('day').innerHTML = prof.days.map(d => `<option value="${d.id}">${esc(d.label)}</option>`).join('');
@@ -87,11 +89,11 @@ function dispatchList() { const rows = gens.stations.filter(s => s.cap_mw_202611
 $('dlist').oninput = e => { const id = e.target.dataset.st; if (!id) return; E.setStation(gens.stations.find(s => s.id === id), +e.target.value); update(false); };
 function syncControls() { $('day').value = E.state.day; $('hour').value = E.state.hour; $('hourv').textContent = String(E.state.hour).padStart(2, '0') + 'h'; $('lm').value = E.state.loadMult; $('lmv').textContent = E.state.loadMult.toFixed(2);
   $('mi').value = E.state.export.MICHIGAN; $('miv').textContent = E.state.export.MICHIGAN; $('ny').value = E.state.export['NEW-YORK']; $('nyv').textContent = E.state.export['NEW-YORK']; }
-const colorFor = l => l > 1 ? C.Color.fromCssColorString('#ff3333') : l > 0.7 ? C.Color.fromCssColorString('#ffdd00') : C.Color.fromCssColorString('#55ff55');
+const colorFor = l => C.Color.fromCssColorString(rampColor(l)); // design ramp: <80 / 80-90 / 90-100 / >100 %
 let R = null;
 function update(list = true) {
   R = E.solve();
-  for (const br of model.branches) { const l = R.loading[br.id], col = E.state.out.has(br.id) ? C.Color.GRAY.withAlpha(0.6) : colorFor(l).withAlpha(0.9);
+  for (const br of model.branches) { const l = R.loading[br.id], col = E.state.out.has(br.id) ? C.Color.fromCssColorString(PALETTE.out).withAlpha(0.6) : colorFor(l).withAlpha(0.9);
     for (const e of flowPolys[br.id]) { e.polyline.material = br.osm_ways.length ? new C.ColorMaterialProperty(col) : new C.PolylineDashMaterialProperty({ color: col.withAlpha(0.5), dashLength: 24 }); e.polyline.width = l > 1 ? 9 : br.kv >= 500 ? 6 : 4; } }
   const I = Object.fromEntries(R.interfaces.map(i => [i.id, i]));
   const k = (n, v, cls = '') => `<div class="${cls}"><span>${n}</span>${v}</div>`;
@@ -110,6 +112,15 @@ $('bal').onclick = () => { E.autoBalance(); update(); }; $('reset').onclick = ()
 let timer = null; $('play').onclick = () => { if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶'; return; } $('play').textContent = '❚❚'; timer = setInterval(() => { E.setDay(E.state.day, E.state.hour % 24 + 1); update(); }, 1500); };
 
 // ---------- popups: registry-style Name / Type / Value table ----------
+// HL 24: peak-day overload verdict for a branch, filled by js/ui/integrate.js from data/validation.json.
+let validation = null;
+export function setValidation(v) { validation = v; }
+function verdictRow(id) {
+  if (!validation || !id?.startsWith('br:')) return '';
+  const it = (validation.items || []).find(x => x.branch === id.slice(3));
+  if (!it) return '';
+  return '<table class="verdict"><tr><td>Peak-day verdict (' + esc(validation.day || '') + ')</td><td>verdict</td><td>' + esc(it.verdict) + flag(it.est) + ' <small>' + it.base_pct + '% base → ' + it.a_pct + '% / ' + it.b_pct + '% · ' + esc(it.note || '') + '</small></td></tr></table>';
+}
 const row = (n, v, t = typeof v) => `<tr><td>${esc(n)}</td><td>${esc(t)}</td><td>${v}</td></tr>`;
 const flag = b => b ? ' <span class="est">ESTIMATE</span>' : '';
 function table(rec) {
@@ -156,7 +167,7 @@ function table(rec) {
 }
 function recId(rec) { return rec.kind === 'osmline' || rec.kind === 'sub' ? 'osm:' + rec.p.osm : rec.kind === 'branch' ? 'br:' + rec.br.id : rec.kind === 'station' ? rec.st.id : rec.kind === 'planned' ? 'plan:' + rec.p.id : rec.kind === 'event' ? 'hist:' + rec.ev.id : 'bus:' + rec.b.id; }
 function openId(id, flyTo = true) { const rec = byId[id]; if (!rec) { fp.innerHTML = `<h3>Not found</h3><code>${esc(id)}</code>`; fp.classList.remove('hidden'); return; }
-  fp.innerHTML = `<button style="float:right" id="fpx">✕</button>` + table(rec); fp.dataset.open = id; fp.classList.remove('hidden'); $('fpx').onclick = () => { fp.classList.add('hidden'); fp.dataset.open = ''; hs.delete('open'); writeHash(); };
+  fp.innerHTML = `<button style="float:right" id="fpx">✕</button>` + (rec.kind === 'planned' ? decoratePlannedHtml(table(rec), rec.p) : table(rec)) + verdictRow(id); fp.dataset.open = id; fp.classList.remove('hidden'); $('fpx').onclick = () => { fp.classList.add('hidden'); fp.dataset.open = ''; hs.delete('open'); writeHash(); };
   const t = $('trip'); if (t) t.onclick = () => { E.toggleBranch(rec.br.id); update(); };
   hs.set('open', id); writeHash();
   if (flyTo) { const r = reg.entities.find(x => x.id === id); const ll = r ? [r.lon, r.lat] : rec.p?.source_url && rec.kind === 'sub' ? rec.p && null : null;
@@ -170,10 +181,10 @@ hnd.setInputAction(m => { const r = pickAt(m.endPosition); if (!r) { tip.style.d
 
 // ---------- start ----------
 // Set banner early so smoke test can detect it
-banner.innerHTML = `Imagery: Esri World Imagery · Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">AWS Terrain Tiles</a> · Grid: © OpenStreetMap contributors (ODbL) · Demand/units/interties: IESO public reports (2026-11-16) · cross-check: Gridwatch · Plans: IESO, Hydro One, OEB · Unofficial; model values marked ESTIMATE · v0.1.1`;
+banner.innerHTML = `Imagery: Esri World Imagery · Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank">AWS Terrain Tiles</a> · Grid: © OpenStreetMap contributors (ODbL) · Demand/units/interties: IESO public reports (2026-11-16) · cross-check: Gridwatch · Plans: IESO, Hydro One, OEB · Unofficial; model values marked ESTIMATE · v0.2.0`;
 
 // Set HL early so smoke test can detect it
-window.HL = { viewer, E, model, gens, prof, hist, planned, reg, layers, groups, apply, update, openId, fly, byId, get R() { return R; }, mapcache: MC, scenery: null, version: '0.1.1' };
+window.HL = { viewer, E, model, gens, prof, hist, planned, reg, layers, groups, apply, update, openId, fly, byId, get R() { return R; }, lines, subs, flowPolys, setValidation, mapcache: MC, scenery: null, version: '0.2.0' };
 
 // Initialize engine and update UI
 E.setDay(prof.days.find(d => d.id === hs.get('day')) ? hs.get('day') : prof.default, Math.min(24, Math.max(1, +hs.get('hour') || 18)));

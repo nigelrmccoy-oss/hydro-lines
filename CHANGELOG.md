@@ -1,5 +1,11 @@
 # Changelog
 ## Unreleased
+## v0.2.0 (2026-12-23)
+- UI shell (HL 03-07, 12, 16, 17, 19, 31, 36): layout zones, top-bar KPIs, keyboard map + key sheet, layer rail, address bar + deep links, right column, history strip to 2036, Live button, scenario playout.
+- Grid Explorer tree with In view / Full directory / Watch tabs, Regedit-style value pane, alarms engine + dock + P1/P2/P3 counters, one-line inset (L).
+- Engine: alarms, peak-day overload validation (data/validation.json), circuits (data/circuits.json), live fetch + /api/live, scenario engine + new scenarios, neighbours model.
+- Map: single palette, 5-tier LOD by camera height, local/street detail (circuit refs, taps, towers), overload halos, planned-layer styling, small generators, neighbour equivalents.
+- Tests: alarms, circuits, scenario, tree, lod added to npm test and tools/run_tests.sh.
 - tools/fetch_osm.py: self-hosted Overpass (127.0.0.1:12346) first, public mirrors as fallback (IPv4 forced for public only). Local results failing a cross-border coverage check (Ontario-only extract) fall back to public; --local-only / --public-only flags. Committed data unchanged (local Ontario counts match).
 - Attribution '© OpenStreetMap contributors (ODbL)' in README, SOURCES.md, data/sources.json.
 ## v0.1.1 (2026-11-18)

@@ -1,13 +1,13 @@
 {
   "name": "hydro-lines",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "private": true,
   "description": "Unofficial 3D Ontario power grid game (SW Ontario + GTA slice): OSM lines, IESO data, DC flow engine (CesiumJS, public data, no keys).",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "serve": "python3 tools/serve.py 8790",
-    "test": "node tests/engine.mjs && node tests/alarms.mjs && node tests/circuits.mjs && node tests/scenario.mjs && python3 tests/live_parse.py && python3 tests/live_endpoint.py && python3 tests/neighbours_fetch.py && node tests/smoke.mjs",
+    "test": "node tests/engine.mjs && node tests/alarms.mjs && node tests/circuits.mjs && node tests/scenario.mjs && node tests/tree.mjs && node tests/lod.mjs && python3 tests/live_parse.py && python3 tests/live_endpoint.py && python3 tests/neighbours_fetch.py && node tests/smoke.mjs",
     "test:engine": "node tests/engine.mjs",
     "test:smoke": "node tests/smoke.mjs"
   },

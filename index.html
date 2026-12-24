@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Hydro-Lines v0.1.1: Ontario grid (SW Ontario slice)</title>
+<title>Hydro-Lines v0.2.0: Ontario grid (SW Ontario slice)</title>
 <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css" />
 <link rel="stylesheet" href="css/style.css" />
 <link rel="stylesheet" href="css/layout.css" />
+<link rel="stylesheet" href="css/explorer.css" />
 <script src="vendor/cesium/Cesium.js"></script>
 </head>
 <body>
-<!-- HL 03 layout shell: design v0.2 zones. Every v0.1.1 element id is kept so js/main.js keeps working unchanged. -->
+<!-- HL 03 layout shell: design v0.2 zones. Every v0.2.0 element id is kept so js/main.js keeps working unchanged. -->
 <header id="top">
-  <div class="brand">HYDRO-LINES <span>v0.1.1</span><small>Unofficial Ontario grid game · SW Ontario + GTA slice · public data only</small></div>
+  <div class="brand">HYDRO-LINES <span>v0.2.0</span><small>Unofficial Ontario grid game · SW Ontario + GTA slice · public data only</small></div>
   <label>Day <select id="day"></select></label>
   <button id="live" title="Load today's IESO data (needs tools/serve.py)">● Live</button>
   <label>Hour <input id="hour" type="range" min="1" max="24" value="18" /><b id="hourv"></b></label>
@@ -92,5 +93,6 @@
 <div id="keysheet" hidden></div>
 <script type="module" src="js/main.js"></script>
 <script type="module" src="js/ui/shell.js"></script>
+<script type="module" src="js/ui/integrate.js"></script>
 </body>
 </html>
