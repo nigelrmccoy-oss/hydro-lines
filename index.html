@@ -5,29 +5,76 @@
 <title>Hydro-Lines v0.1.1: Ontario grid (SW Ontario slice)</title>
 <link rel="stylesheet" href="vendor/cesium/Widgets/widgets.css" />
 <link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="css/layout.css" />
 <script src="vendor/cesium/Cesium.js"></script>
 </head>
 <body>
-<!-- v0.1.1 placeholder shell: the designed interface is being mocked up separately (design/). Keep this minimal. -->
+<!-- HL 03 layout shell: design v0.2 zones. Every v0.1.1 element id is kept so js/main.js keeps working unchanged. -->
 <header id="top">
   <div class="brand">HYDRO-LINES <span>v0.1.1</span><small>Unofficial Ontario grid game · SW Ontario + GTA slice · public data only</small></div>
-  <nav id="layers"></nav>
-  <div id="views"></div>
   <label>Day <select id="day"></select></label>
+  <button id="live" title="Load today's IESO data (needs tools/serve.py)">● Live</button>
   <label>Hour <input id="hour" type="range" min="1" max="24" value="18" /><b id="hourv"></b></label>
   <button id="play">▶</button>
   <label>Load × <input id="lm" type="range" min="0.7" max="1.4" step="0.01" value="1" /><b id="lmv"></b></label>
-  <label>MI export <input id="mi" type="range" min="-1650" max="2000" step="10" /><b id="miv"></b></label>
-  <label>NY export <input id="ny" type="range" min="-1835" max="2400" step="10" /><b id="nyv"></b></label>
+  <div id="topkpis"></div>
+  <div id="livestat" class="livestat" hidden></div>
+  <div id="almct"></div>
   <button id="bal" title="Re-dispatch gas/hydro/storage to remove the imbalance">Auto-balance</button>
   <button id="reset">Reset hour</button>
+  <button id="scenBtn" title="Scenarios">Scenarios ▾</button>
   <button id="optBtn" title="Options">⚙ Options</button>
 </header>
-<div id="kpis"></div>
-<main><div id="globe"></div><div id="mapLegend"></div><div id="mapTip"></div>
-  <aside id="dispatch"><h4>Dispatch (MW)</h4><div id="dlist"></div></aside>
-  <aside id="hist" class="hidden"><h4>History <input id="year" type="range" min="1920" max="2026" value="2026" /> <b id="yearv"></b></h4><div id="hlist"></div></aside>
+<nav id="rail" aria-label="Layers"><div id="layers"></div></nav>
+<aside id="exp">
+  <div class="ttl">Grid Explorer</div>
+  <div class="addr" id="addrbar">
+    <input id="addr" spellcheck="false" autocomplete="off" placeholder="HKONT\Transmission\230 kV\BUC-LON" title="Registry path or id; Enter to open. Ctrl+L copies the deep link." />
+    <input id="expfilter" spellcheck="false" autocomplete="off" placeholder="filter  /" title="Filter the explorer tree (/)" />
+  </div>
+  <div id="exptree"></div>
+  <div id="expvals"></div>
+</aside>
+<main>
+  <div id="globe"></div>
+  <div id="mapLegend"></div>
+  <div id="views"></div>
+  <div id="mapTip"></div>
+  <div id="oneline"></div>
+  <div id="scenario" hidden></div>
 </main>
+<aside id="right">
+  <div id="rc-balance" class="sec"></div>
+  <div id="rc-mix" class="sec"></div>
+  <div id="rc-interfaces" class="sec"></div>
+  <div id="rc-ties" class="sec">
+    <div class="ties-sliders">
+      <label>MI export <input id="mi" type="range" min="-1650" max="2000" step="10" /><b id="miv"></b></label>
+      <label>NY export <input id="ny" type="range" min="-1835" max="2400" step="10" /><b id="nyv"></b></label>
+    </div>
+  </div>
+  <div id="rc-loading" class="sec"></div>
+  <div id="kpis"></div>
+</aside>
+<section id="dock">
+  <div class="dtabs" role="tablist">
+    <button type="button" data-dock="alarms">Alarms</button>
+    <button type="button" data-dock="events">Events</button>
+    <button type="button" data-dock="dispatch" class="on">Dispatch</button>
+  </div>
+  <div class="dockbody" data-dockbody="alarms" hidden><div id="alarms"></div></div>
+  <div class="dockbody" data-dockbody="events" hidden><div id="events"></div></div>
+  <div class="dockbody" data-dockbody="dispatch">
+    <aside id="dispatch"><h4>Dispatch (MW)</h4><div id="dlist"></div></aside>
+  </div>
+</section>
+<div id="tl">
+  <aside id="hist" class="hidden">
+    <h4>History <input id="year" type="range" min="1920" max="2036" value="2026" /> <b id="yearv"></b></h4>
+    <svg id="tlsvg" aria-label="History timeline"></svg>
+    <div id="hlist" hidden></div>
+  </aside>
+</div>
 <aside id="faceplate" class="hidden"></aside>
 <aside id="options" class="hidden">
   <h4>Options <button id="optClose" title="Close">×</button></h4>
@@ -40,7 +87,10 @@
   <p class="note">Terrain: AWS Terrain Tiles · Map data © OpenStreetMap contributors (ODbL) · Imagery: Esri, Vantor, Earthstar Geographics, GIS User Community</p>
   <button id="mcClear">Clear map cache</button>
 </aside>
-<footer id="banner">Loading…</footer>
+<footer id="status"><div id="banner">Loading…</div></footer>
+<div id="toast" class="toast" hidden></div>
+<div id="keysheet" hidden></div>
 <script type="module" src="js/main.js"></script>
+<script type="module" src="js/ui/shell.js"></script>
 </body>
 </html>

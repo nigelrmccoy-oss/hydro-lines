@@ -9,13 +9,13 @@ button.on { background:#2d5c88; border-color:#4aa3ff; } input[type=range] { widt
 .brand { font-weight:700; letter-spacing:1px; color:#7fd3ff; } .brand span { color:var(--dim); font-weight:400; } .brand small { display:block; font-weight:400; color:var(--dim); letter-spacing:0; font-size:11px; }
 #kpis { display:flex; gap:4px 16px; padding:4px 10px; background:var(--panel); border-bottom:1px solid var(--line); font-family:ui-monospace,Consolas,monospace; flex-wrap:wrap; }
 #kpis span { color:var(--dim); margin-right:4px; } .bad { color:var(--crit); } .warn { color:var(--warn); } .est { color:var(--est); }
-main { position:relative; flex:1; min-height:0; } #globe { position:absolute; inset:0; }
+main { position:absolute; inset:0; } /* HL 03: was flex */ #globe { position:absolute; inset:0; }
 #mapLegend { position:absolute; left:8px; top:8px; background:#0e1216dd; padding:6px 8px; border:1px solid var(--line); font-size:12px; z-index:3; max-width:260px; }
 #mapLegend i { display:inline-block; width:16px; height:4px; margin-right:6px; vertical-align:middle; }
 #mapLegend label { display:block; margin:4px 0; }
 #mapLegend input { margin-right:6px; }
 #mapTip { position:absolute; pointer-events:none; background:#0e1216ee; border:1px solid var(--line); padding:4px 6px; display:none; font-size:12px; z-index:9; }
-#dispatch, #hist { position:absolute; left:8px; bottom:8px; width:300px; max-height:46%; overflow:auto; background:#0e1216e6; border:1px solid var(--line); padding:4px 8px; z-index:3; font-size:12px; }
+#dispatch, #hist { /* HL 03: positioned by css/layout.css zones */ position:absolute; left:8px; bottom:8px; width:300px; max-height:46%; overflow:auto; background:#0e1216e6; border:1px solid var(--line); padding:4px 8px; z-index:3; font-size:12px; }
 #hist { left:316px; width:360px; } .hidden { display:none !important; }
 #dispatch h4, #hist h4 { margin:2px 0 4px; color:#7fd3ff; } #dlist div { display:grid; grid-template-columns:1fr 90px 44px; gap:4px; align-items:center; }
 #hlist div { border-bottom:1px solid var(--line); padding:2px 0; cursor:pointer; } #hlist .now { color:#ffd700; }
