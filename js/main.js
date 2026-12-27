@@ -5,6 +5,7 @@ import { createEngine } from './engine.js';
 import MC from './mapcache.js';
 import { PALETTE, rampColor } from './palette.js';
 import { decoratePlannedHtml } from './planned_layer.js';
+import { placeModels, updateTowers, cleanupModels } from './models.js';
 const C = window.Cesium, $ = id => document.getElementById(id);
 const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -50,6 +51,9 @@ const FC = { ...PALETTE.fuel };
 for (const st of gens.stations) { const o = pts.add({ position: C.Cartesian3.fromDegrees(st.lon, st.lat, 40), pixelSize: 8 + Math.sqrt(st.cap_mw_20261116 || 1) / 5, color: C.Color.fromCssColorString(FC[st.fuel]), outlineColor: C.Color.WHITE, outlineWidth: 2, disableDepthTestDistance: Infinity, id: { kind: 'station', st } }); add('plants', o);
   add('plants', labs.add({ position: C.Cartesian3.fromDegrees(st.lon, st.lat, 40), text: st.name, font: 'bold 12px system-ui', fillColor: C.Color.fromCssColorString(FC[st.fuel]), outlineColor: C.Color.BLACK, outlineWidth: 3, style: C.LabelStyle.FILL_AND_OUTLINE, pixelOffset: new C.Cartesian2(10, 10), disableDepthTestDistance: Infinity, distanceDisplayCondition: new C.DistanceDisplayCondition(0, 6e5) }));
   byId[st.id] = { kind: 'station', st }; }
+
+// Place 3D models for stations and generators
+placeModels(viewer, model, gens);
 // ---------- engine branches: OSM ways recoloured by loading, schematic line when no traced path ----------
 const BP = Object.fromEntries(model.buses.map(b => [b.id, b]));
 const flowPolys = {};
@@ -256,3 +260,8 @@ try { initOptions(); } catch (e) { console.warn('options panel', e); }
 // ---------- #tour: scripted click-through for on-display QA ----------
 if (hs.has('tour')) { const S = [() => fly('on'), () => fly('kw'), () => openId('br:MID-PRE'), () => { E.toggleBranch('BRU-MIL'); update(); fly('on'); }, () => { E.toggleBranch('BRU-MIL'); update(); layers.planned = true; apply(); fly('gta'); }, () => { layers.history = true; apply(); $('year').value = 2013; showYear(2013); fly('on'); }];
   let i = 0; const step = () => { try { S[i](); document.title = 'TOUR ' + i; } catch (e) { document.title = 'TOUR ERR ' + i; console.error(e); } if (++i < S.length) setTimeout(step, 15000); }; setTimeout(step, 3000); }
+
+// Clean up models when page unloads
+window.addEventListener('beforeunload', () => {
+  cleanupModels();
+});
