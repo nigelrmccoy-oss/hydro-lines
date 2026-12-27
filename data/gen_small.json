@@ -1,0 +1,230 @@
+{
+  "note": "Small/embedded generators in KW and GTA bboxes from public OSM (and IESO Active Contracted Generation List when present); not dispatched. EST flags denote estimated capacity or town-centroid position.",
+  "accessed": "2026-12-26",
+  "units": [
+    {
+      "id": "osm:way/14340604",
+      "name": "ZooShare Biogas Facility",
+      "fuel": "gas",
+      "mw": 0.5,
+      "mw_est": false,
+      "lon": -79.170444,
+      "lat": 43.816629,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/14340604"
+    },
+    {
+      "id": "osm:way/29004314",
+      "name": "Central Utilities",
+      "fuel": "gas",
+      "mw": 10.0,
+      "mw_est": false,
+      "lon": -79.498745,
+      "lat": 43.777541,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/29004314"
+    },
+    {
+      "id": "osm:way/210146279",
+      "name": "Emerald Energy from Waste",
+      "fuel": "biofuel",
+      "mw": 0.42,
+      "mw_est": false,
+      "lon": -79.683105,
+      "lat": 43.69702,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/210146279"
+    },
+    {
+      "id": "osm:way/826548842",
+      "name": "Conestoga College Solar Farm",
+      "fuel": "solar",
+      "mw": 0.5,
+      "mw_est": false,
+      "lon": -80.399764,
+      "lat": 43.384373,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/826548842"
+    },
+    {
+      "id": "osm:way/1103247062",
+      "name": "OSM plant 1103247062",
+      "fuel": "solar",
+      "mw": null,
+      "mw_est": true,
+      "lon": -79.335245,
+      "lat": 43.653461,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/1103247062"
+    },
+    {
+      "id": "osm:way/1215180629",
+      "name": "York University Power Station",
+      "fuel": "gas",
+      "mw": 10.0,
+      "mw_est": false,
+      "lon": -79.498488,
+      "lat": 43.777783,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/1215180629"
+    },
+    {
+      "id": "osm:way/1427318128",
+      "name": "OSM plant 1427318128",
+      "fuel": "solar",
+      "mw": null,
+      "mw_est": true,
+      "lon": -80.50545,
+      "lat": 43.524204,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/1427318128"
+    },
+    {
+      "id": "osm:relation/14480695",
+      "name": "Exhibition Place Turbine Wind Farm",
+      "fuel": "wind",
+      "mw": null,
+      "mw_est": true,
+      "lon": -79.424795,
+      "lat": 43.630441,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/relation/14480695"
+    },
+    {
+      "id": "osm:relation/15638406",
+      "name": "Hessen Strasse Road Turbine",
+      "fuel": "wind",
+      "mw": null,
+      "mw_est": true,
+      "lon": -80.643078,
+      "lat": 43.507798,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/relation/15638406"
+    },
+    {
+      "id": "osm:way/200695859",
+      "name": "GTAA Cogeneration Plant",
+      "fuel": "gas",
+      "mw": 117.0,
+      "mw_est": false,
+      "lon": -79.610183,
+      "lat": 43.691616,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/way/200695859"
+    },
+    {
+      "id": "osm:relation/18976636",
+      "name": "Toronto Community Housing Corporation",
+      "fuel": "solar",
+      "mw": 0.023,
+      "mw_est": false,
+      "lon": -79.43231,
+      "lat": 43.648876,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/relation/18976636"
+    },
+    {
+      "id": "osm:relation/18976657",
+      "name": "City of Toronto",
+      "fuel": "solar",
+      "mw": 0.17,
+      "mw_est": false,
+      "lon": -79.433525,
+      "lat": 43.647334,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/relation/18976657"
+    },
+    {
+      "id": "osm:relation/19974069",
+      "name": "OSM generator 19974069",
+      "fuel": "solar",
+      "mw": 1.335,
+      "mw_est": false,
+      "lon": -79.73373,
+      "lat": 43.586637,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/relation/19974069"
+    },
+    {
+      "id": "osm:relation/19976822",
+      "name": "OSM generator 19976822",
+      "fuel": "solar",
+      "mw": 1.3,
+      "mw_est": false,
+      "lon": -79.533211,
+      "lat": 43.621026,
+      "pos_est": false,
+      "src": [
+        "osm"
+      ],
+      "contract": null,
+      "conn": null,
+      "osm": "https://www.openstreetmap.org/relation/19976822"
+    }
+  ]
+}
